@@ -8,9 +8,9 @@
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
 <link rel="icon" href="./assets/c3a0e6002f12ec64f4ee81e4ccf03fe5.png">
-<script src="./vendor/react.js?v=20261207e"></script>
-<script src="./vendor/react-dom.js?v=20261207e"></script>
-<script src="./support.js?v=20261207e"></script>
+<script src="./vendor/react.js?v=20261207f"></script>
+<script src="./vendor/react-dom.js?v=20261207f"></script>
+<script src="./support.js?v=20261207f"></script>
 </head>
 <body>
 <x-dc>
@@ -257,11 +257,11 @@
 <sc-if value="{{ vLista }}" hint-placeholder-val="{{ true }}">
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start">
 <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px"><b style="font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ sage }}">{{ t.mainHall }}</b><span style="font-size:12px;color:#BDBAB3">{{ mainCount }}</span></div>
-<sc-for list="{{ mainRows }}" as="c" hint-placeholder-count="5"><a href="{{ c.href }}" style="min-height:52px;display:flex;align-items:center;gap:14px;padding:0 14px 0 16px;border-radius:12px;background:#272B2E;border:1.5px solid {{ c.bd }};color:#ECE9E2;text-decoration:none" style-hover="background:#2E3337"><b style="font:800 17px Montserrat,sans-serif;width:54px;flex:none">{{ c.time }}</b><span style="width:9px;height:9px;border-radius:50%;background:{{ c.tag }};flex:none"></span><span style="flex:1;min-width:0;font-weight:700;font-size:15px">{{ c.c }}</span><span style="font-size:12px;color:#BDBAB3">{{ c.dur }}</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#BDBAB3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></sc-for>
+<sc-for list="{{ mainRows }}" as="c" hint-placeholder-count="5"><sc-if value="{{ c.nowBefore }}" hint-placeholder-val="{{ false }}"><div role="presentation" style="display:flex;align-items:center;gap:8px;margin:2px 0"><span style="padding:2px 8px;border-radius:999px;background:#E8705A;color:#0B0B0C;font:800 11px Montserrat,sans-serif;white-space:nowrap">{{ c.nowTxt }}</span><span style="flex:1;height:2px;background:#E8705A;border-radius:2px"></span></div></sc-if><a href="{{ c.href }}" style="min-height:52px;display:flex;align-items:center;gap:14px;padding:0 14px 0 16px;border-radius:12px;background:#272B2E;border:1.5px solid {{ c.bd }};color:#ECE9E2;text-decoration:none;opacity:{{ c.op }}" style-hover="background:#2E3337"><b style="font:800 17px Montserrat,sans-serif;width:54px;flex:none">{{ c.time }}</b><span style="width:9px;height:9px;border-radius:50%;background:{{ c.tag }};flex:none"></span><span style="flex:1;min-width:0;font-weight:700;font-size:15px">{{ c.c }}</span><span style="font-size:12px;color:#BDBAB3">{{ c.dur }}</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#BDBAB3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></sc-for>
 <sc-if value="{{ mainEmpty }}" hint-placeholder-val="{{ false }}"><p style="padding:16px;border-radius:12px;background:#272B2E;margin:0;color:#BDBAB3;font-size:14px">{{ t.noClasses }}</p></sc-if>
 </div>
 <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px"><b style="font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ sage }}">{{ t.sideHall }}</b><span style="font-size:12px;color:#BDBAB3">{{ sideCount }}</span></div>
-<sc-for list="{{ sideRows }}" as="c" hint-placeholder-count="2"><a href="{{ c.href }}" style="min-height:52px;display:flex;align-items:center;gap:14px;padding:0 14px 0 16px;border-radius:12px;background:#272B2E;border:1.5px solid {{ c.bd }};color:#ECE9E2;text-decoration:none" style-hover="background:#2E3337"><b style="font:800 17px Montserrat,sans-serif;width:54px;flex:none">{{ c.time }}</b><span style="width:9px;height:9px;border-radius:50%;background:{{ c.tag }};flex:none"></span><span style="flex:1;min-width:0;font-weight:700;font-size:15px">{{ c.c }}</span><span style="font-size:12px;color:#BDBAB3">{{ c.dur }}</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#BDBAB3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></sc-for>
+<sc-for list="{{ sideRows }}" as="c" hint-placeholder-count="2"><sc-if value="{{ c.nowBefore }}" hint-placeholder-val="{{ false }}"><div role="presentation" style="display:flex;align-items:center;gap:8px;margin:2px 0"><span style="padding:2px 8px;border-radius:999px;background:#E8705A;color:#0B0B0C;font:800 11px Montserrat,sans-serif;white-space:nowrap">{{ c.nowTxt }}</span><span style="flex:1;height:2px;background:#E8705A;border-radius:2px"></span></div></sc-if><a href="{{ c.href }}" style="min-height:52px;display:flex;align-items:center;gap:14px;padding:0 14px 0 16px;border-radius:12px;background:#272B2E;border:1.5px solid {{ c.bd }};color:#ECE9E2;text-decoration:none;opacity:{{ c.op }}" style-hover="background:#2E3337"><b style="font:800 17px Montserrat,sans-serif;width:54px;flex:none">{{ c.time }}</b><span style="width:9px;height:9px;border-radius:50%;background:{{ c.tag }};flex:none"></span><span style="flex:1;min-width:0;font-weight:700;font-size:15px">{{ c.c }}</span><span style="font-size:12px;color:#BDBAB3">{{ c.dur }}</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#BDBAB3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></sc-for>
 <sc-if value="{{ sideEmpty }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pickOG }}" style="text-align:left;cursor:pointer;padding:16px;border-radius:12px;background:#272B2E;border:1.5px dashed rgba(243,241,234,.2);margin:0;color:#DAD7D0;font:600 14px 'Open Sans',sans-serif">{{ sideEmptyTxt }}</button></sc-if>
 </div>
 </div>
@@ -271,6 +271,22 @@
 <div style="border-radius:18px;background:#222628;border:1px solid rgba(243,241,234,.1);padding:16px;display:flex;flex-direction:column;gap:10px"><b style="font:800 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ sage }}">{{ t.mainHall }}</b><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ mainRows }}" as="c" hint-placeholder-count="6"><a href="{{ c.href }}" style="min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;border-radius:10px;background:#272B2E;border:1.5px solid {{ c.bd }};color:#ECE9E2;text-decoration:none;white-space:nowrap" style-hover="background:#2E3337"><b style="font:800 15px Montserrat,sans-serif">{{ c.time }}</b><span style="width:8px;height:8px;border-radius:50%;background:{{ c.tag }}"></span><span style="font-size:13px;font-weight:700;color:#DAD7D0">{{ c.c }}</span></a></sc-for><sc-if value="{{ mainEmpty }}" hint-placeholder-val="{{ false }}"><span style="color:#BDBAB3;font-size:14px">{{ t.noClasses }}</span></sc-if></div></div>
 <div style="border-radius:18px;background:#222628;border:1px solid rgba(243,241,234,.1);padding:16px;display:flex;flex-direction:column;gap:10px"><b style="font:800 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ sage }}">{{ t.sideHall }}</b><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ sideRows }}" as="c" hint-placeholder-count="2"><a href="{{ c.href }}" style="min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;border-radius:10px;background:#272B2E;border:1.5px solid {{ c.bd }};color:#ECE9E2;text-decoration:none;white-space:nowrap" style-hover="background:#2E3337"><b style="font:800 15px Montserrat,sans-serif">{{ c.time }}</b><span style="width:8px;height:8px;border-radius:50%;background:{{ c.tag }}"></span><span style="font-size:13px;font-weight:700;color:#DAD7D0">{{ c.c }}</span></a></sc-for><sc-if value="{{ sideEmpty }}" hint-placeholder-val="{{ false }}"><span style="color:#BDBAB3;font-size:14px">{{ sideEmptyTxt }}</span></sc-if></div></div>
 </div>
+</sc-if>
+<sc-if value="{{ vKal }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:58px repeat(7,minmax(0,1fr));gap:6px;margin-bottom:8px">
+<span></span><sc-for list="{{ calDays }}" as="d" hint-placeholder-count="7"><div style="min-height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;background:{{ d.hbg }};color:{{ d.hfg }};font:800 15px Montserrat,sans-serif">{{ d.label }}<sc-if value="{{ d.today }}" hint-placeholder-val="{{ false }}"><span style="font:700 11px 'Open Sans',sans-serif;opacity:.8">{{ d.todayL }}</span></sc-if></div></sc-for>
+</div>
+<div style="position:relative;display:grid;grid-template-columns:58px repeat(7,minmax(0,1fr));gap:6px">
+<div style="position:relative;height:{{ calH }}"><sc-for list="{{ calHours }}" as="k" hint-placeholder-count="14"><span style="position:absolute;right:8px;top:{{ k.y }};transform:translateY(-50%);font:800 12px Montserrat,sans-serif;color:#BDBAB3">{{ k.l }}</span></sc-for><sc-if value="{{ calNowOn }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;right:2px;top:{{ calNowY }};transform:translateY(-50%);padding:3px 7px;border-radius:999px;background:#E8705A;color:#0B0B0C;font:800 11px Montserrat,sans-serif;white-space:nowrap;z-index:4">{{ calNowL }}</span></sc-if></div>
+<sc-for list="{{ calDays }}" as="d" hint-placeholder-count="7"><div style="position:relative;height:{{ calH }};border-radius:12px;background:#222628;border:1px solid {{ d.bd }};overflow:hidden">
+<sc-for list="{{ calHours }}" as="k" hint-placeholder-count="14"><span style="position:absolute;left:0;right:0;top:{{ k.y }};height:1px;background:rgba(243,241,234,.07)"></span></sc-for>
+<sc-if value="{{ d.hasSide }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:0;bottom:0;left:56%;width:0;border-left:1px dashed rgba(243,241,234,.12)"></span></sc-if>
+<sc-for list="{{ d.og }}" as="f" hint-placeholder-count="0"><span style="position:absolute;left:4px;right:4px;top:{{ f.top }};height:{{ f.h }};border-radius:8px;background:rgba(70,196,90,.22);border:1.5px solid #46C45A;color:#7ED98A;font:800 12px Montserrat,sans-serif;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;box-sizing:border-box;overflow:hidden;text-align:center">{{ f.l }}</span></sc-for>
+<sc-for list="{{ d.blocks }}" as="c" hint-placeholder-count="8"><a href="{{ c.href }}" title="{{ c.title }}" style="position:absolute;top:{{ c.top }};height:{{ c.h }};left:{{ c.left }};width:{{ c.width }};border-radius:7px;background:{{ c.tag }};color:#0B0B0C;opacity:{{ c.op }};padding:5px 5px;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;overflow:hidden;text-decoration:none;white-space:nowrap;border-top:2px solid rgba(255,255,255,.12);box-shadow:0 0 0 1.5px #222628;transition:opacity .2s,transform .15s" style-hover="transform:translateY(-1px);box-shadow:0 0 0 1.5px #222628,0 6px 14px rgba(0,0,0,.35)"><b style="font:800 13px/1 Montserrat,sans-serif">{{ c.time }}</b><span style="font:700 11px/1.1 'Open Sans',sans-serif;overflow:hidden;text-overflow:ellipsis">{{ c.c }}</span><sc-if value="{{ c.side }}" hint-placeholder-val="{{ false }}"><span style="font:800 8px/1 Montserrat,sans-serif;letter-spacing:0;text-transform:uppercase;opacity:.7;overflow:hidden;text-overflow:ellipsis">{{ c.sideL }}</span></sc-if></a></sc-for>
+<sc-if value="{{ calNowOn }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:0;right:0;top:{{ calNowY }};height:{{ d.nowH }};background:{{ d.nowBg }};z-index:3;pointer-events:none"></span><sc-if value="{{ d.today }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:-1px;top:{{ calNowY }};width:9px;height:9px;margin-top:-3.5px;border-radius:50%;background:#E8705A;z-index:3;pointer-events:none"></span></sc-if></sc-if>
+</div></sc-for>
+</div>
+<p style="margin:12px 0 0;font-size:13px;color:#BDBAB3">{{ calHint }}</p>
 </sc-if>
 <sc-if value="{{ vJana }}" hint-placeholder-val="{{ false }}">
 <div style="margin:0 calc(-1 * clamp(20px,5vw,48px));padding:0 clamp(20px,5vw,48px) 30px;overflow-x:auto">
@@ -578,7 +594,7 @@
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"ylapalkki":{"editor":"enum","options":["perus","kelluva","lapinakyva","info","minimi"],"default":"kelluva"},"aikataulu":{"editor":"enum","options":["lista","sirut","aikajana","viikko"],"default":"aikajana"},"$preview":{"width":1280,"height":5400}}'>
+<script type="text/x-dc" data-dc-script data-props='{"ylapalkki":{"editor":"enum","options":["perus","kelluva","lapinakyva","info","minimi"],"default":"kelluva"},"aikataulu":{"editor":"enum","options":["kalenteri","lista","sirut","aikajana","viikko"],"default":"kalenteri"},"$preview":{"width":1280,"height":5400}}'>
 // CrossFit Harju – nykyinen brändi, tumma teema
 // Pohja: metsänmusta · Brändivihreä: #1E4A2E · Korostus: kupari/hiekka · Tuki: salvia
 const BG = '#1C1F21', CARD = '#272B2E', GREEN = '#1E4A2E', SAGE = '#D9B77E', TXT = '#ECE9E2';
@@ -842,14 +858,15 @@ class Component extends DCLogic {
     const ogWhole = FD.whole.map(ivTxt), ogMain = FD.main.map(ivTxt), ogSide = FD.sideAll ? [t.allDay] : FD.side.map(ivTxt);
     const SVCOF = { WOD: 'wod', WOD80: 'wod', HYROX: 'hyrox', MamaWOD: 'aidit', K60: 'k60', Juniorit: 'juniorit' };
     const href = (k) => '#/palvelut/' + (SVCOF[k] || 'wod');
-    const row = c => ({ href: href(c[1]), time: fmt(c[0]), c: LBL(c[1], L), bd: TYPE[c[1]].bd, tag: TYPE[c[1]].tag, dur: DUR(c[1]) !== 60 ? DUR(c[1]) + ' min' : '' });
+    const row = c => ({ nowBefore: false, nowTxt: (L === 'fi' ? 'nyt ' : 'now ') + fmt(hm), op: st.day === d && toMin(c[0]) + DUR(c[1]) <= (now.getHours() * 60 + now.getMinutes()) ? .45 : 1, href: href(c[1]), time: fmt(c[0]), c: LBL(c[1], L), bd: TYPE[c[1]].bd, tag: TYPE[c[1]].tag, dur: DUR(c[1]) !== 60 ? DUR(c[1]) + ' min' : '' });
     const pass = c => fl === 'all' || c[1] === fl;
     const mainAll = SCH[st.day].filter(c => c[2] !== 'side'), sideAllC = SCH[st.day].filter(c => c[2] === 'side');
-    const mainRows = mainAll.filter(pass).map(row), sideRows = sideAllC.filter(pass).map(row);
+    const mkNow = (rows) => { if (st.day !== d) return rows; const i = rows.findIndex(r => r.op === 1); if (i > 0) rows[i] = { ...rows[i], nowBefore: true }; return rows; };
+    const mainRows = mkNow(mainAll.filter(pass).map(row)), sideRows = mkNow(sideAllC.filter(pass).map(row));
     const cnt = (n) => !n ? '' : n + (L === 'fi' ? (n === 1 ? ' tunti' : ' tuntia') : (n === 1 ? ' class' : ' classes'));
     const sideEmptyTxt = sideAllC.length ? t.noClasses : t.sideFreeDay;
     const dayClasses = mainRows.concat(sideRows);
-    const sv = this.props.aikataulu || 'aikajana';
+    const sv = this.props.aikataulu || 'kalenteri';
     const J0 = 390, J1 = 1260, pct = (m) => ((Math.min(Math.max(m, J0), J1) - J0) / (J1 - J0) * 100).toFixed(2) + '%';
     const wid = (a0, a1) => ((Math.min(a1, J1) - Math.max(a0, J0)) / (J1 - J0) * 100).toFixed(2) + '%';
     const janaTicks = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21].map(h => ({ x: pct(h * 60), l: fmt(String(h).padStart(2, '0') + ':00') }));
@@ -862,6 +879,20 @@ class Component extends DCLogic {
     const janaMainFree = FD.main.map(fblk).filter(Boolean), janaSideFree = FD.side.map(fblk).filter(Boolean);
     const janaHint = isOG ? t.ogCheck : (L === 'fi' ? 'Katkoviiva = sali vapaana (Open Gym).' : 'Dashed = hall free (Open Gym).');
     const today = (new Date().getDay() + 6) % 7;
+    const kalDesk = sv === 'kalenteri' && w >= 900, kalMob = sv === 'kalenteri' && !kalDesk;
+    const C0 = 420, C1 = 1260, cy = (m) => ((Math.min(Math.max(m, C0), C1) - C0) / (C1 - C0) * 100).toFixed(3) + '%';
+    const ch = (a0, a1) => ((Math.min(a1, C1) - Math.max(a0, C0)) / (C1 - C0) * 100).toFixed(3) + '%';
+    const calHours = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map(h => ({ y: cy(h * 60), l: fmt(String(h).padStart(2, '0') + ':00') }));
+    const calNowOn = nowM > C0 && nowM < C1;
+    const calDays = SCH.map((list, i) => { const hasSide = list.some(c => c[2] === 'side'); const isT = i === d;
+      return { label: t.days[i], today: isT, todayL: L === 'fi' ? 'tänään' : 'today', hbg: isT ? COPPER : CARD, hfg: isT ? BG : TXT, bd: isT ? 'rgba(70,196,90,.55)' : 'rgba(243,241,234,.1)', hasSide,
+        nowH: isT ? '2px' : '1px', nowBg: isT ? '#E8705A' : 'rgba(232,112,90,.35)',
+        og: isOG ? FREE[i].whole.map(([a0, a1]) => { const s0 = Math.max(a0, C0), e0 = Math.min(a1, C1); return e0 - s0 <= 0 ? null : { top: cy(s0), h: ch(s0, e0), l: e0 - s0 >= 45 ? ivTxt([a0, a1]) : '' }; }).filter(Boolean) : [],
+        blocks: list.map(c => { const m0 = toMin(c[0]), side = c[2] === 'side', lb = c[1] === 'HYROX' ? 'HYROX' : LBL(c[1], L);
+          return { href: href(c[1]), top: cy(m0), h: ch(m0, m0 + DUR(c[1])), time: fmt(c[0]), c: lb, tag: TYPE[c[1]].tag, op: isOG ? .25 : (pass(c) ? 1 : .18), side, sideL: t.sideHall,
+            title: `${t.days[i]} ${fmt(c[0])} ${lb} · ${side ? t.sideHall : t.mainHall}`,
+            left: side ? 'calc(56% + 2px)' : '4px', width: hasSide ? (side ? 'calc(44% - 6px)' : 'calc(56% - 6px)') : 'calc(100% - 8px)' }; }) }; });
+    const calHint = isOG ? t.ogCheck : (L === 'fi' ? 'Iso sali vasemmalla, sivusalin tunnit oikealla. Klikkaa tuntia nähdäksesi lisätiedot.' : 'Main hall on the left, side hall classes on the right. Click a class for details.');
     const weekCols = SCH.map((list, i) => ({ label: t.days[i], bd: i === today ? COPPER : 'rgba(243,241,234,.12)', fg: i === today ? ACH : TXT,
       main: isOG ? [] : list.filter(c => c[2] !== 'side' && pass(c)).map(row), side: isOG ? [] : list.filter(c => c[2] === 'side' && pass(c)).map(row),
       hasSide: !isOG && list.some(c => c[2] === 'side' && pass(c)), og: isOG ? FREE[i].whole.map(ivTxt) : [] }));
@@ -909,7 +940,7 @@ class Component extends DCLogic {
       classes: t.classes.map(([k, n, sub, d, note, im, href, lnk]) => ({ t: n, sub, d, note, hasNote: !!note, img: IMG[im], tag: TYPE[k].tag, tagFg: TYPE[k].tagFg, href, lnk, hasLink: !!href })),
       dayTabs: t.days.map((label, i) => ({ label, on: st.day === i, bg: st.day === i ? COPPER : CARD, fg: st.day === i ? BG : TXT, pick: () => this.setState({ day: i }) })),
       filters: [['all', t.all], ['WOD', 'WOD'], ['HYROX', 'HYROX WOD'], ['MamaWOD', 'MamaWOD'], ['WOD80', 'WOD80'], ['K60', 'K60'], ['Juniorit', L === 'fi' ? 'Juniorit' : 'Juniors'], ['Open Gym', 'Open Gym']].map(([k, label]) => ({ label, ...on(fl === k), pick: () => this.setState({ filter: k }) })),
-      dayClasses, isOG, notOG: !isOG, ogPanel: isOG && (sv === 'lista' || sv === 'sirut'), vLista: !isOG && sv === 'lista', vSirut: !isOG && sv === 'sirut', vJana: sv === 'aikajana', vViikko: sv === 'viikko', showDays: sv !== 'viikko', janaTicks, janaGrid, janaMain, janaSide, janaMainFree, janaSideFree, janaHint, weekCols, showNow, nowX, nowL, ogWhole, ogMain, ogSide, mainRows, sideRows, mainEmpty: mainRows.length === 0, sideEmpty: sideRows.length === 0, sideEmptyTxt, mainCount: cnt(mainRows.length), sideCount: cnt(sideRows.length), sage: SAGE, pickOG: () => this.setState({ filter: 'Open Gym' }),
+      dayClasses, isOG, notOG: !isOG, ogPanel: isOG && (sv === 'lista' || sv === 'sirut' || kalMob), vLista: !isOG && (sv === 'lista' || kalMob), vKal: kalDesk, calDays, calHours, calH: '760px', calNowOn, calNowY: cy(nowM), calNowL: fmt(hm), calHint, vSirut: !isOG && sv === 'sirut', vJana: sv === 'aikajana', vViikko: sv === 'viikko', showDays: sv !== 'viikko' && !kalDesk, janaTicks, janaGrid, janaMain, janaSide, janaMainFree, janaSideFree, janaHint, weekCols, showNow, nowX, nowL, ogWhole, ogMain, ogSide, mainRows, sideRows, mainEmpty: mainRows.length === 0, sideEmpty: sideRows.length === 0, sideEmptyTxt, mainCount: cnt(mainRows.length), sideCount: cnt(sideRows.length), sage: SAGE, pickOG: () => this.setState({ filter: 'Open Gym' }),
       svc, otherSvcs: svcList.filter(s => s.id !== st.sub).slice(0, 4),
       showPrices: is.home || is.hinnasto, prices,
       setNormal: () => this.setState({ disc: false }), setDisc: () => this.setState({ disc: true }), disc: st.disc, normOn: !st.disc,
