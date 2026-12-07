@@ -1,13 +1,284 @@
-# CrossFit Harju – verkkosivuston prototyyppi
+# CrossFit Harju – verkkosivusto
 
-Klikattava prototyyppi CrossFit Harjun uudesta verkkosivustosta pitchiä varten.
+CrossFit Harjun (Jyväskylä) uusi verkkosivusto. Tällä hetkellä kyseessä on **klikattava prototyyppi** pitchiä varten: sivusto on valmis näytettäväksi, mutta osa sisällöstä (aikataulu, valmentajat, lainaukset) on esimerkkejä, jotka korvataan oikeilla tiedoilla.
 
-- Avaa `index.html` (tai käytä GitHub Pagesia: Settings → Pages → Deploy from branch → `main` / root).
-- Sivu on staattinen, ja kaikki polut ovat suhteellisia. Kansion voi siirtää sellaisenaan Netlifyyn, Verceliin tai mille tahansa staattiselle hostille.
-- Paikallisesti: `python3 -m http.server` ja avaa http://localhost:8000. Pelkkä file:// voi estää skriptit.
+Sivusto on **staattinen**: ei palvelinta, tietokantaa eikä rakennusvaihetta (build). Tiedostot voi avata, muokata tekstieditorilla ja viedä sellaisenaan mille tahansa staattiselle hostille.
 
-## Huom
-- Aikataulu, lainaukset ja osa teksteistä ovat esimerkkisisältöä.
-- Kuvapaikat ("Kuvavinkki") korvataan oikeilla kuvilla.
-- `support.js` ja `vendor/` ovat mockup-työkalun ajonaikaista koodia. Varsinainen tuotantosivusto rakennetaan pitchin jälkeen (esim. Astro + Netlify/Vercel).
-- `noindex` on päällä, jotta prototyyppi ei näy hakukoneissa.
+- Julkaistu prototyyppi: https://njksaq.github.io/cfharju/
+- Sivuja on 7: etusivu, Aloita, Tunnit, Palvelut (+ yksittäiset palvelut), Hinnasto, Meistä ja Yhteystiedot. Kieli on suomi tai englanti.
+- Hakukoneilta sivu on toistaiseksi piilotettu (`noindex`, ks. [Julkaisu](#julkaisu-ja-siirto-pysyvälle-hostille)).
+
+## Sisällys
+
+1. [Pikaohje: mitä muokkaan?](#pikaohje-mitä-muokkaan)
+2. [Kansiorakenne](#kansiorakenne)
+3. [Sivuston ajaminen omalla koneella](#sivuston-ajaminen-omalla-koneella)
+4. [Sisällön muokkaus](#sisällön-muokkaus)
+   - [Aikataulu ja tuntityypit](#aikataulu-ja-tuntityypit)
+   - [Hinnat ja jäsenyydet](#hinnat-ja-jäsenyydet)
+   - [Tekstit (suomi ja englanti)](#tekstit-suomi-ja-englanti)
+   - [Palvelut](#palvelut)
+   - [Valmentajat](#valmentajat)
+   - [Yhteystiedot, osoite ja linkit](#yhteystiedot-osoite-ja-linkit)
+   - [Somelinkit ja WhatsApp](#somelinkit-ja-whatsapp)
+   - [Kuvat](#kuvat)
+   - [Värit ja fontit](#värit-ja-fontit)
+5. [Miten sivu toimii](#miten-sivu-toimii)
+6. [Julkaisu ja siirto pysyvälle hostille](#julkaisu-ja-siirto-pysyvälle-hostille)
+7. [Työtapa: muutokset pull requestilla](#työtapa-muutokset-pull-requestilla)
+8. [Koodikäytännöt](#koodikäytännöt)
+9. [Ongelmatilanteet](#ongelmatilanteet)
+
+---
+
+## Pikaohje: mitä muokkaan?
+
+| Haluan muuttaa… | Muokkaa tiedostoa | Kohta |
+| --- | --- | --- |
+| tuntien aikoja, uusi tunti, poistettu tunti | `content/schedule.js` | `SCHEDULE` |
+| tuntityypin väriä, kestoa tai nimeä | `content/schedule.js` | `CLASS_TYPES` |
+| jäsenyyksien hintoja | `content/texts.fi.js` ja `texts.en.js` | `prices` |
+| sivun tekstiä (otsikot, esittelyt, UKK) | `content/texts.fi.js` ja `texts.en.js` | ks. otsikkokommentit |
+| palvelun (WOD, HYROX, Juniorit…) esittelyä | `content/services.js` | palvelun `fi`/`en` |
+| valmentajia | `content/team.js` | `TEAM` |
+| puhelinta, sähköpostia, osoitetta | `content/site.js` | `SITE` |
+| Instagram-, Facebook- tai WhatsApp-linkkiä | `content/site.js` | `SITE.social` |
+| verkkokaupan linkkiä | `content/site.js` | `SITE.links.shop` |
+| kuvia | `assets/` | ks. [Kuvat](#kuvat) |
+| ulkoasua, asettelua, värejä | `index.html` | `x-dc`-pohja |
+| sivun toimintaa (aikataulun laskenta, kieli) | `index.html` | skripti tiedoston lopussa |
+
+Sisältö on tarkoituksella erotettu ulkoasusta: **tavallisiin muutoksiin riittää kansio `content/`**, eikä `index.html`:ää tarvitse avata.
+
+## Kansiorakenne
+
+```
+cfharju/
+├── index.html          Sivun pohja (ulkoasu) ja logiikka (skripti tiedoston lopussa)
+├── content/            Muokattava sisältö – tänne tehdään lähes kaikki muutokset
+│   ├── site.js         Yhteystiedot, somelinkit, verkkokauppa- ja tietosuojalinkki, kuvien polut
+│   ├── schedule.js     Viikkoaikataulu ja tuntityypit (värit, kestot)
+│   ├── services.js     Palvelut (WOD, HYROX, Drop-in, Juniorit, Äidit, K60 ym.)
+│   ├── team.js         Valmentajakortit (Meistä-sivu)
+│   ├── texts.fi.js     Kaikki suomenkieliset tekstit ja hinnat
+│   └── texts.en.js     Samat englanniksi (avaimet samat kuin suomessa)
+├── assets/             Kuvat ja logo
+├── support.js          Pohjan ajoympäristö (x-dc) – ÄLÄ MUOKKAA, ks. alla
+├── vendor/             React ja React DOM (ajoympäristön tarvitsemat) – ÄLÄ MUOKKAA
+├── .nojekyll           Kertoo GitHub Pagesille, ettei tiedostoja käsitellä Jekyllillä
+└── README.md           Tämä tiedosto
+```
+
+`support.js` ja `vendor/` ovat valmista, ulkopuolista ajoympäristökoodia (pakattua), jolla `index.html`:n pohja muuttuu sivuksi. Ne on tarkoitus jättää rauhaan.
+
+## Sivuston ajaminen omalla koneella
+
+Sivu on pelkkiä tiedostoja, mutta selain estää skriptit, jos sivun avaa suoraan tiedostona (`file://`). Käynnistä siksi pieni paikallinen palvelin kansion juuressa:
+
+```sh
+python3 -m http.server 8000
+```
+
+ja avaa http://localhost:8000. (Muukin staattinen palvelin kelpaa, esim. `npx serve`.) Tallenna muutos ja lataa sivu uudelleen. Jos muutos ei näy, kokeile kovaa päivitystä (Ctrl/Cmd + Shift + R), ks. [Ongelmatilanteet](#ongelmatilanteet).
+
+## Sisällön muokkaus
+
+Kaikki `content/`-tiedostot ovat tavallista JavaScriptiä, ja jokaisen alussa on kommentti, joka selittää rakenteen. Muista:
+
+- Tekstit ovat lainausmerkeissä `'...'`. Jos tekstissä on heittomerkki, kirjoita se `’` (kaareva) tai laita ennen sitä kenoviiva: `\'`.
+- Rivien lopussa on pilkut. Jos poistat tai lisäät rivin, tarkista pilkut ja sulut: puuttuva pilkku tai sulku rikkoo koko sivun.
+- Tallennuksen jälkeen avaa sivu ja katso, että se latautuu. Virhe näkyy selaimen konsolissa (F12 → Console).
+
+### Aikataulu ja tuntityypit
+
+Tiedosto: `content/schedule.js`.
+
+`SCHEDULE` on seitsemän päivää maanantaista sunnuntaihin. Jokainen tunti on `['alkamisaika', 'tuntityyppi']`, ja sivusalin tunti on `['alkamisaika', 'tuntityyppi', 'side']`:
+
+```js
+['17:00', 'WOD'],            // iso sali
+['16:20', 'WOD', 'side'],    // sivusali
+['12:00', 'K60'],
+```
+
+- Aika on muotoa `'HH:MM'` (24 tuntia, esim. `'07:00'`). Sivu lajittelee tunnit itse aikajärjestykseen.
+- Tuntityypin pitää löytyä listasta `CLASS_TYPES` (WOD, HYROX, MamaWOD, WOD80, K60, Juniorit, Open Gym).
+- Uusi tuntityyppi: lisää rivi `CLASS_TYPES`-listaan. Asetukset: `color` (väri), `minutes` (kesto, oletus 60), `page` (mille palvelusivulle tunti linkittää, oletus `'wod'`), `label`/`labelEn` (nimi, jos eri kuin avain), `calendarLabel` (lyhyt nimi kalenterissa), `highlight` (vihreä reunus), `lightText` (vaalea teksti tummalle värille). Tuntityyppi ilmestyy suodatinpainikkeisiin ja selitteeseen automaattisesti listan järjestyksessä.
+- **Open Gym** -ajat lasketaan itse: ne ovat ajat, jolloin salilla ei ole tuntia (vähintään 30 min väli).
+- Sivu näyttää viikkokalenterin (leveillä näytöillä) tai yhden päivän listan (puhelimella). Molemmat käyttävät samaa `SCHEDULE`-listaa.
+- Aikataulu on tällä hetkellä **esimerkki**. Oikea aikataulu voidaan myöhemmin hakea varausjärjestelmästä (esim. WODconnect) sen sijaan, että se kirjoitetaan käsin.
+
+### Hinnat ja jäsenyydet
+
+Hinnat ovat tekstitiedostoissa, kohdassa `prices`, sekä `texts.fi.js` että `texts.en.js`:
+
+```js
+prices: [
+  { name: 'Light', price: 89, reducedPrice: 76, description: '…', monthly: true },
+  …
+],
+```
+
+- `price` = normaalihinta, `reducedPrice` = alennettu hinta, `monthly: true` lisää hinnan perään `/kk`.
+- Ensimmäinen jäsenyys korostetaan kortissa (vihreä tausta).
+- **Muuta hinta molempiin kielitiedostoihin**, ettei kielten välille jää eroa.
+- Aloituspaketit (Aloita-sivu) ovat samoissa tiedostoissa kohdassa `starts`, ja niiden hinnat kohdassa `price`.
+- "Valitse"-painikkeet vievät verkkokauppaan (`SITE.links.shop`, ks. alla).
+
+### Tekstit (suomi ja englanti)
+
+Tiedostot `content/texts.fi.js` ja `content/texts.en.js`. Tiedostojen sisällä on otsikkokommentit (`// ─── Etusivu: hero …`), jotka kertovat, mihin sivun kohtaan tekstit kuuluvat. Etsi muutettava teksti selaamalla otsikoita tai hakemalla editorilla tekstin alkua.
+
+- Suomi on pääversio ja englanti sen käännös. **Avainten (vasemman puolen nimien) pitää olla samat** molemmissa tiedostoissa, vain tekstit eroavat.
+- `faq` = usein kysytyt kysymykset sivuittain (`[kysymys, vastaus]`).
+- `seo` = selaimen välilehden otsikko ja hakukonekuvaus sivuittain (`[otsikko, kuvaus]`). Pidä kuvaus noin 155 merkin mittaisena.
+- Kieli valitaan ensimmäisellä käynnillä selaimen kielen mukaan (suomi → suomi, muuten englanti). Käyttäjän valinta tallentuu selaimeen (`localStorage`, avain `cfh-lang`), ja kielen voi vaihtaa alatunnisteen linkistä sekä mobiilivalikosta.
+
+### Palvelut
+
+Tiedosto: `content/services.js`. Jokaisella palvelulla on `id` (näkyy osoitteessa `#/palvelut/<id>`), kuva (`img`: avain tiedostosta `site.js`) sekä suomen- ja englanninkieliset tekstit (`fi`, `en`): nimi, otsikko, lyhyt ja pitkä kuvaus, "Mitä saat" -lista (`ben`) ja tietotaulukko (`facts`). Palvelut näkyvät samassa järjestyksessä kuin tiedostossa.
+
+Uusi palvelu: kopioi olemassa oleva lohko, anna uusi `id` ja vaihda tekstit molemmille kielille. Jos haluat tuntityypin linkittyvän siihen, aseta tuntityypin `page` samaksi kuin palvelun `id` (`schedule.js`).
+
+### Valmentajat
+
+Tiedosto: `content/team.js`. Neljä ensimmäistä korttia ovat oikeita henkilöitä (tekstit esimerkkejä, tarkistettava), loput kuusi ovat keksittyjä esimerkkejä. Kenttien selitykset ovat tiedoston alussa. Henkilön kuva ei ole vielä käytössä: kortissa näkyy nimikirjaimet ja kuvavinkki, kunnes oikea kuva lisätään.
+
+### Yhteystiedot, osoite ja linkit
+
+Tiedosto: `content/site.js`, olio `SITE`.
+
+| Kenttä | Mihin vaikuttaa |
+| --- | --- |
+| `email` | sähköposti: yhteystiedot-sivu, alatunniste, "Kirjoita"-laatta |
+| `address`, `mapsUrl` | osoite ja "Reittiohjeet"-laatan Google Maps -linkki |
+| `phones` | puhelinnumerot. Ensimmäinen näkyy alatunnisteessa ja "Soita"-laatassa. `display` on näytettävä muoto, `tel` kansainvälinen (`+358…`) |
+| `legalName` | yrityksen nimi (alatunniste, yhteystiedot) |
+| `links.shop` | verkkokauppa/jäsenyyden osto |
+| `links.blog`, `links.privacy` | blogi ja tietosuojaseloste (alatunniste) |
+
+> **Huom:** `index.html`:n alussa on hakukoneille tarkoitettu JSON-LD-merkintä (`<script type="application/ld+json">`), jossa nimi, puhelin, sähköposti, osoite ja somelinkit ovat vielä kerran. Päivitä se samalla, jos yhteystiedot muuttuvat.
+
+### Somelinkit ja WhatsApp
+
+`SITE.social` sisältää `instagram`, `facebook` ja `whatsapp`. Linkit näkyvät kuvakkeina yläpalkissa, mobiilivalikossa, alatunnisteessa ja Yhteystiedot-sivulla.
+
+- **Tyhjä linkki (`''`)** = kuvake näkyy himmeänä eikä ole klikattava. WhatsApp on nyt tässä tilassa.
+- Kun lisäät osoitteen, esimerkiksi `whatsapp: 'https://wa.me/358453136889'`, yläpalkin, valikon ja alatunnisteen kuvakkeet muuttuvat toimiviksi linkeiksi.
+- Yhteystiedot-sivun WhatsApp-laatta on vielä erillinen "tulossa"-laatta (teksti kohdassa `tiles` tiedostoissa `texts.*.js`). Muuta se linkiksi `index.html`:n Yhteystiedot-osiosta, kun WhatsApp otetaan käyttöön.
+
+### Kuvat
+
+Kuvat ovat kansiossa `assets/`, ja nimet kertovat sisällön:
+
+| Tiedosto | Missä käytössä |
+| --- | --- |
+| `logo.png` | yläpalkki, valikko, alatunniste, välilehden ikoni |
+| `yhteisokuva.jpg` | etusivun iso kuva, polku "Treenaa" ja WOD-palvelu |
+| `treeni-naiset.jpg` | aloituskortti, arvot, palvelut |
+| `valmennus-taulu.jpg` | aloitusosio, arvot |
+| `sali-rento.jpg` | HYROX-polku, arvot |
+| `valmentajat.jpg` | perustajien yhteiskuva (ei vielä käytössä) |
+
+**Helpoin tapa vaihtaa kuva:** korvaa tiedosto samannimisellä (sama nimi, sama tyyppi) ja päivitä välimuistinumero (ks. [Ongelmatilanteet](#ongelmatilanteet)). Kuvien avaimet ovat `content/site.js`:ssä (`IMAGES`). Logo sekä etusivun hero- ja aloituskuva on kirjoitettu suoraan `index.html`:n `<img>`-tageihin (selain hakee ne ennen skriptejä), joten jos vaihdat näiden *tiedostonimiä*, hae vanha nimi `index.html`:stä ja muuta se. Pidä kuvat noin 1200–1600 px leveinä ja pakattuina (alle ~200 kt, `yhteisokuva.jpg` on suurin).
+
+Kuvapaikat, joissa lukee "Kuvavinkki", ovat paikkoja, joihin oikea kuva lisätään myöhemmin.
+
+### Värit ja fontit
+
+- Värit on määritelty `index.html`:n skriptin alussa (`ACCENT`, `GOLD`, `BG`, `CARD` jne.), ja samat arvot on kirjoitettu pohjan CSS:ään. Vaihda siis väri molemmista (hae hex-koodia, esim. `#46C45A`).
+- Tuntityyppien värit ovat `content/schedule.js`:ssä (`CLASS_TYPES`).
+- Fontit (Montserrat, Open Sans) ladataan Google Fontsista `index.html`:n `<helmet>`-osiossa.
+
+Perusvärit: tausta `#1C1F21`, kortti `#272B2E`, brändin vihreä `#1E4A2E`, kulta `#D9B77E`, korostus `#46C45A` (hover `#7ED98A`).
+
+## Miten sivu toimii
+
+`index.html` koostuu kolmesta osasta:
+
+1. **`<head>`** – otsikko, hakukonetiedot ja skriptit. Skriptien **järjestys on tärkeä**: ensin React, sitten `content/`-tiedostot (jotka tallentavat sisällön yhteen globaaliin `window.CFH`-olioon) ja lopuksi `support.js`.
+2. **`<x-dc>`-pohja** – ulkoasu HTML:nä. Kaksoisaaltosulkeet `{{ nimi }}` tuovat arvon skriptistä, `<sc-if value="{{ ehto }}">` näyttää osion ehdolla ja `<sc-for list="{{ lista }}" as="x">` toistaa listan. Osiot on merkitty HTML-kommenteilla (`<!-- ── ETUSIVU … ── -->`), ja jokainen sivu on oma `<sc-if>`-lohkonsa.
+3. **Skripti** (`<script type="text/x-dc" data-dc-script>` tiedoston lopussa) – logiikka. Se lukee sisällön `window.CFH`-oliosta ja laskee pohjan arvot. Rakenne:
+   - *Sisältö ja värit* – tuonti `content/`-tiedostoista ja värivakiot
+   - *Aikataulun apufunktiot* – tuntien kestot, Open Gym -vapaat ajat, kalenterin mittakaava
+   - `Component` – reititys (`#/sivu`), kielen tunnistus ja vaihto, hakukonetiedot (otsikko, kuvaus, UKK-data)
+   - `renderVals()` – kokoaa pohjan arvot osissa: `navigationVals`, `scheduleVals`, `pricingVals`, `aboutVals`, `startVals`, `faqVals`, `quoteVals`, `formVals` ym. Jokainen osa palauttaa yhden sivun alueen arvot, ja nimet pohjassa ovat samat kuin palautetuissa avaimissa.
+
+Osoitteet ovat muotoa `#/sivu` (esim. `#/tunnit`, `#/palvelut/hyrox`), joten sivu toimii millä tahansa staattisella hostilla ilman palvelinasetuksia.
+
+**Yhteydenottolomake on esimerkki:** painikkeen painaminen näyttää kiitosviestin, mutta ei lähetä mitään. Todellinen lähetys vaatii lomakepalvelun (esim. Netlify Forms, Formspree) tai oman taustapalvelun.
+
+## Julkaisu ja siirto pysyvälle hostille
+
+### GitHub Pages (nykyinen, prototyyppi)
+
+Pages julkaisee repon `main`-haaran juuren osoitteeseen https://njksaq.github.io/cfharju/ (Settings → Pages → Deploy from branch → `main` / root). Edellytykset:
+
+- `index.html` on repon **juuressa** (ei alikansiossa).
+- `.nojekyll`-tiedosto on olemassa.
+- Päivitys näkyy, kun muutos on yhdistetty `main`iin ja Actions-välilehden "pages build and deployment" on valmis (noin minuutti).
+
+### Siirto Netlifyyn tai muulle hostille (pitchin jälkeen)
+
+Sivu ei tarvitse build-komentoa, joten siirto on helppo:
+
+- **Netlify** (suositus, ilmainen taso sopii myös kaupalliseen käyttöön): Add new site → Import from Git → valitse repo. Build command: *tyhjä*. Publish directory: `.` (juuri). Vaihtoehtoisesti vedä kansio Netlifyn Deploys-sivulle (drag and drop).
+- **Cloudflare Pages**: sama idea, build command tyhjä, output directory `/`.
+- **Vercel**: toimii samoin, mutta ilmainen Hobby-taso on tarkoitettu vain ei-kaupalliseen käyttöön, joten yrityssivulle ei sovellu ilman maksullista tasoa.
+
+Kun sivu otetaan oikeaan käyttöön:
+
+1. **Poista `noindex`**: poista `index.html`:n alusta rivi `<meta name="robots" content="noindex">`, jotta Google löytää sivun.
+2. **Domain**: lisää domain (esim. crossfitharju.com) hostin asetuksiin ja osoita DNS hostin ohjeiden mukaan. Sähköposti (Gmail) ei vaikuta tähän, mutta älä poista nykyisiä MX-tietueita.
+3. **Päivitä yhteystiedot** myös JSON-LD-merkintään (ks. [Yhteystiedot](#yhteystiedot-osoite-ja-linkit)).
+4. **Lomake**: kytke yhteydenottolomake oikeaan lähetyspalveluun.
+5. **Aikataulu**: korvaa esimerkkiaikataulu oikealla.
+6. Harkitse varsinaisen tuotantosivuston rakentamista build-työkalulla (esim. Astro), jos sivun halutaan kasvavan (blogi, useita kieliä, varausintegraatio).
+
+## Työtapa: muutokset pull requestilla
+
+`main`-haaraan ei tehdä suoria muutoksia. Jokainen muutos tehdään omaan haaraan ja yhdistetään pull requestilla, kun se on tarkistettu:
+
+```sh
+git checkout -b muutos/aikataulu-syksy
+# muokkaa tiedostoja, kokeile paikallisesti
+git add -A
+git commit -m "Päivitä syksyn aikataulu"
+git push -u origin muutos/aikataulu-syksy
+# avaa pull request GitHubissa, tarkista ja yhdistä (merge)
+```
+
+Kun PR on yhdistetty, GitHub Pages päivittää julkaistun sivun automaattisesti.
+
+## Koodikäytännöt
+
+- **Sisältö `content/`-kansioon, ulkoasu `index.html`:ään.** Älä kirjoita tekstejä, hintoja tai yhteystietoja suoraan skriptiin tai pohjaan.
+- **Suomi ja englanti pidetään synkassa:** sama avain molemmissa `texts.*.js`-tiedostoissa. Palvelut ja valmentajat sisältävät molemmat kielet samassa lohkossa.
+- **Nimeäminen:** skriptissä kuvaavat englanninkieliset nimet (`nextLesson`, `calTop`), tiedostojen ja kommenttien selitykset suomeksi. Vakiot isoilla kirjaimilla (`ACCENT`, `CAL_START`).
+- **Kommentit** kertovat *miksi*, eivät toista koodia. Uusi osio saa otsikkokommentin (`// ─── Otsikko ───` skriptissä, `<!-- ── OTSIKKO ── -->` pohjassa).
+- **Pohjan kommenteissa ei saa olla kulmasulkeita (`<`, `>`) eikä aaltosulkeita (`{{`)**, koska ajoympäristö voi tulkita ne pohjan osaksi.
+- **Muotoilu:** skriptissä 2 välilyöntiä, yksinkertaiset lainausmerkit, puolipisteet. Koko skriptin voi muotoilla Prettierillä (`printWidth: 110`, `singleQuote: true`).
+- **Polut ovat suhteellisia** (`./assets/…`), jotta kansio toimii millä tahansa hostilla ja alikansiossa (GitHub Pages).
+- **Tarkista muutokset** avaamalla sivu sekä leveällä (tietokone) että kapealla (puhelin, noin 390 px) näytöllä ja molemmilla kielillä.
+
+## Ongelmatilanteet
+
+**Sivu on tyhjä tai vain taustaväri.** Avaa selaimen konsoli (F12 → Console). Yleisin syy on puuttuva pilkku, lainausmerkki tai sulku jossakin `content/`-tiedostossa; virheilmoitus kertoo tiedoston ja rivin. Toinen syy: sivu avattu `file://`-osoitteella, käytä palvelinta ([ohje](#sivuston-ajaminen-omalla-koneella)).
+
+**Muutos ei näy sivulla.** Selain tai GitHub Pages välimuistittaa tiedostoja. Skriptien perässä on versionumero (`?v=20261207h`). Vaihda se kaikkiin `<script src>`-riveihin kerralla, esim.:
+
+```sh
+sed -i 's/?v=20261207h/?v=20270105a/g' index.html
+```
+
+(Sama komento macOS:ssä: `sed -i '' …`.) Kokeile myös kovaa päivitystä (Ctrl/Cmd + Shift + R) tai yksityistä ikkunaa.
+
+**GitHub Pages näyttää 404.** Tarkista, että `index.html` on repon juuressa ja Pages-asetuksissa on `main` / root. Kun PR on yhdistetty, odota Actions-ajon "pages build and deployment" valmistumista.
+
+**Tuntia ei näy aikataulussa.** Tarkista, että tuntityyppi on kirjoitettu täsmälleen kuten `CLASS_TYPES`-listassa (isot ja pienet kirjaimet) ja että aika on muotoa `'HH:MM'`.
+
+**Englanninkielinen teksti puuttuu tai näkyy tyhjänä.** Avain puuttuu `texts.en.js`:stä. Vertaa tiedostoa `texts.fi.js`:ään.
+
+**Kielenvaihto ei näytä toimivan.** Kieli seuraa ensimmäisellä käynnillä selaimen kieltä ja tallennetaan sen jälkeen. Vaihda kieli alatunnisteen linkistä (tai mobiilivalikosta). Tyhjennä tarvittaessa tallennettu valinta konsolissa: `localStorage.removeItem('cfh-lang')`.
+
+**Selaimen automaattinen käännös sotkee sivun.** Sivulla on `translate="no"`, joka estää käännön, mutta joissain selaimissa käännös voi silti ehdottaa itseään; sivulla on oma kielenvaihto.
