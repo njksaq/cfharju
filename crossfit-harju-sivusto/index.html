@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrossFit Harju – CrossFit ja HYROX Jyväskylässä</title>
+<meta name="description" content="CrossFit Harju: valmennettua CrossFit- ja HYROX-treeniä Jyväskylässä. Varaa ilmainen tutustuminen.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="./assets/c3a0e6002f12ec64f4ee81e4ccf03fe5.png">
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Open+Sans:wght@400;500;600;700&amp;display=swap">
+<style>html{scroll-behavior:smooth}body{margin:0;background:#1C1F21;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:#ECE9E2}a:hover{color:#FFFFFF}input,textarea,button{font:inherit}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass-pill{background:rgba(39,43,46,.94)!important}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ExerciseGym","name":"CrossFit Harju","url":"https://www.crossfitharju.com","email":"crossfitharju@gmail.com","telephone":"+358453136889","address":{"@type":"PostalAddress","streetAddress":"Onkapannu 2","postalCode":"40700","addressLocality":"Jyväskylä","addressCountry":"FI"},"sameAs":["https://www.instagram.com/crossfitharju/","https://www.facebook.com/CrossFit-Harju-100229809282961"],"parentOrganization":{"@type":"Organization","name":"Harju Athletics Oy"}}</script>
+</helmet>
+<div style="font-family:'Open Sans',sans-serif;color:#ECE9E2;background:#1C1F21;min-height:100vh">
+
+<sc-if value="{{ hdr.perus }}" hint-placeholder-val="{{ true }}">
+<header style="position:sticky;top:0;z-index:50;background:rgba(28,31,33,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(243,241,234,.12)">
+<div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:10px 40px">
+<a href="#/" aria-label="CrossFit Harju – etusivu" style="display:flex;align-items:center;text-decoration:none;flex:none"><img src="./assets/c3a0e6002f12ec64f4ee81e4ccf03fe5.png" alt="CrossFit Harju" width="76" height="48" style="width:76px;height:48px;object-fit:contain;display:block"></a>
+<nav aria-label="Päävalikko" style="display:flex;gap:26px;flex:1;justify-content:center">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="6"><a href="{{ n.href }}" style="color:#ECE9E2;text-decoration:none;font:600 15px 'Open Sans',sans-serif;padding:10px 0;border-bottom:2px solid {{ n.u }}" style-hover="color:{{ acH }}">{{ n.label }}</a></sc-for>
+</nav>
+<div style="display:flex;border:1.5px solid rgba(243,241,234,.25);border-radius:999px;padding:3px;font:800 12px Montserrat,sans-serif"><button onClick="{{ setFi }}" aria-label="Suomeksi" style="border:0;border-radius:999px;padding:7px 11px;cursor:pointer;background:{{ fiBg }};color:{{ fiFg }}">FI</button><button onClick="{{ setEn }}" aria-label="In English" style="border:0;border-radius:999px;padding:7px 11px;cursor:pointer;background:{{ enBg }};color:{{ enFg }}">EN</button></div>
+<a href="#/aloita" style="display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;background:{{ ac }};color:#0B0B0C;font:800 14px Montserrat,sans-serif;text-decoration:none;white-space:nowrap" style-hover="background:{{ acH }};color:#0B0B0C">{{ t.book }}</a>
+</div>
+</header>
+</sc-if>
+
+<sc-if value="{{ hdr.kelluva }}" hint-placeholder-val="{{ false }}">
+<header style="position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 24px;pointer-events:none">
+<div class="glass-pill" style="pointer-events:auto;max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 22px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.18),0 12px 32px rgba(0,0,0,.32)">
+<a href="#/" aria-label="CrossFit Harju – etusivu" style="display:flex;align-items:center;text-decoration:none;flex:none"><img src="./assets/c3a0e6002f12ec64f4ee81e4ccf03fe5.png" alt="CrossFit Harju" width="64" height="40" style="width:64px;height:40px;object-fit:contain;display:block"></a>
+<nav aria-label="Päävalikko" style="display:flex;gap:4px;flex:1;justify-content:center">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="6"><a href="{{ n.href }}" style="color:#ECE9E2;text-decoration:none;font:600 15px 'Open Sans',sans-serif;padding:9px 14px;border-radius:999px;background:{{ n.pill }};color:{{ n.pillFg }};transition:background .2s,box-shadow .2s" style-hover="background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06));backdrop-filter:blur(10px) saturate(180%);-webkit-backdrop-filter:blur(10px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.18);color:#FFFFFF">{{ n.label }}</a></sc-for>
+</nav>
+<div style="display:flex;gap:6px;align-items:center"><button type="button" aria-label="Instagram" title="Instagram – ikoni tulossa" style="width:40px;height:40px;border-radius:50%;border:1.5px dashed rgba(243,241,234,.45);background:transparent;color:#ECE9E2;display:grid;place-items:center;font:800 11px Montserrat,sans-serif;letter-spacing:.04em;cursor:default;flex:none">IG</button><button type="button" aria-label="Facebook" title="Facebook – ikoni tulossa" style="width:40px;height:40px;border-radius:50%;border:1.5px dashed rgba(243,241,234,.45);background:transparent;color:#ECE9E2;display:grid;place-items:center;font:800 11px Montserrat,sans-serif;letter-spacing:.04em;cursor:default;flex:none">FB</button></div>
+<div style="display:flex;border:1.5px solid rgba(243,241,234,.25);border-radius:999px;padding:3px;font:800 12px Montserrat,sans-serif"><button onClick="{{ setFi }}" aria-label="Suomeksi" style="border:0;border-radius:999px;padding:7px 11px;cursor:pointer;background:{{ fiBg }};color:{{ fiFg }}">FI</button><button onClick="{{ setEn }}" aria-label="In English" style="border:0;border-radius:999px;padding:7px 11px;cursor:pointer;background:{{ enBg }};color:{{ enFg }}">EN</button></div>
+<a href="#/aloita" style="display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:{{ ac }};color:#0B0B0C;font:800 14px Montserrat,sans-serif;text-decoration:none;white-space:nowrap" style-hover="background:{{ acH }};color:#0B0B0C">{{ t.book }}</a>
+</div>
+</header>
+</sc-if>
+
+<sc-if value="{{ hdr.lapinakyva }}" hint-placeholder-val="{{ false }}">
+<header style="position:fixed;top:0;left:0;right:0;z-index:50;background:{{ glassBg }};backdrop-filter:{{ glassBlur }};border-bottom:1px solid {{ glassLine }};transition:background .25s">
+<div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:16px 40px">
+<a href="#/" aria-label="CrossFit Harju – etusivu" style="display:flex;align-items:center;text-decoration:none;flex:none"><img src="./assets/c3a0e6002f12ec64f4ee81e4ccf03fe5.png" alt="CrossFit Harju" width="84" height="52" style="width:84px;height:52px;object-fit:contain;display:block"></a>
+<nav aria-label="Päävalikko" style="display:flex;gap:28px;flex:1;justify-content:flex-end">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="6"><a href="{{ n.href }}" style="color:#ECE9E2;text-decoration:none;font:600 15px 'Open Sans',sans-serif;padding:10px 0;border-bottom:2px solid {{ n.u }}" style-hover="color:{{ acH }}">{{ n.label }}</a></sc-for>
+</nav>
+<div style="display:flex;border:1.5px solid rgba(243,241,234,.25);border-radius:999px;padding:3px;font:800 12px Montserrat,sans-serif"><button onClick="{{ setFi }}" aria-label="Suomeksi" style="border:0;border-radius:999px;padding:7px 11px;cursor:pointer;background:{{ fiBg }};color:{{ fiFg }}">FI</button><button onClick="{{ setEn }}" aria-label="In English" style="border:0;border-radius:999px;padding:7px 11px;cursor:pointer;background:{{ enBg }};color:{{ enFg }}">EN</button></div>
+<a href="#/aloita" style="display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;background:{{ ac }};color:#0B0B0C;font:800 14px Montserrat,sans-serif;text-decoration:none;white-space:nowrap" style-hover="background:{{ acH }};color:#0B0B0C">{{ t.book }}</a>
+</div>
+</header>
+</sc-if>
+
+<sc-if value="{{ hdr.info }}" hint-placeholder-val="{{ false }}">
+<header style="position:sticky;top:0;z-index:50">
+<div style="background:#1E4A2E;font-size:13px;color:rgba(243,241,234,.88)">
+<div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:0 40px;min-height:38px">
+<span style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:{{ ac }}"></span>{{ next.label }} <b style="color:#ECE9E2">{{ next.full }}</b></span>
+<span style="opacity:.5">·</span><span>Onkapannu 2, Jyväskylä</span>
+<span style="flex:1"></span>
+<a href="tel:+358453136889" style="color:#ECE9E2;text-decoration:none">045 313 6889</a>
+<a href="https://www.instagram.com/crossfitharju/" target="_blank" rel="noopener" style="color:#ECE9E2;text-decoration:none">Instagram</a>
+<div style="display:flex;gap:2px;font:800 11px Montserrat,sans-serif"><button onClick="{{ setFi }}" aria-label="Suomeksi" style="border:0;border-radius:6px;padding:5px 8px;cursor:pointer;background:{{ fiBg }};color:{{ fiFg }}">FI</button><button onClick="{{ setEn }}" aria-label="In English" style="border:0;border-radius:6px;padding:5px 8px;cursor:pointer;background:{{ enBg }};color:{{ enFg }}">EN</button></div>
+</div>
+</div>
+<div style="background:rgba(28,31,33,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(243,241,234,.12)">
+<div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:10px 40px">
+<a href="#/" aria-label="CrossFit Harju – etusivu" style="display:flex;align-items:center;text-decoration:none;flex:none"><img src="./assets/c3a0e6002f12ec64f4ee81e4ccf03fe5.png" alt="CrossFit Harju" width="76" height="48" style="width:76px;height:48px;object-fit:contain;display:block"></a>
+<nav aria-label="Päävalikko" style="display:flex;gap:26px;flex:1">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="6"><a href="{{ n.href }}" style="color:#ECE9E2;text-decoration:none;font:600 15px 'Open Sans',sans-serif;padding:10px 0;border-bottom:2px solid {{ n.u }}" style-hover="color:{{ acH }}">{{ n.label }}</a></sc-for>
+</nav>
+<a href="#/aloita" style="display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;background:{{ ac }};color:#0B0B0C;font:800 14px Montserrat,sans-serif;text-decoration:none;white-space:nowrap" style-hover="background:{{ acH }};color:#0B0B0C">{{ t.book }}</a>
+</div>
+</div>
+</header>
+</sc-if>
+
+<sc-if value="{{ hdr.minimi }}" hint-placeholder-val="{{ false }}">
+<header style="position:fixed;top:0;left:0;right:0;z-index:50;background:{{ glassBg }};backdrop-filter:{{ glassBlur }};transition:background .25s">
+<div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:16px 40px">
+<a href="#/" aria-label="CrossFit Harju – etusivu" style="display:flex;align-items:center;text-decoration:none;flex:none"><img src="./assets/c3a0e6002f12ec64f4ee81e4ccf03fe5.png" alt="CrossFit Harju" width="84" height="52" style="width:84px;height:52px;object-fit:contain;display:block"></a>
+<span style="flex:1"></span>
+<a href="#/aloita" style="display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:{{ ac }};color:#0B0B0C;font:800 14px Montserrat,sans-serif;text-decoration:none;white-space:nowrap" style-hover="background:{{ acH }};color:#0B0B0C">{{ t.book }}</a>
+<button onClick="{{ openMenu }}" aria-label="Avaa valikko" style="min-height:46px;display:inline-flex;align-items:center;gap:10px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(243,241,234,.4);background:transparent;color:#ECE9E2;font:800 14px Montserrat,sans-serif;cursor:pointer">{{ t.menu }}<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ECE9E2" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M8 16h12"></path></svg></button>
+</div>
+</header>
+</sc-if>
+
+<sc-if value="{{ hdrSpacer }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="height:{{ hdrSpace }}"></div></sc-if>
+
+<sc-if value="{{ notDesk }}" hint-placeholder-val="{{ false }}">
+<header class="glass-pill" style="position:fixed;top:10px;left:10px;right:10px;z-index:50;display:flex;align-items:center;gap:6px;padding:5px 5px 5px 14px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.18),0 12px 32px rgba(0,0,0,.32)">
+<a href="#/" aria-label="CrossFit Harju – etusivu" style="display:flex;align-items:center;text-decoration:none"><img src="./assets/c3a0e6002f12ec64f4ee81e4ccf03fe5.png" alt="CrossFit Harju" width="58" height="36" style="width:58px;height:36px;object-fit:contain;display:block"></a>
+<span style="flex:1"></span>
+<a href="#/aloita" style="display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:{{ ac }};color:#0B0B0C;font:800 14px Montserrat,sans-serif;text-decoration:none;white-space:nowrap">{{ t.introShort }}</a>
+<button onClick="{{ openMenu }}" aria-label="Valikko" style="width:44px;height:44px;border-radius:50%;border:0;background:rgba(243,241,234,.1);display:grid;place-items:center;cursor:pointer;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ECE9E2" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"></path></svg></button>
+</header>
+</sc-if>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:100;background:#1C1F21;color:#ECE9E2;overflow-y:auto;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;padding:6px 6px 6px 16px"><img src="./assets/c3a0e6002f12ec64f4ee81e4ccf03fe5.png" alt="CrossFit Harju" width="64" height="40" style="width:64px;height:40px;object-fit:contain"><span style="flex:1"></span><button onClick="{{ closeMenu }}" aria-label="Sulje valikko" style="width:52px;height:52px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ECE9E2" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<nav aria-label="Valikko" style="padding:8px 24px;display:flex;flex-direction:column">
+<sc-for list="{{ navAll }}" as="n" hint-placeholder-count="7"><a href="{{ n.href }}" style="min-height:60px;display:flex;align-items:center;border-bottom:1px solid rgba(243,241,234,.1);color:#ECE9E2;text-decoration:none;font:800 26px Montserrat,sans-serif;letter-spacing:-.01em">{{ n.label }}</a></sc-for>
+</nav>
+<div style="padding:18px 24px;display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ svcList }}" as="v" hint-placeholder-count="8"><a href="{{ v.href }}" style="min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:#2E3337;color:#ECE9E2;text-decoration:none;font:600 14px 'Open Sans',sans-serif">{{ v.name }}</a></sc-for>
+</div>
+<div style="margin-top:auto;padding:20px 24px 28px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:10px"><span role="img" aria-label="Instagram" title="Instagram – ikoni tulossa" style="width:48px;height:48px;border-radius:50%;border:1.5px dashed rgba(243,241,234,.45);display:grid;place-items:center;font:800 12px Montserrat,sans-serif">IG</span><span role="img" aria-label="Facebook" title="Facebook – ikoni tulossa" style="width:48px;height:48px;border-radius:50%;border:1.5px dashed rgba(243,241,234,.45);display:grid;place-items:center;font:800 12px Montserrat,sans-serif">FB</span></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#2E3337;border-radius:12px;padding:4px;font:700 14px 'Open Sans',sans-serif"><button onClick="{{ setFi }}" style="border:0;border-radius:9px;padding:12px;cursor:pointer;background:{{ fiBg }};color:{{ fiFg }}">Suomi</button><button onClick="{{ setEn }}" style="border:0;border-radius:9px;padding:12px;cursor:pointer;background:{{ enBg }};color:{{ enFg }}">English</button></div>
+<a href="#/aloita" style="min-height:56px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:{{ ac }};color:#0B0B0C;font:800 16px Montserrat,sans-serif;text-decoration:none">{{ t.book }}</a>
+</div>
+</div>
+</sc-if>
+
+<main>
+
+<sc-if value="{{ is.home }}" hint-placeholder-val="{{ true }}">
+<section style="position:relative;min-height:{{ heroH }};display:flex;align-items:flex-end;background:#1E4A2E;overflow:hidden">
+<img src="./assets/e52fff2f384fbaa9c021efbeb2aa0370.jpg" alt="{{ t.heroAlt }}" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(28,31,33,1) 0%,rgba(28,31,33,.78) 40%,rgba(30,74,46,.35) 100%)"></div>
+<div style="position:relative;width:100%;max-width:1200px;margin:0 auto;padding:{{ heroPad }};display:flex;flex-direction:column;gap:{{ heroGap }}">
+<p style="font:700 12px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:{{ acH }};margin:0">{{ t.heroEyebrow }}</p>
+<h1 style="font:800 clamp(38px,7.4vw,96px)/.98 Montserrat,sans-serif;letter-spacing:-.03em;margin:0;max-width:900px;text-wrap:balance">{{ t.heroH1a }}<br><span style="color:{{ ac }}">{{ t.heroH1b }}</span></h1>
+<p style="font-size:clamp(16px,1.6vw,19px);line-height:1.55;margin:0;max-width:560px;color:rgba(243,241,234,.88);text-wrap:pretty">{{ t.heroSub }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px">
+<a href="#/aloita" style="flex:{{ heroBtnFlex }};display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:{{ heroBtnH }};padding:0 26px;border-radius:14px;background:{{ ac }};color:#0B0B0C;font:800 16px Montserrat,sans-serif;text-decoration:none" style-hover="background:{{ acH }};color:#0B0B0C">{{ t.heroCta1 }}<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0B0B0C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="https://holvi.com/shop/crossfitharju/" target="_blank" rel="noopener" style="flex:{{ heroBtnFlex }};display:inline-flex;align-items:center;justify-content:center;min-height:{{ heroBtnH }};padding:0 24px;border-radius:14px;border:2px solid rgba(243,241,234,.6);color:#ECE9E2;font:700 15px Montserrat,sans-serif;text-decoration:none" style-hover="background:rgba(243,241,234,.12);color:#ECE9E2">{{ t.heroCta2 }}</a>
+</div>
+</div>
+</section>
+
+<section style="padding:clamp(56px,8vw,104px) clamp(20px,5vw,48px);background:#1C1F21">
+<div style="max-width:1200px;margin:0 auto">
+<p style="font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D9B77E;margin:0 0 14px">{{ t.pathsEyebrow }}</p>
+<h2 style="font:800 clamp(30px,4.2vw,48px)/1.04 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 28px;text-wrap:balance">{{ t.pathsH }}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px">
+<a href="#/aloita" style="position:relative;min-height:300px;border-radius:20px;overflow:hidden;background:#1E4A2E;color:#ECE9E2;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:28px;grid-row:span 3">
+<img src="./assets/4a144f71abff404d45172b84521cc969.jpg" alt="{{ t.startAlt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7">
+<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(28,31,33,.96),rgba(28,31,33,0) 70%)"></div>
+<span style="position:relative;align-self:flex-start;background:{{ ac }};color:#0B0B0C;border-radius:999px;padding:4px 12px;font:800 12px Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase">{{ t.free }}</span>
+<span style="position:relative;font:800 clamp(24px,2.6vw,32px)/1.05 Montserrat,sans-serif">{{ t.pathNew }}</span>
+<span style="position:relative;font-size:15px;color:rgba(243,241,234,.88)">{{ t.pathNewSub }}</span>
+</a>
+<sc-for list="{{ paths }}" as="p" hint-placeholder-count="3">
+<a href="{{ p.href }}" style="min-height:92px;border-radius:18px;background:#272B2E;border:1px solid rgba(243,241,234,.11);color:#ECE9E2;text-decoration:none;display:flex;align-items:center;gap:14px;padding:10px 18px 10px 10px" style-hover="background:#2E3337;color:#ECE9E2">
+<img src="{{ p.img }}" alt="" loading="lazy" width="56" height="56" style="width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none">
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font:800 16px Montserrat,sans-serif">{{ p.t }}</b><span style="font-size:13px;color:#BDBAB3">{{ p.s }}</span></span>
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="{{ ac }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background:#1E4A2E;padding:clamp(48px,6vw,80px) clamp(20px,5vw,48px)">
+<div style="max-width:1200px;margin:0 auto">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px"><div><p style="font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:{{ acH }};margin:0 0 12px">{{ t.todayEyebrow }}</p><h2 style="font:800 clamp(26px,3.4vw,40px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:0">{{ t.todayH }}</h2></div><a href="#/tunnit" style="color:#ECE9E2;font:700 15px Montserrat,sans-serif" style-hover="color:{{ acH }}">{{ t.fullWeek }}</a></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px">
+<div style="border-radius:20px;background:{{ ac }};color:#0B0B0C;padding:18px 20px;display:flex;flex-direction:column;gap:6px">
+<span style="font:800 11px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase">{{ next.label }}</span>
+<div style="display:flex;align-items:baseline;gap:12px"><b style="font:800 42px/1 Montserrat,sans-serif;letter-spacing:-.02em">{{ next.time }}</b><span style="font:700 16px 'Open Sans',sans-serif">{{ next.c }} · {{ next.dur }}</span></div>
+</div>
+<sc-for list="{{ todayRest }}" as="c" hint-placeholder-count="3">
+<a href="#/tunnit" style="border-radius:20px;background:rgba(28,31,33,.45);color:#ECE9E2;padding:18px 20px;display:flex;align-items:center;gap:14px;text-decoration:none;border:1.5px solid {{ c.bd }}" style-hover="background:rgba(28,31,33,.7);color:#ECE9E2"><b style="font:800 30px/1 Montserrat,sans-serif;letter-spacing:-.02em">{{ c.time }}</b><span style="flex:1;font:700 16px 'Open Sans',sans-serif">{{ c.c }}</span></a>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ showPh }}" hint-placeholder-val="{{ false }}">
+<section style="background:linear-gradient(180deg,#1E4A2E 0%,#1C1F21 100%);padding:clamp(48px,7vw,96px) clamp(20px,5vw,48px) clamp(40px,6vw,72px)">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
+<nav aria-label="Murupolku" style="font-size:13px;color:rgba(243,241,234,.72);display:flex;gap:8px"><a href="#/" style="color:#ECE9E2">{{ t.home }}</a><span>/</span><span>{{ ph.e }}</span></nav>
+<h1 style="font:800 clamp(36px,5.6vw,72px)/1 Montserrat,sans-serif;letter-spacing:-.025em;margin:0;max-width:860px;text-wrap:balance">{{ ph.h }}</h1>
+<p style="font-size:clamp(16px,1.5vw,19px);line-height:1.6;margin:0;max-width:640px;color:rgba(243,241,234,.86);text-wrap:pretty">{{ ph.l }}</p>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ is.aloita }}" hint-placeholder-val="{{ false }}">
+<section style="padding:clamp(56px,8vw,104px) clamp(20px,5vw,48px)">
+<div style="max-width:1200px;margin:0 auto">
+<h2 style="font:800 clamp(28px,3.8vw,44px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 28px">{{ t.stepsH }}</h2>
+<ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+<li style="border-radius:20px;background:#272B2E;border:1px solid rgba(243,241,234,.11);padding:24px;display:flex;flex-direction:column;gap:10px"><span style="width:44px;height:44px;border-radius:50%;background:{{ ac }};color:#0B0B0C;display:grid;place-items:center;font:800 18px Montserrat,sans-serif">{{ s.n }}</span><h3 style="font:800 20px Montserrat,sans-serif;margin:0">{{ s.t }}</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#BDBAB3">{{ s.d }}</p></li>
+</sc-for>
+</ol>
+<div id="aloitukset" style="scroll-margin-top:96px;margin-top:clamp(48px,7vw,88px);display:flex;flex-direction:column;gap:clamp(20px,3vw,28px)">
+<div style="display:flex;flex-direction:column;gap:10px"><h2 style="font:800 clamp(28px,3.8vw,44px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:0">{{ t.startH }}</h2><p style="margin:0;font-size:17px;line-height:1.6;color:#DAD7D0;max-width:680px">{{ t.startSub }}</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:stretch;max-width:920px">
+<sc-for list="{{ starts }}" as="p" hint-placeholder-count="2">
+<article style="border-radius:22px;overflow:hidden;background:{{ p.bg }};border:1.5px solid {{ p.bd }};display:flex;flex-direction:column">
+<div style="position:relative;aspect-ratio:16/10;overflow:hidden"><img src="{{ p.img }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,31,33,0) 55%,rgba(28,31,33,.55) 100%)"></span></div>
+<div style="padding:clamp(20px,2.6vw,26px);display:flex;flex-direction:column;gap:14px;flex:1">
+<sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;border-radius:999px;padding:4px 12px;background:{{ ac }};color:#0B0B0C;font:800 11px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase">{{ p.badge }}</span></sc-if>
+<div style="display:flex;flex-direction:column;gap:4px"><h3 style="font:800 23px Montserrat,sans-serif;margin:0">{{ p.n }}</h3><span style="font:700 14px Montserrat,sans-serif;color:#BDBAB3">{{ p.sub }}</span></div>
+<p style="margin:0;font-size:14px;line-height:1.55;color:#DAD7D0;padding:10px 12px;border-radius:12px;background:rgba(28,31,33,.5)"><b style="color:#ECE9E2">{{ t.startFit }}</b> {{ p.fit }}</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;flex:1"><sc-for list="{{ p.list }}" as="x" hint-placeholder-count="3"><li style="display:flex;gap:10px;font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#D9B77E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{ x }}</li></sc-for></ul>
+<a href="{{ p.href }}" style="min-height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:800 15px Montserrat,sans-serif;text-decoration:none;background:{{ p.btnBg }};color:{{ p.btnFg }};border:1.5px solid {{ p.btnBd }}">{{ p.cta }}</a>
+</div>
+</article>
+</sc-for>
+</div>
+<p style="margin:0;font-size:15px;color:#BDBAB3">{{ t.startUnsure }} <a href="#lomake" style="color:{{ acH }};font-weight:700">{{ t.startUnsureL }}</a>{{ t.startUnsureT }}</p>
+</div>
+<div style="margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,4vw,56px);align-items:center">
+<img src="./assets/c38e42e2a0e852f5fca44a388a573da3.jpg" alt="{{ t.startAlt }}" loading="lazy" style="width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:22px">
+<div><h2 style="font:800 clamp(26px,3.4vw,40px)/1.05 Montserrat,sans-serif;margin:0 0 18px">{{ t.whoH }}</h2>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ t.who }}" as="w" hint-placeholder-count="3"><li style="display:flex;gap:12px;font-size:17px;line-height:1.5"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#D9B77E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>{{ w }}</span></li></sc-for>
+</ul></div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ is.tunnit }}" hint-placeholder-val="{{ false }}">
+<section id="viikko" style="scroll-margin-top:96px;padding:clamp(48px,7vw,88px) clamp(20px,5vw,48px) clamp(32px,5vw,56px)">
+<div style="max-width:1120px;margin:0 auto">
+<h2 style="font:800 clamp(28px,3.8vw,44px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 20px">{{ t.schedH }}</h2>
+<sc-if value="{{ showDays }}" hint-placeholder-val="{{ true }}"><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:12px">
+<sc-for list="{{ dayTabs }}" as="d" hint-placeholder-count="7"><button onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" style="min-height:54px;border:0;border-radius:14px;cursor:pointer;background:{{ d.bg }};color:{{ d.fg }};font:800 15px Montserrat,sans-serif">{{ d.label }}</button></sc-for>
+</div></sc-if>
+<div style="display:flex;gap:8px;margin:0 calc(-1 * clamp(20px,5vw,48px)) 20px;padding:0 clamp(20px,5vw,48px) 4px;overflow-x:auto;scrollbar-width:none">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="flex:none;min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer;border:1.5px solid rgba(243,241,234,.3);background:{{ f.bg }};color:{{ f.fg }};font:700 13px 'Open Sans',sans-serif;white-space:nowrap">{{ f.label }}</button></sc-for>
+</div>
+<sc-if value="{{ ogPanel }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="border-radius:18px;background:rgba(70,196,90,.1);border:1.5px solid rgba(70,196,90,.45);padding:16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px"><b style="font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ acH }}">{{ t.wholeFree }}</b><span style="font-size:12px;color:#BDBAB3">{{ t.bothHalls }}</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ ogWhole }}" as="x" hint-placeholder-count="3"><span style="min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:{{ ac }};color:#0B0B0C;border:1.5px solid {{ ac }};font:800 15px Montserrat,sans-serif;white-space:nowrap">{{ x }}</span></sc-for></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+<div style="border-radius:18px;background:#222628;border:1px solid rgba(243,241,234,.1);padding:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px"><b style="font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ sage }}">{{ t.mainHall }}</b><span style="font-size:12px;color:#BDBAB3">{{ t.freeLbl }}</span></div><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ ogMain }}" as="x" hint-placeholder-count="3"><span style="min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:#272B2E;color:#ECE9E2;border:1.5px solid rgba(243,241,234,.14);font:800 15px Montserrat,sans-serif;white-space:nowrap">{{ x }}</span></sc-for></div></div>
+<div style="border-radius:18px;background:#222628;border:1px solid rgba(243,241,234,.1);padding:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px"><b style="font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ sage }}">{{ t.sideHall }}</b><span style="font-size:12px;color:#BDBAB3">{{ t.freeLbl }}</span></div><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ ogSide }}" as="x" hint-placeholder-count="3"><span style="min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:#272B2E;color:#ECE9E2;border:1.5px solid rgba(243,241,234,.14);font:800 15px Montserrat,sans-serif;white-space:nowrap">{{ x }}</span></sc-for></div></div>
+</div>
+<p style="margin:0;font-size:14px;color:{{ acH }};font-weight:700">{{ t.ogCheck }}</p>
+</div>
+</sc-if>
+<sc-if value="{{ vLista }}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px"><b style="font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ sage }}">{{ t.mainHall }}</b><span style="font-size:12px;color:#BDBAB3">{{ mainCount }}</span></div>
+<sc-for list="{{ mainRows }}" as="c" hint-placeholder-count="5"><a href="{{ c.href }}" style="min-height:52px;display:flex;align-items:center;gap:14px;padding:0 14px 0 16px;border-radius:12px;background:#272B2E;border:1.5px solid {{ c.bd }};color:#ECE9E2;text-decoration:none" style-hover="background:#2E3337"><b style="font:800 17px Montserrat,sans-serif;width:54px;flex:none">{{ c.time }}</b><span style="width:9px;height:9px;border-radius:50%;background:{{ c.tag }};flex:none"></span><span style="flex:1;min-width:0;font-weight:700;font-size:15px">{{ c.c }}</span><span style="font-size:12px;color:#BDBAB3">{{ c.dur }}</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#BDBAB3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></sc-for>
+<sc-if value="{{ mainEmpty }}" hint-placeholder-val="{{ false }}"><p style="padding:16px;border-radius:12px;background:#272B2E;margin:0;color:#BDBAB3;font-size:14px">{{ t.noClasses }}</p></sc-if>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px"><b style="font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ sage }}">{{ t.sideHall }}</b><span style="font-size:12px;color:#BDBAB3">{{ sideCount }}</span></div>
+<sc-for list="{{ sideRows }}" as="c" hint-placeholder-count="2"><a href="{{ c.href }}" style="min-height:52px;display:flex;align-items:center;gap:14px;padding:0 14px 0 16px;border-radius:12px;background:#272B2E;border:1.5px solid {{ c.bd }};color:#ECE9E2;text-decoration:none" style-hover="background:#2E3337"><b style="font:800 17px Montserrat,sans-serif;width:54px;flex:none">{{ c.time }}</b><span style="width:9px;height:9px;border-radius:50%;background:{{ c.tag }};flex:none"></span><span style="flex:1;min-width:0;font-weight:700;font-size:15px">{{ c.c }}</span><span style="font-size:12px;color:#BDBAB3">{{ c.dur }}</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#BDBAB3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></sc-for>
+<sc-if value="{{ sideEmpty }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pickOG }}" style="text-align:left;cursor:pointer;padding:16px;border-radius:12px;background:#272B2E;border:1.5px dashed rgba(243,241,234,.2);margin:0;color:#DAD7D0;font:600 14px 'Open Sans',sans-serif">{{ sideEmptyTxt }}</button></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ vSirut }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="border-radius:18px;background:#222628;border:1px solid rgba(243,241,234,.1);padding:16px;display:flex;flex-direction:column;gap:10px"><b style="font:800 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ sage }}">{{ t.mainHall }}</b><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ mainRows }}" as="c" hint-placeholder-count="6"><a href="{{ c.href }}" style="min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;border-radius:10px;background:#272B2E;border:1.5px solid {{ c.bd }};color:#ECE9E2;text-decoration:none;white-space:nowrap" style-hover="background:#2E3337"><b style="font:800 15px Montserrat,sans-serif">{{ c.time }}</b><span style="width:8px;height:8px;border-radius:50%;background:{{ c.tag }}"></span><span style="font-size:13px;font-weight:700;color:#DAD7D0">{{ c.c }}</span></a></sc-for><sc-if value="{{ mainEmpty }}" hint-placeholder-val="{{ false }}"><span style="color:#BDBAB3;font-size:14px">{{ t.noClasses }}</span></sc-if></div></div>
+<div style="border-radius:18px;background:#222628;border:1px solid rgba(243,241,234,.1);padding:16px;display:flex;flex-direction:column;gap:10px"><b style="font:800 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ sage }}">{{ t.sideHall }}</b><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ sideRows }}" as="c" hint-placeholder-count="2"><a href="{{ c.href }}" style="min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;border-radius:10px;background:#272B2E;border:1.5px solid {{ c.bd }};color:#ECE9E2;text-decoration:none;white-space:nowrap" style-hover="background:#2E3337"><b style="font:800 15px Montserrat,sans-serif">{{ c.time }}</b><span style="width:8px;height:8px;border-radius:50%;background:{{ c.tag }}"></span><span style="font-size:13px;font-weight:700;color:#DAD7D0">{{ c.c }}</span></a></sc-for><sc-if value="{{ sideEmpty }}" hint-placeholder-val="{{ false }}"><span style="color:#BDBAB3;font-size:14px">{{ sideEmptyTxt }}</span></sc-if></div></div>
+</div>
+</sc-if>
+<sc-if value="{{ vJana }}" hint-placeholder-val="{{ false }}">
+<div style="margin:0 calc(-1 * clamp(20px,5vw,48px));padding:0 clamp(20px,5vw,48px) 30px;overflow-x:auto">
+<div style="min-width:1000px;display:grid;grid-template-columns:72px 1fr;gap:10px 12px;align-items:center">
+<span style="position:sticky;left:0;z-index:4;align-self:stretch;background:#1C1F21"></span><div style="position:relative;height:26px;border-bottom:1px solid rgba(243,241,234,.14)"><sc-for list="{{ janaTicks }}" as="k" hint-placeholder-count="9"><span style="position:absolute;left:{{ k.x }};bottom:6px;transform:translateX(-50%);font:800 13px Montserrat,sans-serif;color:#ECE9E2">{{ k.l }}</span><span style="position:absolute;left:{{ k.x }};bottom:-1px;width:1px;height:5px;background:rgba(243,241,234,.4)"></span></sc-for></div>
+<b style="position:sticky;left:0;z-index:4;align-self:stretch;display:flex;align-items:center;background:#1C1F21;font:800 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ sage }}">{{ t.mainHall }}</b><div style="position:relative;height:78px;border-radius:12px;background:#222628;border:1px solid rgba(243,241,234,.12)"><sc-if value="{{ showNow }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-2px;bottom:-2px;left:{{ nowX }};width:2px;background:#E8705A;z-index:3"></span></sc-if><sc-for list="{{ janaGrid }}" as="k" hint-placeholder-count="8"><span style="position:absolute;top:0;bottom:0;left:{{ k.x }};width:1px;background:rgba(243,241,234,.1)"></span></sc-for><sc-for list="{{ janaMainFree }}" as="f" hint-placeholder-count="3"><span style="position:absolute;top:6px;bottom:6px;left:{{ f.x }};width:{{ f.w }};border-radius:8px;background:{{ f.bg }};border:1.5px dashed {{ f.bd }};display:flex;align-items:center;justify-content:center;font:800 13px Montserrat,sans-serif;color:{{ f.fg }};overflow:hidden;white-space:nowrap">{{ f.l }}</span></sc-for><sc-for list="{{ janaMain }}" as="c" hint-placeholder-count="6"><a href="{{ c.href }}" style="position:absolute;top:6px;bottom:6px;left:{{ c.x }};width:{{ c.w }};border-radius:8px;background:{{ c.tag }};color:#0B0B0C;opacity:{{ c.op }};padding:6px 5px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden;text-decoration:none;white-space:nowrap"><b style="font:800 16px/1 Montserrat,sans-serif;letter-spacing:-.01em">{{ c.time }}</b><span style="font:700 11px/1.1 'Open Sans',sans-serif;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis">{{ c.c }}</span></a></sc-for></div>
+<b style="position:sticky;left:0;z-index:4;align-self:stretch;display:flex;align-items:center;background:#1C1F21;font:800 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ sage }}">{{ t.sideHall }}</b><div style="position:relative;height:78px;border-radius:12px;background:#222628;border:1px solid rgba(243,241,234,.12)"><sc-if value="{{ showNow }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-2px;bottom:-2px;left:{{ nowX }};width:2px;background:#E8705A;z-index:3"></span><span style="position:absolute;left:{{ nowX }};bottom:-24px;transform:translateX(-50%);padding:3px 8px;border-radius:999px;background:#E8705A;color:#0B0B0C;font:800 12px Montserrat,sans-serif;white-space:nowrap;z-index:3">{{ nowL }}</span></sc-if><sc-for list="{{ janaGrid }}" as="k" hint-placeholder-count="8"><span style="position:absolute;top:0;bottom:0;left:{{ k.x }};width:1px;background:rgba(243,241,234,.1)"></span></sc-for><sc-for list="{{ janaSideFree }}" as="f" hint-placeholder-count="2"><span style="position:absolute;top:6px;bottom:6px;left:{{ f.x }};width:{{ f.w }};border-radius:8px;background:{{ f.bg }};border:1.5px dashed {{ f.bd }};display:flex;align-items:center;justify-content:center;font:800 13px Montserrat,sans-serif;color:{{ f.fg }};overflow:hidden;white-space:nowrap">{{ f.l }}</span></sc-for><sc-for list="{{ janaSide }}" as="c" hint-placeholder-count="2"><a href="{{ c.href }}" style="position:absolute;top:6px;bottom:6px;left:{{ c.x }};width:{{ c.w }};border-radius:8px;background:{{ c.tag }};color:#0B0B0C;opacity:{{ c.op }};padding:6px 5px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden;text-decoration:none;white-space:nowrap"><b style="font:800 16px/1 Montserrat,sans-serif;letter-spacing:-.01em">{{ c.time }}</b><span style="font:700 11px/1.1 'Open Sans',sans-serif;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis">{{ c.c }}</span></a></sc-for></div>
+</div>
+</div>
+<p style="margin:2px 0 0;font-size:13px;color:#BDBAB3">{{ janaHint }}</p>
+</sc-if>
+<sc-if value="{{ vViikko }}" hint-placeholder-val="{{ false }}">
+<div style="margin:0 calc(-1 * clamp(20px,5vw,48px));padding:0 clamp(20px,5vw,48px) 6px;overflow-x:auto">
+<div style="display:grid;grid-template-columns:repeat(7,minmax(128px,1fr));gap:8px">
+<sc-for list="{{ weekCols }}" as="w" hint-placeholder-count="7">
+<div style="border-radius:16px;background:#222628;border:1.5px solid {{ w.bd }};padding:10px;display:flex;flex-direction:column;gap:6px">
+<b style="font:800 15px Montserrat,sans-serif;padding:2px 4px 6px;color:{{ w.fg }}">{{ w.label }}</b>
+<sc-for list="{{ w.main }}" as="c" hint-placeholder-count="5"><a href="{{ c.href }}" style="display:flex;flex-direction:column;gap:1px;padding:6px 8px;border-radius:8px;background:#272B2E;border-left:3px solid {{ c.tag }};color:#ECE9E2;text-decoration:none" style-hover="background:#2E3337"><b style="font:800 13px Montserrat,sans-serif">{{ c.time }}</b><span style="font-size:12px;color:#DAD7D0;font-weight:600">{{ c.c }}</span></a></sc-for>
+<sc-if value="{{ w.hasSide }}" hint-placeholder-val="{{ false }}"><span style="font:800 10px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ sage }};padding:8px 4px 0;border-top:1px dashed rgba(243,241,234,.15);margin-top:4px">{{ t.sideHall }}</span>
+<sc-for list="{{ w.side }}" as="c" hint-placeholder-count="2"><a href="{{ c.href }}" style="display:flex;flex-direction:column;gap:1px;padding:6px 8px;border-radius:8px;background:#272B2E;border-left:3px solid {{ c.tag }};color:#ECE9E2;text-decoration:none" style-hover="background:#2E3337"><b style="font:800 13px Montserrat,sans-serif">{{ c.time }}</b><span style="font-size:12px;color:#DAD7D0;font-weight:600">{{ c.c }}</span></a></sc-for></sc-if>
+<sc-for list="{{ w.og }}" as="x" hint-placeholder-count="0"><span style="padding:7px 8px;border-radius:8px;background:{{ ac }};color:#0B0B0C;font:800 13px Montserrat,sans-serif">{{ x }}</span></sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ isOG }}" hint-placeholder-val="{{ false }}"><p style="margin:10px 0 0;font-size:14px;color:{{ acH }};font-weight:700">{{ t.wholeFree }} · {{ t.ogCheck }}</p></sc-if>
+</sc-if>
+<p style="font-size:14px;color:#BDBAB3;margin:18px 0 0">{{ t.bookA }} <a href="#/aloita" style="color:{{ acH }};font-weight:700">{{ t.bookB }}</a></p>
+</div>
+</section>
+<section id="tuntityypit" style="scroll-margin-top:96px;padding:clamp(32px,5vw,56px) clamp(20px,5vw,48px) clamp(56px,8vw,104px);border-top:1px solid rgba(243,241,234,.12)">
+<div style="max-width:1120px;margin:0 auto">
+<h2 style="font:800 clamp(28px,3.8vw,44px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 24px">{{ t.classesH }}</h2>
+<ul style="list-style:none;margin:0;padding:0;border-radius:18px;background:#272B2E;border:1px solid rgba(243,241,234,.11);overflow:hidden">
+<sc-for list="{{ classes }}" as="c" hint-placeholder-count="6">
+<li style="display:flex;flex-wrap:wrap;gap:6px 20px;align-items:flex-start;padding:16px clamp(16px,2.4vw,22px);border-bottom:1px solid rgba(243,241,234,.11)">
+<div style="flex:0 0 170px;display:flex;flex-direction:column;gap:6px;align-items:flex-start"><span style="border-radius:999px;padding:3px 10px;background:{{ c.tag }};color:{{ c.tagFg }};font:800 11px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase">{{ c.t }}</span><span style="font:700 12px Montserrat,sans-serif;color:#BDBAB3">{{ c.sub }}</span></div>
+<div style="flex:1 1 280px;display:flex;flex-direction:column;gap:4px;min-width:0"><p style="margin:0;font-size:15px;line-height:1.5;color:#D9DCDE">{{ c.d }}</p><sc-if value="{{ c.hasNote }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:13px;line-height:1.4;color:#BDBAB3">{{ c.note }}</p></sc-if></div>
+<div style="flex:none;align-self:center"><sc-if value="{{ c.hasLink }}" hint-placeholder-val="{{ false }}"><a href="{{ c.href }}" style="font:800 13px Montserrat,sans-serif;color:{{ acH }};text-decoration:none;white-space:nowrap">{{ c.lnk }} →</a></sc-if></div>
+</li>
+</sc-for>
+</ul>
+<a href="#/meista/tiimi" style="margin-top:16px;border-radius:22px;background:#1E4A2E;color:#ECE9E2;text-decoration:none;padding:clamp(18px,3vw,26px);display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px" style-hover="background:#2A5E3A;color:#ECE9E2">
+<span style="flex:1 1 260px;display:flex;flex-direction:column;gap:4px"><b style="font:800 clamp(19px,2.2vw,24px)/1.2 Montserrat,sans-serif">{{ t.teamTeaserH }}</b><span style="font-size:15px;line-height:1.5;color:#DAD7D0">{{ t.teamTeaserSub }}</span></span>
+<span style="flex:0 0 auto;min-height:50px;display:inline-flex;align-items:center;gap:10px;padding:0 22px;border-radius:14px;background:{{ ac }};color:#0B0B0C;font:800 15px Montserrat,sans-serif">{{ t.teamTeaserBtn }}<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0B0B0C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ is.palvelut }}" hint-placeholder-val="{{ false }}">
+<section style="padding:clamp(56px,8vw,104px) clamp(20px,5vw,48px)">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
+<sc-for list="{{ svcList }}" as="v" hint-placeholder-count="9">
+<a href="{{ v.href }}" style="border-radius:20px;overflow:hidden;background:#272B2E;border:1px solid rgba(243,241,234,.11);text-decoration:none;color:#ECE9E2;display:flex;flex-direction:column" style-hover="background:#2E3337;color:#ECE9E2"><figure style="margin:0;aspect-ratio:16/10;border-bottom:2px dashed rgba(243,241,234,.18);background:linear-gradient(160deg,#1E4A2E,#1C1F21);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgba(243,241,234,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><figcaption style="font-size:12px;line-height:1.45;color:#BDBAB3;max-width:260px"><b style="display:block;font:800 10px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ acH }};margin-bottom:4px">{{ t.photoTip }}</b>{{ v.ph }}</figcaption></figure><div style="padding:20px;display:flex;flex-direction:column;gap:6px"><h2 style="font:800 20px Montserrat,sans-serif;margin:0">{{ v.name }}</h2><p style="margin:0;font-size:15px;line-height:1.55;color:#BDBAB3">{{ v.short }}</p></div></a>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ is.palvelu }}" hint-placeholder-val="{{ false }}">
+<section style="background:linear-gradient(180deg,#1E4A2E 0%,#1C1F21 100%);padding:clamp(40px,6vw,80px) clamp(20px,5vw,48px)">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:24px clamp(24px,4vw,56px)">
+<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:14px">
+<nav aria-label="Murupolku" style="font-size:13px;color:rgba(243,241,234,.8);display:flex;gap:8px"><a href="#/" style="color:#ECE9E2">{{ t.home }}</a><span>/</span><a href="#/palvelut" style="color:#ECE9E2">{{ t.nav.palvelut }}</a></nav>
+<h1 style="font:800 clamp(36px,5.6vw,72px)/1 Montserrat,sans-serif;letter-spacing:-.025em;margin:0;text-wrap:balance">{{ svc.h }}</h1>
+<p style="font-size:clamp(16px,1.5vw,19px);margin:0;color:rgba(243,241,234,.88)">{{ svc.short }}</p>
+</div>
+<figure style="margin:0;flex:1 1 340px;min-height:clamp(200px,24vw,300px);border-radius:22px;border:2px dashed rgba(243,241,234,.25);background:rgba(28,31,33,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgba(243,241,234,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><figcaption style="font-size:14px;line-height:1.5;color:#BDBAB3;max-width:340px"><b style="display:block;font:800 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ acH }};margin-bottom:6px">{{ t.photoTip }}</b>{{ svc.ph }}</figcaption></figure>
+</div>
+</section>
+<section style="padding:clamp(40px,6vw,80px) clamp(20px,5vw,48px)">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(24px,4vw,56px);align-items:start">
+<div style="display:flex;flex-direction:column;gap:18px">
+<p style="font-size:18px;line-height:1.65;margin:0;text-wrap:pretty">{{ svc.body }}</p>
+<h2 style="font:800 24px Montserrat,sans-serif;margin:8px 0 0">{{ t.benefitsH }}</h2>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px"><sc-for list="{{ svc.ben }}" as="b" hint-placeholder-count="3"><li style="display:flex;gap:12px;font-size:17px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#D9B77E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{ b }}</li></sc-for></ul>
+</div>
+<aside style="border-radius:22px;background:#1E4A2E;padding:24px;display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{ svc.facts }}" as="f" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(243,241,234,.12);font-size:15px"><span style="color:rgba(243,241,234,.75)">{{ f.k }}</span><b>{{ f.v }}</b></div></sc-for>
+<a href="#/aloita" style="margin-top:16px;min-height:54px;border-radius:14px;background:{{ ac }};color:#0B0B0C;display:flex;align-items:center;justify-content:center;font:800 15px Montserrat,sans-serif;text-decoration:none">{{ svc.cta }}</a>
+</aside>
+</div>
+<div style="max-width:1200px;margin:clamp(32px,5vw,56px) auto 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b style="margin-right:6px">{{ t.otherSvc }}</b><sc-for list="{{ otherSvcs }}" as="o" hint-placeholder-count="4"><a href="{{ o.href }}" style="min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1.5px solid rgba(243,241,234,.35);color:#ECE9E2;text-decoration:none;font:600 14px 'Open Sans',sans-serif" style-hover="border-color:{{ ac }};color:{{ acH }}">{{ o.name }}</a></sc-for></div>
+</section>
+</sc-if>
+
+<sc-if value="{{ showPrices }}" hint-placeholder-val="{{ true }}">
+<section style="padding:clamp(48px,7vw,96px) clamp(20px,5vw,48px);background:#1C1F21">
+<div style="max-width:1200px;margin:0 auto">
+<sc-if value="{{ is.home }}" hint-placeholder-val="{{ true }}"><p style="font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D9B77E;margin:0 0 14px">{{ t.pricesEyebrow }}</p><h2 style="font:800 clamp(30px,4.2vw,48px)/1.04 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 32px">{{ t.pricesH }}</h2></sc-if>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;align-items:stretch">
+<sc-for list="{{ prices }}" as="p" hint-placeholder-count="3">
+<article style="border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;gap:12px;background:{{ p.bg }};border:1.5px solid {{ p.bd }}">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px"><h3 style="font:800 22px Montserrat,sans-serif;margin:0">{{ p.n }}</h3><sc-if value="{{ p.featured }}" hint-placeholder-val="{{ false }}"><span style="background:{{ ac }};color:#0B0B0C;border-radius:999px;padding:4px 12px;font:800 12px Montserrat,sans-serif">{{ t.popular }}</span></sc-if></div>
+<div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px"><span style="display:flex;align-items:baseline;gap:4px"><b style="font:800 52px/1 Montserrat,sans-serif;letter-spacing:-.03em">{{ p.price }} €</b><span style="font-size:16px;font-weight:600;color:#BDBAB3">{{ p.unit }}</span></span><span style="display:flex;align-items:baseline;gap:4px;padding-left:14px;border-left:1px solid rgba(243,241,234,.18)"><b style="font:800 24px/1 Montserrat,sans-serif;letter-spacing:-.02em;color:{{ acH }}">{{ p.red }} €<sup style="font-size:14px">*</sup></b><span style="font-size:13px;font-weight:600;color:#BDBAB3">{{ t.redLbl }}</span></span></div>
+<p style="margin:0;font-size:15px;line-height:1.55;flex:1;color:#DAD7D0">{{ p.d }}</p>
+<a href="https://holvi.com/shop/crossfitharju/" target="_blank" rel="noopener" style="min-height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:800 15px Montserrat,sans-serif;text-decoration:none;background:{{ p.btnBg }};color:{{ p.btnFg }};border:1.5px solid {{ p.btnBd }}">{{ p.cta }}</a>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ is.home }}" hint-placeholder-val="{{ true }}"><div style="margin-top:24px"><a href="#/hinnasto" style="font:700 15px Montserrat,sans-serif;color:{{ acH }}">{{ t.allPrices }}</a></div></sc-if>
+<div style="margin-top:20px;border-radius:16px;border:1px solid rgba(243,241,234,.1);padding:16px 18px;display:flex;gap:12px;align-items:flex-start"><b style="font:800 18px/1.2 Montserrat,sans-serif;color:{{ acH }}">*</b><div style="display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55;color:#DAD7D0"><b style="font:800 14px Montserrat,sans-serif;color:#ECE9E2">{{ t.discH }}</b><span>{{ t.discNote }}</span><span style="color:#BDBAB3">{{ t.discNote2 }}</span></div></div>
+<sc-if value="{{ is.hinnasto }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:56px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px"><div><p style="font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D9B77E;margin:0 0 12px">{{ t.shopEyebrow }}</p><h2 style="font:800 clamp(26px,3.4vw,40px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:0">{{ t.shopH }}</h2></div><a href="https://holvi.com/shop/crossfitharju/" target="_blank" rel="noopener" style="min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:12px;border:1.5px solid rgba(243,241,234,.35);color:#ECE9E2;font:800 14px Montserrat,sans-serif;text-decoration:none" style-hover="border-color:{{ ac }};color:{{ acH }}">{{ t.shop }}</a></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px">
+<sc-for list="{{ t.shopItems }}" as="it" hint-placeholder-count="4">
+<article style="border-radius:20px;background:#272B2E;border:1px solid rgba(243,241,234,.12);padding:22px;display:flex;flex-direction:column;gap:10px">
+<span style="align-self:flex-start;border-radius:999px;padding:4px 10px;background:#1E4A2E;color:{{ acH }};font:800 11px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase">{{ it.tag }}</span>
+<h3 style="font:800 20px Montserrat,sans-serif;margin:0">{{ it.h }}</h3>
+<p style="margin:0;font-size:14px;line-height:1.6;color:#DAD7D0">{{ it.d }}</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;flex:1"><sc-for list="{{ it.list }}" as="x" hint-placeholder-count="3"><li style="display:flex;gap:8px;font-size:14px;color:#ECE9E2"><span aria-hidden="true" style="color:{{ ac }};font-weight:800">–</span>{{ x }}</li></sc-for></ul>
+<div style="display:flex;align-items:baseline;justify-content:flex-start;gap:10px;padding-top:12px;border-top:1px solid rgba(243,241,234,.1)"><a href="https://holvi.com/shop/crossfitharju/" target="_blank" rel="noopener" style="font:800 13px Montserrat,sans-serif;color:{{ acH }};text-decoration:none">{{ it.cta }} →</a></div>
+</article>
+</sc-for>
+</div>
+</div></sc-if>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ showValues }}" hint-placeholder-val="{{ true }}">
+<section style="padding:clamp(56px,8vw,104px) clamp(20px,5vw,48px);background:#222628">
+<div style="max-width:1200px;margin:0 auto">
+<p style="font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:{{ acH }};margin:0 0 14px">{{ t.valuesEyebrow }}</p>
+<h2 style="font:800 clamp(30px,4.2vw,48px)/1.04 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 32px">{{ t.valuesH }}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px">
+<sc-for list="{{ values }}" as="v" hint-placeholder-count="3">
+<article style="display:flex;flex-direction:column;gap:14px"><img src="{{ v.img }}" alt="{{ v.t }}" loading="lazy" style="width:100%;aspect-ratio:{{ valAR }};object-fit:cover;border-radius:18px"><h3 style="font:800 22px Montserrat,sans-serif;margin:0">{{ v.t }}</h3><p style="margin:0;font-size:15px;line-height:1.65;color:#DAD7D0">{{ v.d }}</p></article>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ is.home }}" hint-placeholder-val="{{ true }}">
+<section aria-label="{{ t.quotesEyebrow }}" style="padding:clamp(36px,4.5vw,56px) clamp(20px,5vw,48px);background:#1C1F21;border-top:1px solid rgba(243,241,234,.12);border-bottom:1px solid rgba(243,241,234,.12)">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(20px,4vw,56px)">
+<div style="flex:0 1 200px;display:flex;flex-direction:column;gap:10px">
+<p style="font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D9B77E;margin:0">{{ t.quotesEyebrow }}</p>
+<p style="font:800 18px/1.3 Montserrat,sans-serif;margin:0">{{ t.quotesH }}</p>
+</div>
+<blockquote aria-live="polite" style="flex:999 1 520px;min-width:0;margin:0;display:flex;gap:16px;align-items:flex-start;min-height:clamp(96px,9vw,112px)">
+<span aria-hidden="true" style="font:800 64px/0.8 Montserrat,sans-serif;color:{{ ac }};flex:none">“</span>
+<p style="margin:0;font:600 clamp(19px,2vw,26px)/1.4 'Open Sans',sans-serif;color:#ECE9E2;text-wrap:pretty">{{ quote }}</p>
+</blockquote>
+<div style="flex:0 0 auto;display:flex;align-items:center;gap:6px">
+<button onClick="{{ prevQ }}" aria-label="{{ t.prevQ }}" style="width:44px;height:44px;border-radius:999px;border:1.5px solid rgba(243,241,234,.4);background:transparent;display:grid;place-items:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ECE9E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<sc-for list="{{ qDots }}" as="d" hint-placeholder-count="4"><button onClick="{{ d.pick }}" aria-label="{{ d.label }}" aria-pressed="{{ d.on }}" style="width:24px;height:44px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0"><span style="width:{{ d.w }};height:8px;border-radius:999px;background:{{ d.bg }};display:block"></span></button></sc-for>
+<button onClick="{{ nextQ }}" aria-label="{{ t.nextQ }}" style="width:44px;height:44px;border-radius:999px;border:1.5px solid rgba(243,241,234,.4);background:transparent;display:grid;place-items:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ECE9E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ is.meista }}" hint-placeholder-val="{{ false }}">
+<section style="padding:clamp(56px,8vw,104px) clamp(20px,5vw,48px)">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,5vw,64px);align-items:start">
+<div style="display:flex;flex-direction:column;gap:18px">
+<p style="font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:{{ acH }};margin:0">{{ t.storyEyebrow }}</p>
+<h2 style="font:800 clamp(30px,4.2vw,48px)/1.04 Montserrat,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance">{{ t.storyH }}</h2>
+<sc-for list="{{ t.storyLead }}" as="p" hint-placeholder-count="3"><p style="margin:0;font-size:17px;line-height:1.7;color:#DAD7D0;text-wrap:pretty">{{ p }}</p></sc-for>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px"><sc-for list="{{ t.storyStats }}" as="k" hint-placeholder-count="3"><div style="flex:1 1 140px;border-radius:16px;background:#272B2E;border:1px solid rgba(243,241,234,.12);padding:14px 16px;display:flex;flex-direction:column;gap:2px"><b style="font:800 28px/1 Montserrat,sans-serif;color:{{ ac }}">{{ k.v }}</b><span style="font-size:13px;color:#BDBAB3">{{ k.l }}</span></div></sc-for></div>
+</div>
+<figure style="margin:0;position:relative;aspect-ratio:{{ storyAR }};border-radius:22px;border:2px dashed rgba(243,241,234,.25);background:#272B2E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;text-align:center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgba(243,241,234,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><figcaption style="font-size:14px;line-height:1.5;color:#BDBAB3;max-width:300px"><b style="display:block;font:800 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ acH }};margin-bottom:6px">{{ t.photoTip }}</b>{{ t.storyPhoto }}</figcaption></figure>
+</div>
+</section>
+
+<section style="padding:0 clamp(20px,5vw,48px) clamp(56px,8vw,104px)">
+<div style="max-width:1200px;margin:0 auto">
+<p style="font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D9B77E;margin:0 0 14px">{{ t.tlEyebrow }}</p>
+<h2 style="font:800 clamp(28px,3.8vw,44px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 36px">{{ t.tlH }}</h2>
+<ol style="list-style:none;margin:0;padding:0;position:relative;display:flex;flex-direction:column;gap:22px">
+<sc-for list="{{ t.timeline }}" as="m" hint-placeholder-count="6">
+<li style="display:flex;flex-direction:{{ tl.dir }};gap:{{ tl.gap }};align-items:stretch">
+<div style="flex:none;width:{{ tl.w }};display:flex;flex-direction:{{ tl.ydir }};align-items:{{ tl.yal }};gap:10px">
+<b style="font:800 clamp(22px,2.6vw,32px)/1 Montserrat,sans-serif;letter-spacing:-.02em;color:{{ ac }}">{{ m.y }}</b>
+<span style="font:700 12px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#BDBAB3">{{ m.s }}</span>
+<span aria-hidden="true" style="display:{{ tl.line }};flex:1;width:2px;margin-left:10px;background:rgba(243,241,234,.12);min-height:24px"></span>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:16px;border-radius:22px;background:#272B2E;border:1px solid rgba(243,241,234,.12);padding:14px">
+<div style="flex:1 1 300px;padding:12px 10px;display:flex;flex-direction:column;gap:10px"><h3 style="font:800 21px/1.2 Montserrat,sans-serif;margin:0">{{ m.h }}</h3><p style="margin:0;font-size:16px;line-height:1.65;color:#DAD7D0">{{ m.d }}</p></div>
+<figure style="margin:0;flex:1 1 280px;min-height:{{ tl.ph }};border-radius:16px;border:2px dashed rgba(243,241,234,.22);background:#1C1F21;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgba(243,241,234,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><figcaption style="font-size:13px;line-height:1.5;color:#BDBAB3"><b style="display:block;font:800 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ acH }};margin-bottom:4px">{{ t.photoTip }}</b>{{ m.p }}</figcaption></figure>
+</div>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<section id="tiimi" style="scroll-margin-top:96px;padding:clamp(56px,8vw,104px) clamp(20px,5vw,48px);background:#222628">
+<div style="max-width:1200px;margin:0 auto">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px">
+<div style="max-width:640px"><p style="font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:{{ acH }};margin:0 0 14px">{{ t.teamEyebrow }}</p><h2 style="font:800 clamp(30px,4.2vw,48px)/1.04 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 14px">{{ t.coachesH }}</h2><p style="margin:0;font-size:17px;line-height:1.65;color:#DAD7D0">{{ t.coachesSub }}</p><sc-if value="{{ mob }}" hint-placeholder-val="{{ false }}"><p style="margin:12px 0 0;font:700 13px Montserrat,sans-serif;color:{{ acH }}">{{ t.swipe }}</p></sc-if></div>
+</div>
+<div style="display:grid;grid-template-columns:{{ tm.cols }};grid-auto-flow:{{ tm.flow }};grid-auto-columns:{{ tm.auto }};overflow-x:{{ tm.ox }};scroll-snap-type:{{ tm.snap }};margin:0 {{ tm.bleed }};padding:0 {{ tm.pad }} {{ tm.pb }};scroll-padding:0 {{ tm.pad }};gap:{{ tm.gap }}">
+<sc-for list="{{ team }}" as="c" hint-placeholder-count="10">
+<article style="scroll-snap-align:start;border-radius:22px;background:#272B2E;border:1px solid rgba(243,241,234,.12);overflow:hidden;display:flex;flex-direction:column">
+<figure style="margin:0;position:relative;aspect-ratio:{{ tm.ar }};border-bottom:2px dashed rgba(243,241,234,.18);background:linear-gradient(160deg,#1E4A2E,#1C1F21);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center">
+<span style="width:76px;height:76px;border-radius:50%;border:2px dashed rgba(243,241,234,.35);display:grid;place-items:center;font:800 24px Montserrat,sans-serif;color:rgba(243,241,234,.7)">{{ c.i }}</span>
+<figcaption style="font-size:12px;line-height:1.45;color:#BDBAB3;max-width:210px"><b style="display:block;font:800 10px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ acH }};margin-bottom:4px">{{ t.photoTip }}</b>{{ c.photo }}</figcaption>
+<span style="position:absolute;top:12px;left:12px;border-radius:999px;padding:4px 10px;background:{{ c.tagBg }};color:{{ c.tagFg }};font:800 10px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase">{{ c.r }}</span>
+</figure>
+<div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1">
+<div><h3 style="font:800 19px Montserrat,sans-serif;margin:0">{{ c.n }}</h3><span style="font-size:13px;color:{{ acH }};font-weight:600">{{ c.focus }}</span></div>
+<p style="margin:0;font-size:14px;line-height:1.6;color:#DAD7D0;flex:1">{{ c.bio }}</p>
+<div style="display:flex;flex-direction:column;gap:6px"><b style="font:800 10px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,241,234,.55)">{{ t.certsH }}</b><div style="display:flex;flex-wrap:wrap;gap:5px"><sc-for list="{{ c.certs }}" as="z" hint-placeholder-count="3"><span style="border-radius:8px;padding:4px 8px;background:#1C1F21;border:1px solid rgba(243,241,234,.12);font-size:12px;font-weight:600">{{ z }}</span></sc-for></div></div>
+</div>
+</article>
+</sc-for>
+</div>
+<div style="max-width:1200px;margin:clamp(40px,6vw,72px) auto 0;border-radius:22px;background:#1E4A2E;padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><h2 style="font:800 clamp(22px,2.8vw,30px) Montserrat,sans-serif;margin:0 0 6px">{{ t.careersH }}</h2><p style="margin:0;color:#DAD7D0">{{ t.careersSub }}</p></div><a href="mailto:crossfitharju@gmail.com" style="min-height:50px;display:inline-flex;align-items:center;padding:0 22px;border-radius:12px;background:{{ ac }};color:#0B0B0C;font:800 14px Montserrat,sans-serif;text-decoration:none">{{ t.careersBtn }}</a></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ is.yhteys }}" hint-placeholder-val="{{ false }}">
+<section style="padding:clamp(40px,6vw,80px) clamp(20px,5vw,48px) 0">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(24px,4vw,48px)">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start">
+<a href="tel:+358453136889" style="min-height:116px;border-radius:18px;background:{{ ac }};color:#0B0B0C;display:flex;flex-direction:column;justify-content:space-between;padding:16px;text-decoration:none"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0B0B0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg><span style="display:flex;flex-direction:column;gap:2px"><b style="font:800 16px Montserrat,sans-serif">{{ t.tiles.call }}</b><span style="font-size:13px;line-height:1.4;color:rgba(28,31,33,.78);font-weight:600">{{ t.tiles.callSub }}</span></span></a>
+<a href="mailto:crossfitharju@gmail.com" style="min-height:116px;border-radius:18px;background:#272B2E;border:1px solid rgba(243,241,234,.11);color:#ECE9E2;display:flex;flex-direction:column;justify-content:space-between;padding:16px;text-decoration:none"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="{{ acH }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg><span style="display:flex;flex-direction:column;gap:2px"><b style="font:800 16px Montserrat,sans-serif">{{ t.tiles.mail }}</b><span style="font-size:13px;line-height:1.4;color:#BDBAB3">{{ t.tiles.mailSub }}</span></span></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=CrossFit+Harju+Onkapannu+2+Jyv%C3%A4skyl%C3%A4" target="_blank" rel="noopener" style="min-height:116px;border-radius:18px;background:#272B2E;border:1px solid rgba(243,241,234,.11);color:#ECE9E2;display:flex;flex-direction:column;justify-content:space-between;padding:16px;text-decoration:none"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="{{ acH }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg><span style="display:flex;flex-direction:column;gap:2px"><b style="font:800 16px Montserrat,sans-serif">{{ t.tiles.route }}</b><span style="font-size:13px;line-height:1.4;color:#BDBAB3">{{ t.tiles.routeSub }}</span></span></a>
+<a href="https://www.instagram.com/crossfitharju/" target="_blank" rel="noopener" style="min-height:116px;border-radius:18px;background:#272B2E;border:1px solid rgba(243,241,234,.11);color:#ECE9E2;display:flex;flex-direction:column;justify-content:space-between;padding:16px;text-decoration:none"><span role="img" aria-label="Instagram" title="Instagram – ikoni tulossa" style="width:34px;height:34px;border-radius:50%;border:1.5px dashed rgba(243,241,234,.45);background:transparent;color:#ECE9E2;display:grid;place-items:center;font:800 11px Montserrat,sans-serif;letter-spacing:.04em;flex:none">IG</span><span style="display:flex;flex-direction:column;gap:2px"><b style="font:800 16px Montserrat,sans-serif">Instagram</b><span style="font-size:13px;line-height:1.4;color:#BDBAB3">{{ t.tiles.igSub }}</span></span></a>
+<div style="grid-column:1/-1;min-height:96px;border-radius:18px;background:#272B2E;border:1.5px solid {{ ac }};color:#ECE9E2;display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;padding:16px 18px">
+<span role="img" aria-label="WhatsApp" title="WhatsApp – ikoni tulossa" style="width:48px;height:48px;border-radius:50%;border:1.5px dashed rgba(243,241,234,.45);display:grid;place-items:center;font:800 13px Montserrat,sans-serif;flex:none">WA</span>
+<span style="flex:1 1 180px;display:flex;flex-direction:column;gap:2px"><b style="font:800 17px Montserrat,sans-serif">{{ t.tiles.wa }}</b><span style="font-size:14px;color:#BDBAB3">{{ t.tiles.waSub }}</span></span>
+<span style="flex:1 1 auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border-radius:12px;background:{{ ac }};color:#0B0B0C;font:800 13px Montserrat,sans-serif;white-space:nowrap">{{ t.tiles.waBtn }}</span>
+</div>
+</div>
+<address style="font-style:normal;border-radius:22px;background:#1E4A2E;padding:24px;display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.6">
+<div><b style="font:800 18px Montserrat,sans-serif">CrossFit Harju</b><br>Onkapannu 2<br>40700 Jyväskylä</div>
+<div><a href="mailto:crossfitharju@gmail.com" style="color:{{ acH }}">crossfitharju@gmail.com</a></div>
+<div><b>{{ t.hours }}</b><br>Oliver Hurrell: <a href="tel:+358453136889" style="color:{{ acH }}">045 313 6889</a><br>Martti Myllynen: <a href="tel:+358442015743" style="color:{{ acH }}">044 201 5743</a></div>
+<div style="font-size:13px;color:rgba(243,241,234,.7)">Harju Athletics Oy</div>
+</address>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ showForm }}" hint-placeholder-val="{{ false }}">
+<section id="lomake" style="scroll-margin-top:96px;padding:clamp(48px,7vw,88px) clamp(20px,5vw,48px)">
+<div style="max-width:720px;margin:0 auto;border-radius:24px;background:#1E4A2E;padding:clamp(24px,4vw,44px)">
+<h2 style="font:800 clamp(26px,3.4vw,36px)/1.1 Montserrat,sans-serif;margin:0 0 20px">{{ formH }}</h2>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><p style="font:700 18px 'Open Sans',sans-serif;margin:0;padding:20px;border-radius:14px;background:rgba(28,31,33,.4);color:{{ acH }}">{{ t.fThanks }}</p></sc-if>
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ submit }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">{{ t.fName }}<input required="required" name="name" autocomplete="name" style="min-height:50px;border-radius:12px;border:1.5px solid rgba(243,241,234,.18);padding:0 14px;font-size:16px;background:#1C1F21;color:#ECE9E2"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">{{ t.fPhone }}<input name="tel" type="tel" autocomplete="tel" style="min-height:50px;border-radius:12px;border:1.5px solid rgba(243,241,234,.18);padding:0 14px;font-size:16px;background:#1C1F21;color:#ECE9E2"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;grid-column:1/-1">{{ t.fEmail }}<input required="required" name="email" type="email" autocomplete="email" style="min-height:50px;border-radius:12px;border:1.5px solid rgba(243,241,234,.18);padding:0 14px;font-size:16px;background:#1C1F21;color:#ECE9E2"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;grid-column:1/-1">{{ t.fMsg }}<textarea name="msg" rows="3" style="border-radius:12px;border:1.5px solid rgba(243,241,234,.18);padding:12px 14px;font-size:16px;resize:vertical;background:#1C1F21;color:#ECE9E2"></textarea></label>
+<button type="submit" style="grid-column:1/-1;min-height:56px;border:0;border-radius:14px;background:{{ ac }};color:#0B0B0C;font:800 16px Montserrat,sans-serif;cursor:pointer">{{ t.fSend }}</button>
+</form>
+</sc-if>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ hasFaq }}" hint-placeholder-val="{{ true }}">
+<section style="padding:clamp(56px,8vw,96px) clamp(20px,5vw,48px);background:#222628">
+<div style="max-width:820px;margin:0 auto">
+<h2 style="font:800 clamp(28px,3.8vw,44px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 20px">{{ t.faqH }}</h2>
+<sc-for list="{{ faqs }}" as="f" hint-placeholder-count="3">
+<div style="border-bottom:1px solid rgba(243,241,234,.12)">
+<h3 style="margin:0"><button onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;background:transparent;cursor:pointer;text-align:left;font:700 17px 'Open Sans',sans-serif;color:#ECE9E2;padding:12px 0">{{ f.q }}<span aria-hidden="true" style="width:32px;height:32px;border-radius:50%;border:1.5px solid {{ f.signBd }};display:grid;place-items:center;font:700 20px/1 Montserrat,sans-serif;color:{{ f.signFg }};flex:none">{{ f.sign }}</span></button></h3>
+<sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 20px;font-size:16px;line-height:1.65;color:#DAD7D0;max-width:680px">{{ f.a }}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ showCta }}" hint-placeholder-val="{{ true }}">
+<section style="padding:clamp(48px,6vw,80px) clamp(20px,5vw,48px);background:#1C1F21">
+<div style="position:relative;overflow:hidden;max-width:1200px;margin:0 auto;border-radius:28px;background:#1E4A2E;padding:clamp(32px,6vw,72px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<svg aria-hidden="true" viewBox="0 0 600 200" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:55%;opacity:.35"><path d="M0 200 L120 70 L190 130 L300 20 L400 120 L470 80 L600 170 L600 200 Z" fill="#173A24"></path><path d="M0 200 L90 120 L170 160 L260 90 L360 170 L450 120 L600 200 Z" fill="#1C1F21"></path></svg>
+<div style="position:relative;max-width:620px"><h2 style="font:800 clamp(28px,4vw,48px)/1.04 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance">{{ t.ctaH }}</h2><p style="margin:0;font-size:17px;line-height:1.6;color:rgba(243,241,234,.88)">{{ t.ctaSub }}</p></div>
+<a href="#/aloita" style="position:relative;min-height:58px;display:inline-flex;align-items:center;gap:10px;padding:0 28px;border-radius:14px;background:{{ ac }};color:#0B0B0C;font:800 16px Montserrat,sans-serif;text-decoration:none" style-hover="background:{{ acH }};color:#0B0B0C">{{ t.book }}<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0B0B0C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</section>
+</sc-if>
+
+</main>
+
+<sc-if value="{{ ftv.vuori }}" hint-placeholder-val="{{ true }}">
+<footer style="background:#141617">
+<svg aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="none" style="display:block;width:100%;height:clamp(60px,9vw,120px);background:#1C1F21"><path d="M0 120 L160 40 L260 90 L420 10 L560 85 L680 45 L820 100 L960 30 L1080 80 L1200 50 L1200 120 Z" fill="#1E4A2E"></path><path d="M0 120 L120 80 L240 110 L380 60 L520 112 L660 78 L800 118 L940 70 L1080 108 L1200 85 L1200 120 Z" fill="#141617"></path></svg>
+<div style="padding:8px clamp(20px,5vw,48px) 28px">
+<div style="max-width:1000px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px">
+<img src="./assets/c3a0e6002f12ec64f4ee81e4ccf03fe5.png" alt="CrossFit Harju" width="150" height="96" loading="lazy" style="width:150px;height:96px;object-fit:contain;object-position:center;display:block">
+<p style="margin:0;font:800 clamp(20px,2.6vw,28px)/1.25 Montserrat,sans-serif">{{ t.heroH1a }} <span style="color:{{ ac }}">{{ t.heroH1b }}</span></p>
+<span style="font-size:15px;color:#DAD7D0">Onkapannu 2, 40700 Jyväskylä · <a href="tel:+358453136889" style="color:#ECE9E2">045 313 6889</a> · <a href="mailto:crossfitharju@gmail.com" style="color:#ECE9E2">crossfitharju@gmail.com</a></span>
+<nav aria-label="Alavalikko" style="display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;font:600 15px 'Open Sans',sans-serif"><sc-for list="{{ navAll }}" as="n" hint-placeholder-count="7"><a href="{{ n.href }}" style="color:#ECE9E2;text-decoration:none" style-hover="color:{{ acH }}">{{ n.label }}</a></sc-for><a href="https://www.crossfitharju.com/blogi" style="color:#ECE9E2;text-decoration:none" style-hover="color:{{ acH }}">{{ t.ft.blog }}</a><a href="https://holvi.com/shop/crossfitharju/" target="_blank" rel="noopener" style="color:#ECE9E2;text-decoration:none" style-hover="color:{{ acH }}">{{ t.ft.shop }}</a></nav>
+<div style="display:flex;gap:8px;align-items:center"><span role="img" aria-label="Instagram" title="Instagram – ikoni tulossa" style="width:44px;height:44px;border-radius:50%;border:1.5px dashed rgba(243,241,234,.45);display:grid;place-items:center;font:800 11px Montserrat,sans-serif;color:#ECE9E2;flex:none">IG</span><span role="img" aria-label="Facebook" title="Facebook – ikoni tulossa" style="width:44px;height:44px;border-radius:50%;border:1.5px dashed rgba(243,241,234,.45);display:grid;place-items:center;font:800 11px Montserrat,sans-serif;color:#ECE9E2;flex:none">FB</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><div style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:14px;background:#272B2E;border:1px solid rgba(243,241,234,.1)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="{{ ac }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg><span style="display:flex;flex-direction:column;line-height:1.25"><b style="font:800 14px Montserrat,sans-serif;letter-spacing:.02em">CrossFit® Affiliate</b><span style="font-size:12px;color:#BDBAB3">{{ t.ft.licCf }}</span></span></div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:14px;background:#272B2E;border:1px solid rgba(243,241,234,.1)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="{{ ac }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg><span style="display:flex;flex-direction:column;line-height:1.25"><b style="font:800 14px Montserrat,sans-serif;letter-spacing:.02em">HYROX® Training Club</b><span style="font-size:12px;color:#BDBAB3">{{ t.ft.licHx }}</span></span></div>
+</div>
+<div style="width:100%;padding-top:20px;border-top:1px solid rgba(243,241,234,.1);display:flex;flex-direction:column;gap:8px;align-items:center;font-size:13px;color:rgba(243,241,234,.65)"><span>© Harju Athletics Oy · CrossFit Harju · {{ t.ft.tm }}</span><a href="https://www.crossfitharju.com/tietosuojaseloste" style="color:rgba(243,241,234,.8)">{{ t.ft.privacy }}</a></div>
+</div>
+</div>
+</footer>
+</sc-if>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ylapalkki":{"editor":"enum","options":["perus","kelluva","lapinakyva","info","minimi"],"default":"kelluva"},"aikataulu":{"editor":"enum","options":["lista","sirut","aikajana","viikko"],"default":"aikajana"},"$preview":{"width":1280,"height":5400}}'>
+// CrossFit Harju – nykyinen brändi, tumma teema
+// Pohja: metsänmusta · Brändivihreä: #1E4A2E · Korostus: kupari/hiekka · Tuki: salvia
+const BG = '#1C1F21', CARD = '#272B2E', GREEN = '#1E4A2E', SAGE = '#D9B77E', TXT = '#ECE9E2';
+// Korostusväri: Sammal. COPPER = napit ja korostukset, ACH = hover ja tekstilinkit
+const COPPER = '#46C45A', ACH = '#7ED98A';
+const IMG = {
+  hero: './assets/e52fff2f384fbaa9c021efbeb2aa0370.jpg',
+  v1: './assets/c38e42e2a0e852f5fca44a388a573da3.jpg',
+  v2: './assets/4a144f71abff404d45172b84521cc969.jpg',
+  v3: './assets/6f4fbb62858772e8912fe375615f43cc.jpg',
+  coach: './assets/6cfce026aae051dc26879ba33ac5a94c.jpg'
+};
+
+// Esimerkkiaikataulu – vaihda oikeaan (tai korvaa varausjärjestelmän upotuksella)
+// Viikkoaikataulu: [aika, tyyppi, sali] · sali 'side' = sivusali
+const WD = ['07:00', '09:00', '10:15', '14:40', '15:45', '17:00', '18:15', '19:20'];
+const day = (list) => list.slice().sort((a, b) => a[0].localeCompare(b[0]));
+const SCH = [
+  day(WD.map(t => [t, 'WOD']).concat([['12:00', 'K60'], ['16:20', 'WOD', 'side'], ['17:30', 'WOD', 'side']])),
+  day(WD.map(t => [t, t === '10:15' ? 'MamaWOD' : 'WOD']).concat([['16:20', 'WOD', 'side'], ['17:30', 'WOD', 'side']])),
+  day(WD.filter(t => t !== '07:00' && t !== '14:40').map(t => [t, t === '19:20' ? 'WOD80' : 'HYROX']).concat([['12:00', 'K60']])),
+  day(WD.map(t => [t, t === '10:15' ? 'MamaWOD' : 'WOD']).concat([['16:20', 'WOD', 'side'], ['17:30', 'WOD', 'side'], ['18:30', 'Juniorit', 'side']])),
+  day(WD.filter(t => t !== '19:20').map(t => [t, 'WOD'])),
+  [['09:00', 'WOD80'], ['10:45', 'WOD'], ['12:00', 'WOD']],
+  [['10:00', 'WOD80'], ['12:00', 'HYROX'], ['13:15', 'HYROX']]
+];
+const DUR = (type) => type === 'WOD80' ? 80 : 60;
+const toMin = (t) => parseInt(t.slice(0, 2), 10) * 60 + parseInt(t.slice(3), 10);
+const toHM = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+// Open Gym: vapaat välit (väh. 30 min) per sali; 0 = aamusta, 1440 = eteenpäin
+const gaps = (cls) => { const busy = cls.map(c => [toMin(c[0]), toMin(c[0]) + DUR(c[1])]).sort((x, y) => x[0] - y[0]); const out = []; let cur = 0; busy.forEach(([s0, e0]) => { if (s0 - cur >= 30) out.push([cur, s0]); cur = Math.max(cur, e0); }); if (1440 - cur >= 30) out.push([cur, 1440]); return out; };
+const isect = (A, B) => { const out = []; A.forEach(([a0, a1]) => B.forEach(([b0, b1]) => { const s0 = Math.max(a0, b0), e0 = Math.min(a1, b1); if (e0 - s0 >= 30) out.push([s0, e0]); })); return out; };
+const early = (iv) => iv.filter(([s0, e0]) => !(s0 === 0 && e0 <= 450));
+const FREE = SCH.map(list => { const m = early(gaps(list.filter(c => c[2] !== 'side'))); const sd = gaps(list.filter(c => c[2] === 'side')); return { main: m, side: sd, whole: early(isect(m, sd)), sideAll: sd.length === 1 && sd[0][0] === 0 && sd[0][1] === 1440 }; });
+const TYPE = { WOD: { tag: SAGE, tagFg: BG, bd: 'rgba(243,241,234,.12)', ac: ACH }, HYROX: { tag: COPPER, tagFg: BG, bd: COPPER, ac: ACH }, 'Open Gym': { tag: '#858A8D', tagFg: TXT, bd: 'rgba(243,241,234,.12)', ac: ACH }, 'MamaWOD': { tag: '#E6D8BC', tagFg: BG, bd: 'rgba(243,241,234,.12)', ac: ACH }, WOD80: { tag: '#8FCBE0', tagFg: BG, bd: 'rgba(243,241,234,.12)', ac: ACH }, K60: { tag: '#DAD7D0', tagFg: BG, bd: 'rgba(243,241,234,.12)', ac: ACH }, Juniorit: { tag: '#D6A673', tagFg: BG, bd: 'rgba(243,241,234,.12)', ac: ACH } };
+const LBL = (k, L) => k === 'HYROX' ? 'HYROX WOD' : k === 'Juniorit' && L === 'en' ? 'Juniors' : k;
+
+const SVC = [
+  { id: 'wod', img: 'hero', fi: { ph: 'Täysi ryhmä kesken WODin: tangot, kahvakuulat ja valmentaja kannustamassa – liikettä ja hikeä.', name: 'WOD', h: 'WOD-tunnit Jyväskylässä', short: 'Päivän treeni valmentajan johdolla – skaalattuna juuri sinun tasollesi.', body: 'WOD (Workout of the Day) on CrossFit Harjun perustunti. 60 minuutin tunnilla on ohjeistus, lämmittely sekä voima-, taito- tai kestävyysosio. Valmentaja skaalaa jokaisen liikkeen sinulle sopivaksi, joten samalla tunnilla treenaavat niin aloittelijat kuin kokeneet.', ben: ['Valmennettu 60 min tunti', 'Liikkeet skaalataan tasollesi', 'Monipuolinen ohjelma viikosta toiseen'], facts: [['Kenelle', 'Kaikille tasoille'], ['Kesto', '60 min'], ['Tunteja', 'Joka päivä']], cta: 'Varaa ilmainen tutustuminen' }, en: { ph: 'A full class mid-WOD: barbells, kettlebells and a coach cheering – motion and sweat.', name: 'WOD', h: 'WOD classes in Jyväskylä', short: 'The workout of the day, coached and scaled to your level.', body: 'The WOD (Workout of the Day) is CrossFit Harju’s core class. Each 60-minute class has a briefing, warm-up and a strength, skill or conditioning part. Your coach scales every movement, so beginners and experienced athletes train side by side.', ben: ['Coached 60-min class', 'Movements scaled to you', 'Varied programming week to week'], facts: [['For', 'All levels'], ['Duration', '60 min'], ['Classes', 'Every day']], cta: 'Book a free intro' } },
+  { id: 'hyrox', img: 'v3', fi: { ph: 'Kelkan työntö tai juoksu asemien välissä, ajanottokello näkyvissä taustalla.', name: 'HYROX', h: 'HYROX-treenit Jyväskylässä', short: 'Valmistaudu HYROX-kisaan valmentajan johdolla.', body: 'HYROX yhdistää juoksun ja kahdeksan toiminnallista asemaa. Harjoittelemme kisan lajit, rakennamme kestävyyttä ja vauhtia – oli edessä ensimmäinen tai seuraava kisa.', ben: ['Kisalajien tekniikka', 'Kestävyyttä ja vauhtia', 'Treeniä porukassa'], facts: [['Kenelle', 'Kaikille tasoille'], ['Kesto', '60 min'], ['Muoto', 'Ryhmätunti']], cta: 'Kokeile HYROXia' }, en: { ph: 'Sled push or running between stations, the race clock visible in the background.', name: 'HYROX', h: 'HYROX training in Jyväskylä', short: 'Prepare for your HYROX race with a coach.', body: 'HYROX combines running with eight functional workout stations. We practise every station and build your endurance and pace – whether it is your first race or your next.', ben: ['Station technique', 'Endurance and pace', 'Train as a group'], facts: [['For', 'All levels'], ['Duration', '60 min'], ['Format', 'Group class']], cta: 'Try HYROX' } },
+  { id: 'dropin', img: 'hero', fi: { ph: 'Vieraileva treenaaja kättelee valmentajaa salin ovella, CrossFit Harju -logo taustalla.', name: 'Drop-in', h: 'Drop-in CrossFit Jyväskylässä', short: 'Matkalla Jyväskylässä? Tule treenaamaan kanssamme.', body: 'Treenaatko CrossFitiä toisella salilla? Olet lämpimästi tervetullut drop-in-treenaajaksi WOD- ja HYROX-tunneillemme. Ilmoita tulostasi etukäteen, niin varaamme sinulle paikan.', ben: ['Valmennettu WOD-tunti', 'Lämmin vastaanotto', 'Valmennusta myös englanniksi'], facts: [['Kenelle', 'CrossFit-kokemus'], ['Kesto', '60 min'], ['Varaus', 'Etukäteen']], cta: 'Varaa drop-in' }, en: { ph: 'A visiting athlete shaking hands with a coach at the door, the logo behind.', name: 'Drop-in', h: 'Drop-in CrossFit in Jyväskylä', short: 'Visiting Jyväskylä? Come train with us.', body: 'Do you train CrossFit at another box? You’re warmly welcome to drop in to our WOD and HYROX classes. Let us know in advance and we’ll save you a spot.', ben: ['Coached WOD class', 'Warm welcome', 'Coaching in English'], facts: [['For', 'CrossFit experience'], ['Duration', '60 min'], ['Booking', 'In advance']], cta: 'Book a drop-in' } },
+  { id: 'juniorit', img: 'v1', fi: { ph: 'Juniorit leikkimielisessä viestikisassa, valmentaja keskellä – iloisia ilmeitä.', name: 'Juniorit', h: 'Harjun Juniorit', short: 'Liikunnan iloa ja monipuolista treeniä lapsille ja nuorille.', body: 'Junioritreeneissä kehitetään monipuolisesti liikkumistaitoja, voimaa ja kestävyyttä turvallisesti ja leikkimielisesti ammattivalmentajan ohjauksessa.', ben: ['Monipuoliset liikuntataidot', 'Turvallinen tekniikka', 'Kavereita ja yhteishenkeä'], facts: [['Kenelle', 'Lapset ja nuoret'], ['Muoto', 'Pienryhmä'], ['Valmentaja', 'Ammattilainen']], cta: 'Ilmoittaudu junioreihin' }, en: { ph: 'Juniors in a playful relay race with the coach in the middle – happy faces.', name: 'Juniors', h: 'Harju Juniors', short: 'Joyful, versatile training for kids and teens.', body: 'Junior classes develop movement skills, strength and endurance in a safe and playful way, led by a professional coach.', ben: ['Versatile movement skills', 'Safe technique', 'Friends and team spirit'], facts: [['For', 'Kids and teens'], ['Format', 'Small group'], ['Coach', 'Professional']], cta: 'Sign up for juniors' } },
+  { id: 'aidit', img: 'v2', fi: { ph: 'Äitiryhmä treenaamassa yhdessä, rauhallinen tunnelma ja hymyjä.', name: 'Äidit', h: 'Harjun Äidit', short: 'Turvallista ja yhteisöllistä treeniä äideille.', body: 'Äitien ryhmässä palautetaan ja kehitetään kuntoa omaan tahtiin. Valmentaja huomioi jokaisen elämäntilanteen ja kehon.', ben: ['Oma tahti', 'Ammattitaitoinen ohjaus', 'Vertaistukea'], facts: [['Kenelle', 'Äidit'], ['Muoto', 'Ryhmä'], ['Taso', 'Oma tahti']], cta: 'Tule mukaan' }, en: { ph: 'The moms group training together, a calm mood and smiles.', name: 'Moms', h: 'Harju Moms', short: 'Safe, social training for mothers.', body: 'In the moms group you rebuild and develop your fitness at your own pace. The coach takes every body and life situation into account.', ben: ['Your own pace', 'Professional coaching', 'Peer support'], facts: [['For', 'Mothers'], ['Format', 'Group'], ['Level', 'Own pace']], cta: 'Join us' } },
+  { id: 'k60', img: 'v1', fi: { ph: 'K60-ryhmä tasapaino- tai kuminauhaharjoituksessa, valmentaja ohjaamassa.', name: 'K60', h: 'Harju K60', short: 'Voimaa ja liikkuvuutta yli 60-vuotiaille.', body: 'K60-ryhmässä vahvistetaan lihaksia, tasapainoa ja liikkuvuutta, jotta arki sujuu kevyesti. Liikkeet sovitetaan aina omalle tasolle.', ben: ['Voimaa ja tasapainoa', 'Turvallinen ohjaus', 'Hyvä porukka'], facts: [['Kenelle', 'Yli 60-vuotiaat'], ['Muoto', 'Ryhmä'], ['Taso', 'Kaikki tasot']], cta: 'Tule kokeilemaan' }, en: { ph: 'The K60 group doing balance or band work, a coach guiding.', name: 'K60', h: 'Harju K60', short: 'Strength and mobility for over-60s.', body: 'The K60 group builds strength, balance and mobility to keep everyday life easy. Every movement is adapted to your level.', ben: ['Strength and balance', 'Safe coaching', 'Great company'], facts: [['For', 'Over 60'], ['Format', 'Group'], ['Level', 'All levels']], cta: 'Come and try' } },
+  { id: 'ohjelma', img: 'v3', fi: { ph: 'Valmentaja ja treenaaja käyvät ohjelmaa läpi tabletilta salin laidalla.', name: 'Henkilökohtainen ohjelma', h: 'Henkilökohtainen treeniohjelma', short: 'Valmentajan laatima ohjelma juuri sinun tavoitteisiisi.', body: 'Saat tavoitteidesi, aikataulusi ja lähtötasosi mukaan laaditun ohjelman sekä valmentajan tuen ja seurannan.', ben: ['Ohjelma tavoitteisiisi', 'Valmentajan seuranta', 'Joustava aikataulu'], facts: [['Kenelle', 'Tavoitteelliset'], ['Muoto', 'Etä / sali'], ['Seuranta', 'Valmentaja']], cta: 'Kysy ohjelmasta' }, en: { ph: 'A coach and athlete going through a programme on a tablet by the gym wall.', name: 'Personal programming', h: 'Personal training programme', short: 'A coach-built programme for your goals.', body: 'Get a programme built around your goals, schedule and starting level, with ongoing support and check-ins from your coach.', ben: ['Built for your goals', 'Coach check-ins', 'Flexible schedule'], facts: [['For', 'Goal-oriented'], ['Format', 'Remote / gym'], ['Follow-up', 'Coach']], cta: 'Ask about programming' } },
+  { id: 'ravinto', img: 'v2', fi: { ph: 'Lähikuva terveellisestä treenin jälkeisestä ateriasta salin pöydällä.', name: 'Ravintovalmennus', h: 'Ravintovalmennus', short: 'Tukea syömiseen, jaksamiseen ja palautumiseen.', body: 'Ravintovalmennuksessa rakennetaan arkeen sopivat ruokailutottumukset, jotka tukevat treeniä, palautumista ja hyvinvointia.', ben: ['Arkeen sopivat tavat', 'Parempi palautuminen', 'Henkilökohtainen tuki'], facts: [['Kenelle', 'Kaikille'], ['Muoto', 'Henkilökohtainen'], ['Tuki', 'Valmentaja']], cta: 'Kysy ravintovalmennuksesta' }, en: { ph: 'Close-up of a healthy post-workout meal on a table at the gym.', name: 'Nutrition coaching', h: 'Nutrition coaching', short: 'Support for eating, energy and recovery.', body: 'Nutrition coaching helps you build everyday eating habits that support your training, recovery and wellbeing.', ben: ['Habits that fit your life', 'Better recovery', 'Personal support'], facts: [['For', 'Everyone'], ['Format', 'One-to-one'], ['Support', 'Coach']], cta: 'Ask about nutrition' } },
+  { id: 'yritykset', img: 'hero', fi: { ph: 'Työporukka parityössä, kaikki samoissa paidoissa – tiimihenkeä.', name: 'Yritykset ja yksityisvuorot', h: 'Yritykset ja yksityisvuorot', short: 'Oma vuoro tiimille, työporukalle tai kaveriporukalle.', body: 'Varaa sali ja valmentaja omalle porukallenne. Räätälöimme treenin ryhmän tason ja toiveiden mukaan – hauska tapa tiimiytyä.', ben: ['Räätälöity treeni', 'Oma valmentaja', 'Sopii kaikille tasoille'], facts: [['Kenelle', 'Yritykset, ryhmät'], ['Muoto', 'Yksityisvuoro'], ['Kesto', 'Sovitaan']], cta: 'Pyydä tarjous' }, en: { ph: 'A work team doing partner workouts in matching shirts – team spirit.', name: 'Companies & private sessions', h: 'Corporate & private sessions', short: 'A private session for your team or group.', body: 'Book the gym and a coach for your own group. We tailor the workout to your group’s level and wishes – a fun way to team up.', ben: ['Tailored workout', 'Your own coach', 'Suits all levels'], facts: [['For', 'Companies, groups'], ['Format', 'Private session'], ['Duration', 'Agreed']], cta: 'Request a quote' } }
+];
+
+const T = {
+  fi: {
+    home: 'Etusivu', menu: 'Valikko', book: 'Varaa ilmainen tutustuminen', bookShort: 'Varaa', introShort: 'Tutustu ilmaiseksi', free: 'Maksuton',
+    nav: { aloita: 'Aloita', tunnit: 'Tunnit', palvelut: 'Palvelut', hinnasto: 'Hinnasto', meista: 'Meistä', yhteys: 'Yhteystiedot' },
+    heroEyebrow: 'CrossFit · HYROX · Jyväskylä', heroH1a: 'Valmennettua treeniä.', heroH1b: 'Yhdessä.', heroSub: 'Ammattivalmentajat, tiivis porukka ja treenit, jotka skaalataan juuri sinun tasollesi. Iällä tai kuntotasolla ei ole väliä.', heroCta1: 'Olen uusi – aloita tästä', heroCta2: 'Liity suoraan jäseneksi', heroAlt: 'CrossFit Harjun treenaajat yhteiskuvassa salilla Jyväskylässä', startAlt: 'Valmentaja ohjaa treenaajia CrossFit Harjulla',
+    pathsEyebrow: 'Löydä oma tapasi', pathsH: 'Mistä haluat aloittaa?', pathNew: 'Olen uusi', pathNewSub: 'Aloitustapaaminen valmentajan kanssa – ei aiempaa kokemusta tarvita.', pathPro: 'Treenaan jo CrossFitiä', pathProSub: 'Hyppää suoraan WOD-tunneille', pathMore: 'Muut palvelut', pathMoreSub: 'Drop-in, Juniorit, Äidit, K60, ohjelmat ja ravintovalmennus',
+    todayEyebrow: 'Tänään salilla', todayH: 'Tule treenaamaan tänään', fullWeek: 'Koko viikon aikataulu →', nextLbl: 'Seuraava tunti', tomorrow: 'huomenna',
+    valuesEyebrow: 'Arvomme', valuesH: 'Enemmän kuin sali',
+    values: [['Yhteisöllisyys', 'Meillä opit tuntemaan muut treenaajat nimeltä. Järjestämme säännöllisesti illanviettoja, kilpailuja ja erikoistreenejä.'], ['Ammattimaisuus', 'Valmentajamme ovat liikunta-alan ammattilaisia – fysioterapeutteja ja personal trainereita. Palvelu on aina treenaajalähtöistä.'], ['Kokonaisvaltainen hyvinvointi', 'Fyysisen kunnon lisäksi huomioimme psyykkisen hyvinvoinnin. Kaikki ovat tervetulleita treenaamaan omana itsenään.']],
+    pricesEyebrow: 'Hinnasto', pricesH: 'Selkeät jäsenyydet', perMonth: '/kk', popular: 'Suosituin', choose: 'Valitse', allPrices: 'Koko hinnasto →', normal: 'Normaali', discount: 'Alennettu*', redLbl: 'alennettu', discH: 'Alennettu hinta', discNote: 'Koskee opiskelijoita ja eläkeläisiä. Näytä voimassa oleva opiskelija- tai eläkeläiskortti ensimmäisellä käynnillä.', discNote2: 'Alennus ei yhdisty muihin tarjouksiin. Liittyminen ja maksut verkkokaupassa – kysy rohkeasti salilta, jos jokin askarruttaa.', shopEyebrow: 'Verkkokauppa', shopH: 'Workshopit, tapahtumat ja lahjakortit', shop: 'Kaikki tuotteet ↗', shopItems: [{ tag: 'Workshopit', h: 'Syvenny yhteen taitoon', d: 'Pienryhmissä pidettävät 2–3 tunnin workshopit, joissa keskitytään yhteen aiheeseen kerrallaan.', list: ['Olympianostot ja tekniikka', 'Voimistelu: kipping ja käsilläseisonta', 'Liikkuvuus ja kehonhuolto'], p: '20–45 €', cta: 'Katso workshopit' }, { tag: 'Tapahtumat', h: 'Kisat ja yhteiset illat', d: 'Salin omat kisat kaikille tasoille, RX- ja skaalatut sarjat – ja tietenkin yhteinen hengailu päälle.', list: ['Pikkujoulukisat (parikisa)', 'HYROX-simulaatio ajanotolla', 'Salin oma Open-sarja'], p: '15–50 €', cta: 'Ilmoittaudu' }, { tag: 'Lahjakortit', h: 'Anna lahjaksi treeniä', d: 'Lahjakortti käy jäsenyyksiin, 10-korttiin, workshopeihin ja tapahtumiin. Voimassa 12 kk.', list: ['Vapaavalintainen summa', '10-kortti lahjaksi', 'Aloituspaketti uudelle treenaajalle'], p: 'alk. 20 €', cta: 'Osta lahjakortti' }, { tag: 'Muut palvelut', h: 'Ohjelmat ja valmennus', d: 'Lisäpalvelut jäsenyyden rinnalle – tai kokonaan omana palvelunaan.', list: ['Kotitreeni- ja kilpaurheilijaohjelmat', 'Henkilökohtainen ohjelma ja ravintovalmennus', 'Yritysten ja ryhmien yksityisvuorot'], p: 'alk. 9 €/kk', cta: 'Katso palvelut' }],
+    prices: [['Light', 89, 76, 'Paras hinta-laatusuhde – säännöllistä treeniä edullisesti.', true], ['Unlimited', 104, 90, 'Rajattomasti tunteja kuukaudessa.', true], ['10-kortti', 145, 125, '10 käyntiä ilman kuukausimaksua.', false]],
+    quotesEyebrow: 'Treenaajilta', quotesH: 'Mitä jäsenet sanovat', prevQ: 'Edellinen lainaus', nextQ: 'Seuraava lainaus',
+    quotes: ['Treeneissä käy eri taustoilla ja taidolla porukkaa laidasta laitaan. Salilla on kannustava ja hyvä yhdessä tekemisen meininki!', 'Treeneihin tullessa on joskus ihan väsynyt olo, kotiin lähdön hetkellä tunnelma on toisenlainen; iloinen ja energinen!', 'Koen saavani hyvää valmennusta ja treenit on kivoja tehdä. Tykkään, kun meillä on tiivis poppoo salilla.', 'CrossFit Harju on saanut ensimmäistä kertaa ikinä mulle aidon liikkumisen ilon! Kiitos siitä.'],
+    pages: { aloita: ['Aloita', 'Aloita CrossFit Jyväskylässä', 'Aloittaminen tapahtuu henkilökohtaisen tapaamisen kautta. Et tarvitse aiempaa kokemusta – valmentaja skaalaa jokaisen liikkeen sinulle sopivaksi.'], tunnit: ['Tunnit', 'Tunnit ja aikataulu', 'WOD-tunti kestää 60 minuuttia ja sisältää ohjeistuksen, lämmittelyn sekä voima-, taito- tai kestävyysosion omalle tasollesi.'], palvelut: ['Palvelut', 'Treeniä jokaiseen elämänvaiheeseen', 'WOD-tuntien lisäksi meiltä löytyy HYROX, ryhmät junioreille, äideille ja yli 60-vuotiaille sekä henkilökohtaista valmennusta.'], hinnasto: ['Hinnasto', 'Jäsenyydet ja hinnat', 'Valitse treenimäärääsi sopiva jäsenyys. Ei piilokuluja – liittyminen onnistuu verkkokaupassa.'], meista: ['Meistä', 'Yhteisöllinen CrossFit-sali Jyväskylässä', 'CrossFit Harju tarjoaa laadukasta valmennusta ammattivalmentajien johdolla yhteisöllisessä ja kansainvälisessä porukassa Savelassa, lähellä keskustaa.'], yhteys: ['Yhteystiedot', 'Ota yhteyttä', 'Mietityttääkö aloittaminen, tunnit tai jäsenyys? Valitse itsellesi helpoin tapa – kerromme mielellämme lisää.'] },
+    startH: 'Valitse itsellesi sopiva aloitus', startSub: 'Kaikki alkaa ilmaisella 15 min tapaamisella, jossa valitaan vaihtoehto yhdessä.', startFit: 'Sopii sinulle, jos', startPrice: 'hinta', startUnsure: 'Etkö ole varma?', startUnsureL: 'Varaa ilmainen 15 min tapaaminen', startUnsureT: ', niin mietitään yhdessä.', starts: [['Uuden harrastajan paketti', 'Suosituin uusille', '3 PT-tapaamista + 1 kk jäsenyys', 'CrossFit on sinulle uutta ja haluat oppia perusliikkeet rauhassa.', ['3 henkilökohtaista valmennusta', 'Perusliikkeet ja tekniikka', '1 kk jäsenyys ryhmätunneille'], 'Varaa tapaaminen', '#lomake', '229 €', 'kertamaksu'], ['Suoraan jäseneksi', '', 'Light, Unlimited tai 10-kortti', 'sinulla on jo CrossFit-kokemusta.', ['Suoraan ryhmätunneille', 'Valitse sopiva jäsenyys', 'Ei aloitusmaksua'], 'Katso jäsenyydet', '#/hinnasto', 'alk. 89 €', '/kk']], stepsH: 'Näin aloitat kolmessa askeleessa', steps: [['Ilmainen 15 min tapaaminen', 'Kartoitetaan tavoitteesi ja sinulle sopiva tapa aloittaa. Varaa lomakkeella tai soita.'], ['Valitse aloitus', 'Uuden harrastajan paketti tai suoraan jäseneksi – päätetään yhdessä.'], ['Mukaan tunneille', 'Treenaat porukassa – liikkeet skaalataan aina tasollesi.']],
+    whoH: 'Kenelle?', who: ['Täysin uusille liikkujille', 'Kuntoilijoille, jotka kaipaavat valmennusta ja porukkaa', 'Kokeneille, jotka haluavat kehittyä'],
+    formH: 'Varaa maksuton tapaaminen', formHC: 'Lähetä meille viesti', fName: 'Nimi', fEmail: 'Sähköposti', fPhone: 'Puhelin', fMsg: 'Kerro lyhyesti tavoitteistasi', fSend: 'Lähetä', fThanks: 'Kiitos! Otamme sinuun yhteyttä pian.',
+    classesH: 'Tuntityypit', classes: [['WOD', 'WOD', '60 min', 'Lämmittely, tekniikka ja päivän treeni: voimaa, kestävyyttä ja voimistelua.', 'Vaatii lajikokemuksen tai aloituspaketin.', 'hero', '', ''], ['HYROX', 'HYROX WOD', '60 min', 'Pidempi HYROX-harjoitus: juoksua ja toiminnallisia asemia kisan tapaan.', '', 'v3', '#/palvelut/hyrox', 'Lue lisää'], ['WOD80', 'WOD80', '80 min', 'Pidempi WOD, jossa enemmän aikaa taitotreenille ja tekniikalle.', '', 'v1', '', ''], ['Open Gym', 'Open Gym', 'Jäsenille', 'Vapaata treeniä tuntien ulkopuolella omaan tahtiin.', '', 'coach', '#viikko-og', 'Katso vapaat ajat']],
+    schedH: 'Viikkoaikataulu', mainHall: 'Iso sali', sideHall: 'Sivusali', wholeFree: 'Koko sali vapaana', bothHalls: 'Iso sali + sivusali', freeLbl: 'vapaana', allDay: 'Koko päivän vapaa', sideFreeDay: 'Ei tunteja – vapaana koko päivän (Open Gym)', ogCheck: 'Tarkista yksityisvuorot vielä WODconnectista.', bookA: 'Jäsenet varaavat WODconnectissa.', bookB: 'Uusi? Varaa maksuton tutustuminen', all: 'Kaikki', days: ['Ma', 'Ti', 'Ke', 'To', 'Pe', 'La', 'Su'], noClasses: 'Ei tunteja tällä suodattimella.',
+    benefitsH: 'Mitä saat', otherSvc: 'Katso myös:',
+    storyEyebrow: 'Meidän tarina', storyH: 'Kontista Savelaan – sali, joka rakennettiin yhdessä',
+    storyLead: ['CrossFit Harju syntyi ennen kaikkea halusta luoda Jyväskylään oma, uniikki ja yhteisöllinen sali, jota johtavat ammattivalmentajat. Perustajat Oliver, Martti ja Giovanna olivat kaikki haaveilleet omasta CrossFit-salista jo pitkään – ja keväällä 2022 haave toteutui.', 'Alusta asti tärkeintä on ollut, että jokainen tuntee olonsa tervetulleeksi: ensikertalainen ja kokenut treenaaja treenaavat samalla tunnilla, ja valmentaja tuntee molemmat nimeltä. Liikkeet skaalataan jokaiselle sopiviksi, ja kehitystä seurataan yhdessä.', 'Matka pienestä treenikontista moderniin saliin Savelassa on tehty porukalla. Jokainen uusi jäsen, valmentaja ja yhteinen treeni on vienyt Harjua askeleen eteenpäin – ja tarina jatkuu.'],
+    storyStats: [{ v: '2021', l: 'ensimmäiset treenit kontilla' }, { v: '2022', l: 'CrossFit Harju avattiin' }, { v: '2024', l: 'Harju 2.0 Savelassa' }],
+    storyPhoto: 'Perustajat Oliver, Martti ja Giovanna yhdessä salilla, mieluiten vanhan treenikontin tai Savelan uuden salin edessä.',
+    photoTip: 'Kuvaehdotus',
+    tlEyebrow: 'Aikajana', tlH: 'Harjun vuodet',
+    timeline: [
+      { y: '2021', s: 'Kesä', h: 'Harjun treenikontti', d: 'Kaikki alkoi Martin perustamasta Harjun treenikontista. Kesällä 2021 kontilla treenattiin ulkona: rautaa, kahvakuulia ja hyvää porukkaa raikkaassa ilmassa. Nopeasti kävi selväksi, että tällaiselle treenille on Jyväskylässä kysyntää.', p: 'Treenikontti kesällä, porukka treenaamassa ulkona. Vanha kuva tai kännykkäkuva toimii hyvin – aitous on tässä plussaa.' },
+      { y: '2021', s: 'Syksy', h: 'Sisätilat Seppälässä', d: 'Ulkotreeneille tarvittiin talveksi katto pään päälle. Syksyllä 2021 toiminta jatkui pienimuotoisesti sisätiloissa Seppälässä, ja ensimmäiset vakiotreenaajat löysivät tiensä mukaan.', p: 'Seppälän ensimmäinen sali: pieni tila, muutama laite ja ensimmäiset vakiotreenaajat.' },
+      { y: '2022', s: 'Kevät', h: 'CrossFit Harju avaa ovensa', d: 'Kun Oliver ja Giovanna tulivat mukaan, haave omasta CrossFit-salista toteutui. CrossFit Harju avattiin keväällä 2022 samoihin tiloihin Seppälään, ja ensimmäinen virallinen WOD-tunti vedettiin täydellä porukalla.', p: 'Avajaispäivä tai ensimmäinen virallinen WOD: perustajat ja ensimmäiset jäsenet ryhmäkuvassa.' },
+      { y: '2022', s: 'Valmennustiimi', h: 'Ammattilaiset mukaan heti alusta', d: 'Heti alusta asti valmennustiimiin saatiin mukaan kokenut ammattilainen ja fysioterapeutti Lauri Hentunen. Ammattitaitoinen valmennus ja turvallinen tekniikka ovat siitä lähtien olleet Harjun kivijalka.', p: 'Lauri ohjaamassa tekniikkaa tai liikkuvuutta – valmentaja ja treenaaja samassa kuvassa.' },
+      { y: '2024', s: 'Harju 2.0', h: 'Muutto Savelaan', d: 'Vuonna 2024 oli seuraavan askeleen aika: CrossFit Harju 2.0 siirtyi Savelaan uusiin ja moderneihin tiloihin. Lisää neliöitä, lisää laitteita ja enemmän tilaa yhteisille treeneille ja tapahtumille.', p: 'Savelan sali ennen ja jälkeen: tyhjä halli vs. valmis sali täynnä treenaajia.' },
+      { y: 'Nyt', s: 'Tänään', h: 'Kasvava tiimi ja HYROX', d: 'Uusien tilojen myötä myös valmentajien tarve kasvoi, ja tiimiin on saatu useita uusia vahvistuksia. Nykyään salilla treenaa CrossFitin lisäksi HYROX-porukka, juniorit, äidit ja K60-ryhmä – ja yhteisö kasvaa yhä.', p: 'Tuore koko porukan yhteiskuva Savelan salilla, esimerkiksi kisapäivän tai pikkujoulujen jälkeen.' }
+    ],
+    teamEyebrow: 'Meet the team', certsH: 'Koulutukset', teamTeaserH: 'Kuka vetää tuntisi?', teamTeaserSub: '10 valmentajaa – fysioterapeutista painonnostovalmentajaan ja HYROX-konkariin.', teamTeaserBtn: 'Tutustu valmennustiimiin', swipe: 'Pyyhkäise nähdäksesi koko tiimin →',
+    coachesH: 'Valmentajamme', coachesSub: 'Kymmenen valmentajaa, yksi tavoite: tehdä treenistäsi kehittävää, turvallista ja hauskaa. Tiimissä on liikunta-alan ammattilaisia, fysioterapeutti ja eri lajien osaajia – voimasta ja voimistelusta HYROXiin ja junioreihin.', coach: 'Valmentaja', careersH: 'Meille töihin?', careersSub: 'Etsimme ajoittain uusia valmentajia. Lähetä vapaamuotoinen hakemus.', careersBtn: 'Lähetä hakemus →',
+    hours: 'Puhelin arkisin klo 8–16', tiles: { call: 'Soita', callSub: 'Nopein tapa sopia tutustuminen', mail: 'Sähköposti', mailSub: 'Pidempi kysymys? Kirjoita, vastaamme pian', route: 'Reittiohjeet', routeSub: 'Piipahda paikalle – Onkapannu 2, Savela', igSub: 'Slidaa DM:iin tai kurkkaa treenifiilikset', routeShort: 'Reitti', wa: 'Laita viestiä WhatsAppissa', waSub: 'Nopein tapa kysyä – vastaamme yleensä saman päivän aikana.', waBtn: 'Avaa WhatsApp' },
+    faqH: 'Usein kysytyt kysymykset',
+    ctaH: 'Valmis ensimmäiseen treeniin?', ctaSub: 'Varaa maksuton tapaaminen – käydään yhdessä läpi tavoitteesi ja sinulle sopiva aloitus.',
+    ft: { tag: 'Yhteisöllinen CrossFit-sali Jyväskylän Savelassa. Ammattivalmennusta kaikille tasoille.', pages: 'Sivut', contact: 'Yhteystiedot', follow: 'Seuraa', privacy: 'Tietosuojaseloste', mapTip: 'Kartta', mapNote: 'Upotettu Google-kartta salin sijainnista (Onkapannu 2, Savela) – lisätään Wixissä kartta-elementillä.', licH: 'Lisensoitu sali', licCf: 'Lisensoitu CrossFit-affiliate', licHx: 'Lisensoitu HYROX-sali', tm: 'CrossFit® ja HYROX® ovat omistajiensa rekisteröityjä tavaramerkkejä.', blog: 'Blogi', shop: 'Verkkokauppa' },
+    faq: {
+      home: [['Sopiiko CrossFit aloittelijalle?', 'Sopii. Jokainen liike skaalataan omalle tasollesi, ja aloitus tapahtuu henkilökohtaisen tapaamisen kautta valmentajan kanssa.'], ['Missä CrossFit Harju sijaitsee?', 'Salimme on Jyväskylän Savelassa osoitteessa Onkapannu 2, 40700 Jyväskylä, lähellä keskustaa.'], ['Paljonko CrossFit Harjun jäsenyys maksaa?', 'Light-jäsenyys maksaa 89 €/kk, Unlimited 104 €/kk ja 10-kortti 145 €. Alennetut hinnat ovat 76 €, 90 € ja 125 €.'], ['Onko CrossFit Harju lisensoitu CrossFit- ja HYROX-sali?', 'On. CrossFit Harju on lisensoitu CrossFit-affiliate ja lisensoitu HYROX Training Club.']],
+      aloita: [['Tarvitsenko aiempaa kokemusta?', 'Et tarvitse. Aloitusjaksolla opettelemme perusliikkeet turvallisesti ennen ryhmätunteja.'], ['Mitä otan mukaan ensimmäiselle kerralle?', 'Treenivaatteet, sisäkengät ja juomapullon. Muut välineet löytyvät salilta.'], ['Voinko liittyä suoraan, jos olen jo treenannut CrossFitiä?', 'Voit. Jos CrossFit-harjoittelu on sinulle tuttua, voit liittyä jäseneksi suoraan verkkokaupassa.']],
+      tunnit: [['Kuinka pitkä WOD-tunti on?', 'WOD-tunti kestää 60 minuuttia ja sisältää ohjeistuksen, lämmittelyn sekä voima-, taito- tai kestävyysosion.'], ['Miten varaan tunnin?', 'Jäsenet varaavat tunnit varausjärjestelmässä. Uutena aloitat varaamalla maksuttoman tapaamisen.'], ['Mikä on HYROX?', 'HYROX on kuntokilpailu, jossa yhdistyvät juoksu ja kahdeksan toiminnallista asemaa. CrossFit Harjulla on omia HYROX-tunteja.'], ['Voinko tulla drop-in-treenaajaksi?', 'Voit. Jos treenaat CrossFitiä toisella salilla, olet tervetullut drop-in-tunneille. Ilmoita tulostasi etukäteen sähköpostilla tai puhelimitse.']],
+      palvelut: [['Mitä palveluita CrossFit Harjulla on?', 'WOD- ja HYROX-tunnit, drop-in, Juniorit, Äidit, K60, henkilökohtainen treeniohjelma, ravintovalmennus sekä yritysten ja ryhmien yksityisvuorot.']],
+      palvelu: [['Voinko tulla kokeilemaan?', 'Voit. Ota yhteyttä, niin sovitaan sinulle sopiva aika tutustua.'], ['Tarvitsenko aiempaa kokemusta?', 'Et tarvitse. Valmentaja huomioi jokaisen tason ja skaalaa harjoitteet sopiviksi.']],
+      hinnasto: [['Mikä jäsenyys sopii minulle?', 'Light on suosituin ja edullisin tapa treenata säännöllisesti. Unlimited sopii, jos treenaat lähes päivittäin, ja 10-kortti satunnaiseen treeniin.'], ['Miten liityn jäseneksi?', 'Liittyminen onnistuu verkkokaupassamme. Uutena aloita varaamalla maksuton tapaaminen.'], ['Kuka saa alennetun hinnan?', 'Alennettu hinta koskee opiskelijoita ja eläkeläisiä. Näytä voimassa oleva opiskelija- tai eläkeläiskortti ensimmäisellä käynnillä.']],
+      meista: [['Keitä CrossFit Harjun valmentajat ovat?', 'Valmentajamme ovat liikunta-alan ammattilaisia: fysioterapeutteja ja personal trainereita. Kaikilla on liikunta-alan koulutus.'], ['Saako valmennusta englanniksi?', 'Saa. CrossFit Harju on kansainvälinen sali, ja valmennusta saa myös englanniksi.']],
+      yhteys: [['Milloin teihin saa yhteyden?', 'Puhelimitse arkisin klo 8–16. Sähköpostiin vastaamme mahdollisimman pian.'], ['Mikä yritys ylläpitää CrossFit Harjua?', 'CrossFit Harjua ylläpitää Harju Athletics Oy.']]
+    },
+    seo: { home: ['CrossFit Jyväskylä – valmennettua treeniä yhdessä | CrossFit Harju', 'Yhteisöllinen CrossFit-sali Jyväskylän Savelassa. Ammattivalmentajat, WOD- ja HYROX-tunnit kaikille tasoille. Varaa ilmainen tutustuminen.'], aloita: ['Aloita CrossFit Jyväskylässä – maksuton tapaaminen | CrossFit Harju', 'Aloita CrossFit ilman aiempaa kokemusta. Maksuton tapaaminen, aloitusjakso ja ammattivalmentajat Jyväskylässä.'], tunnit: ['Tunnit ja aikataulu – WOD ja HYROX Jyväskylä | CrossFit Harju', 'Katso CrossFit Harjun viikkoaikataulu: 60 minuutin WOD-tunnit, HYROX ja Open Gym Jyväskylän Savelassa.'], palvelut: ['Palvelut – HYROX, juniorit, äidit, K60 | CrossFit Harju', 'Treeniä jokaiseen elämänvaiheeseen: HYROX, Juniorit, Äidit, K60, treeniohjelmat, ravintovalmennus ja yritysvuorot.'], hinnasto: ['Hinnasto – CrossFit-jäsenyys alk. 89 €/kk | CrossFit Harju', 'Light 89 €/kk, Unlimited 104 €/kk ja 10-kortti 145 €. Selkeät CrossFit-jäsenyydet Jyväskylässä.'], meista: ['Meistä ja valmentajat | CrossFit Harju Jyväskylä', 'Yhteisöllinen ja kansainvälinen CrossFit-sali Jyväskylässä. Valmentajina fysioterapeutteja ja personal trainereita.'], yhteys: ['Yhteystiedot – Onkapannu 2, Jyväskylä | CrossFit Harju', 'CrossFit Harju, Onkapannu 2, 40700 Jyväskylä. Puhelin 045 313 6889, crossfitharju@gmail.com.'] }
+  },
+  en: {
+    home: 'Home', menu: 'Menu', book: 'Book a free intro', bookShort: 'Book', introShort: 'Free intro', free: 'Free',
+    nav: { aloita: 'Get started', tunnit: 'Classes', palvelut: 'Services', hinnasto: 'Pricing', meista: 'About', yhteys: 'Contact' },
+    heroEyebrow: 'CrossFit · HYROX · Jyväskylä', heroH1a: 'Coached training.', heroH1b: 'Together.', heroSub: 'Professional coaches, a close-knit community and workouts scaled to your level. Age or fitness level doesn’t matter.', heroCta1: 'I’m new – start here', heroCta2: 'Join as a member', heroAlt: 'CrossFit Harju members in a group photo at the gym in Jyväskylä', startAlt: 'A coach guiding athletes at CrossFit Harju',
+    pathsEyebrow: 'Find your way', pathsH: 'Where would you like to start?', pathNew: 'I’m new', pathNewSub: 'Intro session with a coach – no experience needed.', pathPro: 'I already do CrossFit', pathProSub: 'Jump straight into WOD classes', pathMore: 'Other services', pathMoreSub: 'Drop-in, Juniors, Moms, K60, programming and nutrition',
+    todayEyebrow: 'At the gym today', todayH: 'Come train today', fullWeek: 'Full weekly schedule →', nextLbl: 'Next class', tomorrow: 'tomorrow',
+    valuesEyebrow: 'Our values', valuesH: 'More than a gym',
+    values: [['Community', 'You’ll know everyone by name. We regularly host get-togethers, competitions and special workouts.'], ['Professionalism', 'Our coaches are sports professionals – physiotherapists and personal trainers. Everything we do starts from the athlete.'], ['Holistic wellbeing', 'Beyond physical fitness we care about mental wellbeing. Everyone is welcome to train as themselves.']],
+    pricesEyebrow: 'Pricing', pricesH: 'Simple memberships', perMonth: '/mo', popular: 'Most popular', choose: 'Choose', allPrices: 'Full pricing →', normal: 'Standard', discount: 'Reduced*', redLbl: 'reduced', discH: 'Reduced price', discNote: 'For students and pensioners. Show a valid student or pensioner card on your first visit.', discNote2: 'Cannot be combined with other offers. Sign-up and payments in our online shop – just ask us if anything is unclear.', shopEyebrow: 'Online shop', shopH: 'Workshops, events and gift cards', shop: 'All products ↗', shopItems: [{ tag: 'Workshops', h: 'Go deep on one skill', d: 'Small-group 2–3 hour workshops focusing on one topic at a time.', list: ['Olympic lifting and technique', 'Gymnastics: kipping and handstands', 'Mobility and recovery'], p: '€20–45', cta: 'See workshops' }, { tag: 'Events', h: 'Comps and get-togethers', d: 'In-house comps for all levels with RX and scaled divisions – and good times afterwards.', list: ['Christmas Throwdown (pairs)', 'HYROX simulation with timing', 'In-house Open series'], p: '€15–50', cta: 'Register' }, { tag: 'Gift cards', h: 'Give the gift of training', d: 'Valid for memberships, the 10-pass, workshops and events. Valid for 12 months.', list: ['Any amount', '10-pass as a gift', 'Starter pack for a new athlete'], p: 'from €20', cta: 'Buy a gift card' }, { tag: 'Other services', h: 'Programmes and coaching', d: 'Add-ons alongside your membership – or as a service of their own.', list: ['Home and competitor programmes', 'Personal programming and nutrition coaching', 'Private sessions for companies and groups'], p: 'from €9/mo', cta: 'See services' }],
+    prices: [['Light', 89, 76, 'Best value – regular training at a great price.', true], ['Unlimited', 104, 90, 'Unlimited classes every month.', true], ['10-pass', 145, 125, '10 visits, no monthly fee.', false]],
+    quotesEyebrow: 'From our members', quotesH: 'What members say', prevQ: 'Previous quote', nextQ: 'Next quote',
+    quotes: ['People of all backgrounds and skill levels train here. The gym has an encouraging, great together-vibe!', 'Sometimes I arrive tired, but when I leave the mood is different – happy and energetic!', 'I get great coaching and the workouts are fun. I love our tight-knit crew at the gym.', 'CrossFit Harju gave me a genuine joy of movement for the first time ever! Thank you.'],
+    pages: { aloita: ['Get started', 'Start CrossFit in Jyväskylä', 'You start with a personal intro meeting. No experience needed – your coach scales every movement for you.'], tunnit: ['Classes', 'Classes and schedule', 'A WOD class lasts 60 minutes and includes a briefing, warm-up and a strength, skill or conditioning part for your level.'], palvelut: ['Services', 'Training for every stage of life', 'Besides WOD classes we offer HYROX, groups for juniors, moms and over-60s, and personal coaching.'], hinnasto: ['Pricing', 'Memberships and pricing', 'Choose the membership that fits how often you train. No hidden fees – sign up in our online shop.'], meista: ['About', 'A community CrossFit gym in Jyväskylä', 'CrossFit Harju offers high-quality coaching by professionals in a friendly, international community in Savela, close to the city centre.'], yhteys: ['Contact', 'Get in touch', 'Wondering about getting started, classes or memberships? Pick whichever way suits you – we’re happy to tell you more.'] },
+    startH: 'Choose the right start for you', startSub: 'Everything starts with a free 15-minute intro where we choose the option together.', startFit: 'Right for you if', startPrice: 'price', startUnsure: 'Not sure?', startUnsureL: 'Book a free 15-min intro', startUnsureT: ' and we’ll figure it out together.', starts: [['New member package', 'Most popular for beginners', '3 PT sessions + 1-month membership', 'CrossFit is new to you and you want to learn the basics properly.', ['3 personal coaching sessions', 'Basic movements and technique', '1-month membership for group classes'], 'Book an intro', '#lomake', '€229', 'one-off'], ['Straight to membership', '', 'Light, Unlimited or 10-pass', 'you already have CrossFit experience.', ['Straight to group classes', 'Pick the membership that suits you', 'No joining fee'], 'See memberships', '#/hinnasto', 'from €89', '/mo']], stepsH: 'Get started in three steps', steps: [['Free 15-min intro', 'We go through your goals and the best way for you to start. Book with the form or call us.'], ['Choose your start', 'New member package or straight to membership – we decide together.'], ['Join the classes', 'Train with the group – movements are always scaled to you.']],
+    whoH: 'Who is it for?', who: ['Complete beginners', 'Exercisers looking for coaching and community', 'Experienced athletes who want to improve'],
+    formH: 'Book a free intro', formHC: 'Send us a message', fName: 'Name', fEmail: 'Email', fPhone: 'Phone', fMsg: 'Tell us briefly about your goals', fSend: 'Send', fThanks: 'Thank you! We’ll get back to you soon.',
+    classesH: 'Class types', classes: [['WOD', 'WOD', '60 min', 'Warm-up, technique and the workout of the day: strength, endurance and gymnastics.', 'Requires experience or the starter package.', 'hero', '', ''], ['HYROX', 'HYROX WOD', '60 min', 'A longer HYROX workout: running and functional stations, race style.', '', 'v3', '#/palvelut/hyrox', 'Read more'], ['WOD80', 'WOD80', '80 min', 'A longer WOD with more time for skill work and technique.', '', 'v1', '', ''], ['Open Gym', 'Open Gym', 'Members', 'Free training outside class times, at your own pace.', '', 'coach', '#viikko-og', 'See free times']],
+    schedH: 'Weekly schedule', mainHall: 'Main hall', sideHall: 'Side hall', wholeFree: 'Whole gym free', bothHalls: 'Main + side hall', freeLbl: 'free', allDay: 'Free all day', sideFreeDay: 'No classes – free all day (Open Gym)', ogCheck: 'Please check WODconnect for private sessions.', bookA: 'Members book in WODconnect.', bookB: 'New? Book a free intro', all: 'All', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], noClasses: 'No classes with this filter.',
+    benefitsH: 'What you get', otherSvc: 'See also:',
+    storyEyebrow: 'Our story', storyH: 'From a container to Savela – a gym built together',
+    storyLead: ['CrossFit Harju was born from the wish to create a unique, community-driven gym in Jyväskylä, led by professional coaches. Founders Oliver, Martti and Giovanna had all dreamed of their own CrossFit gym for years – and in spring 2022 the dream came true.', 'From day one the most important thing has been that everyone feels welcome: first-timers and experienced athletes train in the same class, and the coach knows both by name. Movements are scaled for everyone, and progress is tracked together.', 'The journey from a small training container to a modern gym in Savela has been made together. Every new member, coach and shared workout has moved Harju forward – and the story continues.'],
+    storyStats: [{ v: '2021', l: 'first workouts at the container' }, { v: '2022', l: 'CrossFit Harju opened' }, { v: '2024', l: 'Harju 2.0 in Savela' }],
+    storyPhoto: 'Founders Oliver, Martti and Giovanna together, ideally in front of the old training container or the new Savela gym.',
+    photoTip: 'Photo idea',
+    tlEyebrow: 'Timeline', tlH: 'The Harju years',
+    timeline: [
+      { y: '2021', s: 'Summer', h: 'The Harju training container', d: 'It all started with the Harju training container founded by Martti. In summer 2021 we trained outdoors: barbells, kettlebells and a great crew in the fresh air.', p: 'The container in summer, people training outside. An old phone photo works great – authenticity is a plus.' },
+      { y: '2021', s: 'Autumn', h: 'Indoors in Seppälä', d: 'Outdoor training needed a roof for the winter. In autumn 2021 we continued on a small scale indoors in Seppälä, and the first regulars joined in.', p: 'The first gym in Seppälä: a small space, a few machines and the first regulars.' },
+      { y: '2022', s: 'Spring', h: 'CrossFit Harju opens', d: 'When Oliver and Giovanna joined, the dream of an own CrossFit gym came true. CrossFit Harju opened in spring 2022 in the same space in Seppälä.', p: 'Opening day or the first official WOD: founders and first members in a group photo.' },
+      { y: '2022', s: 'Coaching team', h: 'Professionals from day one', d: 'From the start, experienced professional and physiotherapist Lauri Hentunen joined the coaching team. Professional coaching and safe technique have been Harju’s foundation ever since.', p: 'Lauri coaching technique or mobility – coach and athlete in the same shot.' },
+      { y: '2024', s: 'Harju 2.0', h: 'Moving to Savela', d: 'In 2024 it was time for the next step: CrossFit Harju 2.0 moved to new, modern premises in Savela. More space, more equipment and more room for workouts and events.', p: 'Savela before and after: an empty hall vs. the finished gym full of athletes.' },
+      { y: 'Now', s: 'Today', h: 'A growing team and HYROX', d: 'With the new space the coaching team grew too. Today, besides CrossFit, the gym is home to a HYROX crew, juniors, moms and the K60 group – and the community keeps growing.', p: 'A fresh group photo of the whole crew in Savela, e.g. after a comp day or Christmas party.' }
+    ],
+    teamEyebrow: 'Meet the team', certsH: 'Training & certifications', teamTeaserH: 'Who coaches your class?', teamTeaserSub: '10 coaches – from a physiotherapist to a weightlifting coach and a HYROX veteran.', teamTeaserBtn: 'Meet the coaching team', swipe: 'Swipe to see the whole team →',
+    coachesH: 'Our coaches', coachesSub: 'Ten coaches, one goal: make your training effective, safe and fun. The team includes sports professionals, a physiotherapist and specialists from strength and gymnastics to HYROX and juniors.', coach: 'Coach', careersH: 'Work with us?', careersSub: 'We’re occasionally looking for new coaches. Send us an open application.', careersBtn: 'Apply →',
+    hours: 'Phone weekdays 8–16', tiles: { call: 'Call', callSub: 'Fastest way to book an intro', mail: 'Email', mailSub: 'Longer question? Write and we reply soon', route: 'Directions', routeSub: 'Drop by – Onkapannu 2, Savela', igSub: 'Slide into our DMs or see the vibe', routeShort: 'Route', wa: 'Message us on WhatsApp', waSub: 'The quickest way to ask – we usually reply the same day.', waBtn: 'Open WhatsApp' },
+    faqH: 'Frequently asked questions',
+    ctaH: 'Ready for your first workout?', ctaSub: 'Book a free intro – we’ll go through your goals and the right way for you to start.',
+    ft: { tag: 'A community CrossFit gym in Savela, Jyväskylä. Professional coaching for all levels.', pages: 'Pages', contact: 'Contact', follow: 'Follow', privacy: 'Privacy policy', mapTip: 'Map', mapNote: 'Embedded Google map of the gym location (Onkapannu 2, Savela) – added in Wix with a map element.', licH: 'Licensed gym', licCf: 'Licensed CrossFit affiliate', licHx: 'Licensed HYROX gym', tm: 'CrossFit® and HYROX® are registered trademarks of their respective owners.', blog: 'Blog', shop: 'Online shop' },
+    faq: {
+      home: [['Is CrossFit suitable for beginners?', 'Yes. Every movement is scaled to your level, and you start with a personal intro meeting with a coach.'], ['Where is CrossFit Harju located?', 'Our gym is in Savela, Jyväskylä, Finland at Onkapannu 2, 40700 Jyväskylä, close to the city centre.'], ['How much does a CrossFit Harju membership cost?', 'Light costs €89/month, Unlimited €104/month and a 10-pass €145. Reduced prices are €76, €90 and €125.'], ['Is CrossFit Harju a licensed CrossFit and HYROX gym?', 'Yes. CrossFit Harju is a licensed CrossFit affiliate and a licensed HYROX Training Club.']],
+      aloita: [['Do I need previous experience?', 'No. In the foundations period we learn the basic movements safely before group classes.'], ['What should I bring to my first session?', 'Training clothes, indoor shoes and a water bottle. All other equipment is provided.'], ['Can I join directly if I already do CrossFit?', 'Yes. If you’re familiar with CrossFit, you can sign up as a member directly in our online shop.']],
+      tunnit: [['How long is a WOD class?', 'A WOD class lasts 60 minutes and includes a briefing, warm-up and a strength, skill or conditioning part.'], ['How do I book a class?', 'Members book classes in the booking system. New athletes start by booking a free intro.'], ['What is HYROX?', 'HYROX is a fitness race combining running with eight functional workout stations. CrossFit Harju runs dedicated HYROX classes.'], ['Can I drop in?', 'Yes. If you train CrossFit at another box, you’re welcome to drop in. Let us know in advance by email or phone.']],
+      palvelut: [['What services does CrossFit Harju offer?', 'WOD and HYROX classes, drop-in, Juniors, Moms, K60, personal programming, nutrition coaching and private sessions for companies and groups.']],
+      palvelu: [['Can I come and try?', 'Yes. Get in touch and we’ll find a time for you to try it out.'], ['Do I need previous experience?', 'No. The coach takes every level into account and scales the exercises for you.']],
+      hinnasto: [['Which membership is right for me?', 'Light is the most popular and best-value way to train regularly. Unlimited suits near-daily training, and the 10-pass suits occasional training.'], ['How do I become a member?', 'You can sign up in our online shop. If you’re new, start by booking a free intro.'], ['Who gets the reduced price?', 'The reduced price is for students and pensioners. Show a valid student or pensioner card on your first visit.']],
+      meista: [['Who are the coaches at CrossFit Harju?', 'Our coaches are sports professionals: physiotherapists and personal trainers. All have a degree in sports or exercise.'], ['Is coaching available in English?', 'Yes. CrossFit Harju is an international gym and coaching is also available in English.']],
+      yhteys: [['When can I reach you?', 'By phone on weekdays 8–16. We reply to emails as soon as possible.'], ['Which company runs CrossFit Harju?', 'CrossFit Harju is run by Harju Athletics Oy.']]
+    },
+    seo: { home: ['CrossFit Jyväskylä – coached training together | CrossFit Harju', 'A community CrossFit gym in Jyväskylä, Finland. Professional coaches, WOD and HYROX classes for all levels. Classes in English. Book a free intro.'], aloita: ['Start CrossFit in Jyväskylä – free intro | CrossFit Harju', 'Start CrossFit with no experience. Free intro, foundations and professional coaches in Jyväskylä, Finland.'], tunnit: ['Classes & schedule – WOD and HYROX Jyväskylä | CrossFit Harju', 'See the CrossFit Harju weekly schedule: 60-minute WOD classes, HYROX and Open Gym in Jyväskylä.'], palvelut: ['Services – HYROX, juniors, moms, K60 | CrossFit Harju', 'Training for every stage of life: HYROX, juniors, moms, K60, programming, nutrition coaching and corporate sessions.'], hinnasto: ['Pricing – CrossFit membership from €89/month | CrossFit Harju', 'Light €89/month, Unlimited €104/month, 10-pass €145. Simple CrossFit memberships in Jyväskylä.'], meista: ['About us & coaches | CrossFit Harju Jyväskylä', 'A friendly, international CrossFit gym in Jyväskylä. Coaches include physiotherapists and personal trainers.'], yhteys: ['Contact – Onkapannu 2, Jyväskylä | CrossFit Harju', 'CrossFit Harju, Onkapannu 2, 40700 Jyväskylä, Finland. Phone +358 45 313 6889, crossfitharju@gmail.com.'] }
+  }
+};
+
+// Valmentajakortit – 4 ensimmäistä oikeita nimiä (tekstit esimerkkejä, tarkista), loput 6 keksittyjä esimerkkejä
+const TEAM = [
+  { i: 'OH', n: 'Oliver Hurrell', role: ['Perustaja', 'Founder'], focus: ['Head coach · CrossFit', 'Head coach · CrossFit'], bio: ['Toinen Harjun perustajista ja salin päävalmentaja. Oliver rakentaa ohjelmoinnin ja huolehtii, että jokainen tunti on turvallinen ja tehokas – tasosta riippumatta.', 'Co-founder and head coach. Oliver builds the programming and makes sure every class is safe and effective, whatever your level.'], certs: ['CrossFit Level 2', 'Liikunnanohjaaja (AMK)', 'Ensiapu EA1'], photo: ['Muotokuva salilla, kädet puuskassa tankotelineen edessä.', 'Portrait in the gym, arms crossed in front of the rig.'] },
+  { i: 'MM', n: 'Martti Myllynen', role: ['Perustaja', 'Founder'], focus: ['Voima & olympianostot', 'Strength & Olympic lifting'], bio: ['Harjun treenikontin isä. Martti on salin voimamies ja nostotekniikan nikkari, jonka tunneilla kehitystä mitataan kiloissa ja hymyissä.', 'The father of the Harju training container. Martti is the gym’s strength guy and lifting-technique nerd.'], certs: ['CrossFit Level 2', 'Painonnostovalmentaja I', 'Personal trainer'], photo: ['Martti tangon kanssa kesken tempauksen, liike pysäytettynä.', 'Martti mid-snatch with a barbell, motion frozen.'] },
+  { i: 'G', n: 'Giovanna', role: ['Perustaja', 'Founder'], focus: ['Yhteisö & aloittajat', 'Community & beginners'], bio: ['Harjun yhteisön sydän. Giovanna vastaa aloittajien ensiaskeleista ja tapahtumista – ja varmistaa, ettei kukaan treenaa yksin.', 'The heart of the Harju community. Giovanna runs the beginner path and events, and makes sure no one trains alone.'], certs: ['CrossFit Level 1', 'Personal trainer', 'Ravintovalmentaja'], photo: ['Giovanna nauramassa ryhmän keskellä tunnin jälkeen.', 'Giovanna laughing in the middle of the group after class.'] },
+  { i: 'LH', n: 'Lauri Hentunen', role: ['Fysioterapeutti', 'Physio'], focus: ['Liikkuvuus & kehonhuolto', 'Mobility & recovery'], bio: ['Kokenut ammattilainen ja fysioterapeutti, mukana valmennustiimissä alusta asti. Lauri auttaa treenaamaan kipeitä paikkoja kiertäen ja palaamaan vammoista turvallisesti.', 'An experienced pro and physiotherapist, on the team since day one. Lauri helps you train around niggles and return from injury safely.'], certs: ['Fysioterapeutti (AMK)', 'CrossFit Level 1', 'Urheilufysioterapia'], photo: ['Lauri ohjaamassa liikkuvuusharjoitusta matolla.', 'Lauri guiding a mobility drill on the mat.'] },
+  { i: 'AK', n: 'Aino Koskinen', role: ['Valmentaja', 'Coach'], focus: ['HYROX & kestävyys', 'HYROX & conditioning'], bio: ['Kolmen HYROX-kisan konkari ja salin kestävyysguru. Ainon tunneilla opitaan tahdittamaan, vaihtamaan asemalta toiselle tehokkaasti ja nauttimaan juoksusta.', 'A three-time HYROX racer and the gym’s endurance guru. Aino teaches pacing and fast station transitions.'], certs: ['HYROX Coach', 'CrossFit Level 1', 'Juoksuvalmentaja'], photo: ['Aino kelkan kanssa vauhdissa, liike-epäterävyys sallittu.', 'Aino pushing the sled at speed, motion blur welcome.'] },
+  { i: 'JL', n: 'Jenna Laine', role: ['Valmentaja', 'Coach'], focus: ['Äidit & K60', 'Moms & K60'], bio: ['Jenna vetää Äidit- ja K60-ryhmiä lämmöllä ja kärsivällisyydellä. Hänen tunneillaan jokainen liike sovitetaan kehoon ja elämäntilanteeseen.', 'Jenna leads the Moms and K60 groups with warmth and patience, fitting every movement to your body and life.'], certs: ['Liikuntaneuvoja', 'Pre- & postnatal coach', 'CrossFit Level 1'], photo: ['Jenna ohjaamassa K60-ryhmää, kaikki hymyilevät.', 'Jenna coaching the K60 group, everyone smiling.'] },
+  { i: 'MS', n: 'Mikko Saarinen', role: ['Valmentaja', 'Coach'], focus: ['Voimistelu', 'Gymnastics'], bio: ['Entinen telinevoimistelija, joka saa leuanvedot ja käsilläseisonnat tuntumaan mahdollisilta. Mikko pilkkoo vaikeat liikkeet pieniksi progressioiksi.', 'A former gymnast who makes pull-ups and handstands feel possible, breaking hard skills into small progressions.'], certs: ['CrossFit Level 2', 'CrossFit Gymnastics', 'Liikunnanohjaaja'], photo: ['Mikko käsilläseisonnassa salin seinää vasten.', 'Mikko in a handstand against the gym wall.'] },
+  { i: 'TV', n: 'Tero Virtanen', role: ['Valmentaja', 'Coach'], focus: ['Painonnosto', 'Weightlifting'], bio: ['Tero vetää painonnostotunnit ja tekniikkaklinikat. Hänen silmänsä löytää sen yhden pienen korjauksen, joka nostaa ennätyksiä.', 'Tero runs the weightlifting classes and technique clinics, spotting the one small fix that lifts your PR.'], certs: ['Painonnostovalmentaja II', 'CrossFit Level 1', 'Personal trainer'], photo: ['Lähikuva Teron käsistä ja magnesiumista tangolla.', 'Close-up of Tero’s chalked hands on the bar.'] },
+  { i: 'EN', n: 'Emma Nieminen', role: ['Valmentaja', 'Coach'], focus: ['Juniorit', 'Juniors'], bio: ['Emma tekee junioritreeneistä leikkimielisiä ja turvallisia. Tavoitteena liikunnan ilo, monipuoliset taidot ja hyvä porukka.', 'Emma keeps junior classes playful and safe – the goal is joy of movement, versatile skills and good friends.'], certs: ['Liikunnanohjaaja (AMK)', 'CrossFit Kids', 'Ensiapu EA1'], photo: ['Emma ja juniorit yläfemmassa treenin päätteeksi.', 'Emma and the juniors high-fiving after class.'] },
+  { i: 'SK', n: 'Sami Korhonen', role: ['Valmentaja', 'Coach'], focus: ['Aamutunnit & aloittajat', 'Morning classes & beginners'], bio: ['Aamuvirkku, joka vetää klo 6.30 tunnit hymyssä suin. Sami ohjaa myös aloitusjaksoja ja tekee ensimmäisistä viikoista helppoja.', 'An early bird who leads the 6:30 classes with a smile and runs the beginner foundations.'], certs: ['CrossFit Level 1', 'Personal trainer', 'Ravintovalmentaja'], photo: ['Sami aamutunnilla, aamuauringon valo ikkunoista.', 'Sami at a morning class, sunrise light through the windows.'] }
+];
+
+const ROUTES = ['aloita', 'tunnit', 'palvelut', 'hinnasto', 'meista', 'yhteys'];
+
+class Component extends DCLogic {
+  state = { page: 'home', sub: null, lang: 'fi', w: 1280, menu: false, faq: 0, day: 0, filter: 'all', disc: false, sent: false, qi: 0, scrolled: false };
+
+  parse(hash) {
+    const h = (hash || '').replace(/^#\/?/, '');
+    const [p, s] = h.split('/');
+    let page = ROUTES.includes(p) ? p : 'home';
+    let sub = null;
+    if (page === 'palvelut' && s && SVC.find(x => x.id === s)) { page = 'palvelu'; sub = s; }
+    this._anchor = page === 'meista' && s ? s : null;
+    return { page, sub };
+  }
+  go(hash) {
+    this.setState({ ...this.parse(hash), menu: false, faq: 0, sent: false });
+    try { history.replaceState(null, '', hash); } catch (e) {}
+    try { window.scrollTo(0, 0); } catch (e) {}
+    const an = this._anchor;
+    if (an) setTimeout(() => { try { const el = document.getElementById(an); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 120);
+  }
+  componentDidMount() {
+    let lang = 'fi';
+    try { lang = localStorage.getItem('cfh-lang') || 'fi'; } catch (e) {}
+    const d = (new Date().getDay() + 6) % 7;
+    let hash = '';
+    try { hash = location.hash; } catch (e) {}
+    this.setState({ ...this.parse(hash), lang, w: window.innerWidth, day: d });
+    this._r = () => this.setState({ w: window.innerWidth });
+    this._s = () => { const y = window.scrollY > 40; if (y !== this.state.scrolled) this.setState({ scrolled: y }); };
+    window.addEventListener('scroll', this._s, { passive: true });
+    this._c = (e) => {
+      const lf = e.target && e.target.closest ? e.target.closest('a[href="#lomake"]') : null;
+      if (lf) { e.preventDefault(); try { const el = document.getElementById('lomake'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} return; }
+      const og = e.target && e.target.closest ? e.target.closest('a[href="#viikko-og"]') : null;
+      if (og) { e.preventDefault(); this.setState({ filter: 'Open Gym' }); setTimeout(() => { try { const el = document.getElementById('viikko'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} }, 60); return; }
+      const a = e.target && e.target.closest ? e.target.closest('a[href^="#/"]') : null;
+      if (!a) return;
+      e.preventDefault();
+      this.go(a.getAttribute('href'));
+    };
+    window.addEventListener('resize', this._r);
+    document.addEventListener('click', this._c, true);
+    this._q = setInterval(() => { if (!this._qHold) this.setState({ qi: (this.state.qi + 1) % 4 }); this._qHold = false; }, 7000);
+    this.seo();
+  }
+  componentWillUnmount() { clearInterval(this._q); window.removeEventListener('scroll', this._s); window.removeEventListener('resize', this._r); document.removeEventListener('click', this._c, true); }
+  componentDidUpdate() { this.seo(); }
+
+  seo() {
+    try {
+      const { page, lang } = this.state, t = T[lang];
+      let title, desc;
+      if (page === 'palvelu') { const v = SVC.find(x => x.id === this.state.sub)[lang]; title = `${v.h} | CrossFit Harju Jyväskylä`; desc = `${v.short} ${v.body}`.slice(0, 155); }
+      else [title, desc] = t.seo[page];
+      if (document.title !== title) document.title = title;
+      document.documentElement.lang = lang;
+      let m = document.querySelector('meta[name="description"]');
+      if (!m) { m = document.createElement('meta'); m.name = 'description'; document.head.appendChild(m); }
+      m.content = desc;
+      let s = document.getElementById('faq-ld');
+      if (!s) { s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'faq-ld'; document.head.appendChild(s); }
+      const f = t.faq[page] || [];
+      s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: f.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+    } catch (e) {}
+  }
+
+  setLang(l) { try { localStorage.setItem('cfh-lang', l); } catch (e) {} this.setState({ lang: l }); }
+
+  renderVals() {
+    const st = this.state, t = T[st.lang], L = st.lang;
+    const w = st.w, mob = w < 760, desk = w >= 1100;
+    const fmt = x => L === 'fi' ? x.replace(':', '.') : x;
+    const cur = st.page === 'palvelu' ? 'palvelut' : st.page;
+    const nav = ROUTES.map(k => ({ label: t.nav[k], href: '#/' + k, u: cur === k ? COPPER : 'transparent' }));
+    const svcList = SVC.map(s => ({ id: s.id, name: s[L].name, short: s[L].short, href: '#/palvelut/' + s.id, img: IMG[s.img], ph: s[L].ph }));
+    const is = { home: st.page === 'home' };
+    ROUTES.concat('palvelu').forEach(k => is[k] = st.page === k);
+
+    const svcRaw = st.sub ? SVC.find(x => x.id === st.sub) : null;
+    const svc = svcRaw ? { ...svcRaw[L], imgL: IMG[svcRaw.img], facts: svcRaw[L].facts.map(([k, v]) => ({ k, v })) } : { ben: [], facts: [] };
+
+    const now = new Date(), d = (now.getDay() + 6) % 7, hm = now.toTimeString().slice(0, 5);
+    const todays = SCH[d].filter(c => c[0] > hm);
+    const nx = todays[0] || SCH[(d + 1) % 7][0];
+    const next = { label: todays[0] ? t.nextLbl : `${t.nextLbl} · ${t.tomorrow}`, time: fmt(nx[0]), c: LBL(nx[1], L), full: fmt(nx[0]) + ' ' + LBL(nx[1], L), dur: DUR(nx[1]) + ' min' };
+    const todayRest = (todays[0] ? todays.slice(1, 4) : SCH[(d + 1) % 7].slice(1, 4)).map(c => ({ time: fmt(c[0]), c: LBL(c[1], L), bd: TYPE[c[1]].bd === COPPER ? COPPER : 'rgba(243,241,234,.14)', ac: TYPE[c[1]].ac }));
+
+    const fl = st.filter;
+    const isOG = fl === 'Open Gym';
+    const ivTxt = ([s0, e0]) => s0 === 0 ? '– ' + fmt(toHM(e0)) : e0 === 1440 ? fmt(toHM(s0)) + ' →' : fmt(toHM(s0)) + '–' + fmt(toHM(e0));
+    const FD = FREE[st.day];
+    const ogWhole = FD.whole.map(ivTxt), ogMain = FD.main.map(ivTxt), ogSide = FD.sideAll ? [t.allDay] : FD.side.map(ivTxt);
+    const SVCOF = { WOD: 'wod', WOD80: 'wod', HYROX: 'hyrox', MamaWOD: 'aidit', K60: 'k60', Juniorit: 'juniorit' };
+    const href = (k) => '#/palvelut/' + (SVCOF[k] || 'wod');
+    const row = c => ({ href: href(c[1]), time: fmt(c[0]), c: LBL(c[1], L), bd: TYPE[c[1]].bd, tag: TYPE[c[1]].tag, dur: DUR(c[1]) !== 60 ? DUR(c[1]) + ' min' : '' });
+    const pass = c => fl === 'all' || c[1] === fl;
+    const mainAll = SCH[st.day].filter(c => c[2] !== 'side'), sideAllC = SCH[st.day].filter(c => c[2] === 'side');
+    const mainRows = mainAll.filter(pass).map(row), sideRows = sideAllC.filter(pass).map(row);
+    const cnt = (n) => !n ? '' : n + (L === 'fi' ? (n === 1 ? ' tunti' : ' tuntia') : (n === 1 ? ' class' : ' classes'));
+    const sideEmptyTxt = sideAllC.length ? t.noClasses : t.sideFreeDay;
+    const dayClasses = mainRows.concat(sideRows);
+    const sv = this.props.aikataulu || 'aikajana';
+    const J0 = 390, J1 = 1260, pct = (m) => ((Math.min(Math.max(m, J0), J1) - J0) / (J1 - J0) * 100).toFixed(2) + '%';
+    const wid = (a0, a1) => ((Math.min(a1, J1) - Math.max(a0, J0)) / (J1 - J0) * 100).toFixed(2) + '%';
+    const janaTicks = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21].map(h => ({ x: pct(h * 60), l: fmt(String(h).padStart(2, '0') + ':00') }));
+    const nowM = now.getHours() * 60 + now.getMinutes(), showNow = st.day === d && nowM > J0 && nowM < J1;
+    const janaGrid = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21].map(h => ({ x: pct(h * 60) }));
+    const nowX = pct(nowM), nowL = (L === 'fi' ? 'nyt ' : 'now ') + fmt(hm);
+    const blk = (c) => { const m0 = toMin(c[0]); return { href: href(c[1]), x: pct(m0), w: wid(m0, m0 + DUR(c[1])), time: fmt(c[0]), c: c[1] === 'HYROX' ? 'HYROX' : LBL(c[1], L), tag: TYPE[c[1]].tag, op: isOG ? .25 : (pass(c) ? 1 : .2) }; };
+    const fblk = ([a0, a1]) => { const w0 = Math.min(a1, J1) - Math.max(a0, J0); return w0 <= 0 ? null : { x: pct(a0), w: wid(a0, a1), l: (a0 === 0 && a1 === 1440) ? t.allDay : w0 >= (isOG ? 90 : 50) ? (isOG ? ivTxt([a0, a1]) : (L === 'fi' ? 'vapaa' : 'free')) : '', bg: isOG ? 'rgba(70,196,90,.22)' : 'transparent', bd: isOG ? COPPER : 'rgba(243,241,234,.12)', fg: isOG ? ACH : '#858A8D' }; };
+    const janaMain = mainAll.map(blk), janaSide = sideAllC.map(blk);
+    const janaMainFree = FD.main.map(fblk).filter(Boolean), janaSideFree = FD.side.map(fblk).filter(Boolean);
+    const janaHint = isOG ? t.ogCheck : (L === 'fi' ? 'Katkoviiva = sali vapaana (Open Gym).' : 'Dashed = hall free (Open Gym).');
+    const today = (new Date().getDay() + 6) % 7;
+    const weekCols = SCH.map((list, i) => ({ label: t.days[i], bd: i === today ? COPPER : 'rgba(243,241,234,.12)', fg: i === today ? ACH : TXT,
+      main: isOG ? [] : list.filter(c => c[2] !== 'side' && pass(c)).map(row), side: isOG ? [] : list.filter(c => c[2] === 'side' && pass(c)).map(row),
+      hasSide: !isOG && list.some(c => c[2] === 'side' && pass(c)), og: isOG ? FREE[i].whole.map(ivTxt) : [] }));
+
+    const faqList = t.faq[st.page] || [];
+    const faqs = faqList.map(([q, a], i) => ({ q, a, open: st.faq === i, sign: st.faq === i ? '−' : '+', signBd: st.faq === i ? COPPER : 'rgba(243,241,234,.3)', signFg: st.faq === i ? ACH : TXT, toggle: () => this.setState({ faq: st.faq === i ? -1 : i }) }));
+
+    const prices = t.prices.map(([n, a, b, desc, monthly], i) => {
+      const f = i === 0;
+      return { n, cta: t.choose + ' ' + n, price: a, red: b, unit: monthly ? t.perMonth : '', d: desc, featured: f, bg: f ? GREEN : CARD, bd: f ? COPPER : 'rgba(243,241,234,.12)', btnBg: f ? COPPER : 'transparent', btnFg: f ? BG : TXT, btnBd: f ? COPPER : 'rgba(243,241,234,.35)' };
+    });
+
+    const hy = SVC.find(x => x.id === 'hyrox')[L];
+    const paths = [
+      { t: t.pathPro, s: t.pathProSub, href: '#/hinnasto', img: IMG.hero },
+      { t: hy.name, s: hy.short, href: '#/palvelut/hyrox', img: IMG.v3 },
+      { t: t.pathMore, s: t.pathMoreSub, href: '#/palvelut', img: IMG.v1 }
+    ];
+
+    const on = (a) => ({ on: a, bg: a ? COPPER : 'transparent', fg: a ? BG : TXT });
+    const hv = this.props.ylapalkki || 'kelluva';
+    const fv = 'vuori';
+    const fixedHdr = hv === 'kelluva' || hv === 'lapinakyva' || hv === 'minimi';
+    const heroTop = is.home;
+    const solid = st.scrolled || !heroTop || st.menu;
+    nav.forEach(n => { n.pill = n.u === 'transparent' ? 'transparent' : COPPER; n.pillFg = n.u === 'transparent' ? TXT : BG; });
+    return {
+      ac: COPPER, acH: ACH,
+      ftv: { perus: fv === 'perus', kutsu: fv === 'kutsu', kartta: fv === 'kartta', minimi: fv === 'minimi', vuori: fv === 'vuori' },
+      tl: mob ? { dir: 'column', gap: '10px', w: 'auto', ydir: 'row', yal: 'baseline', line: 'none', ph: '150px' } : { dir: 'row', gap: 'clamp(14px,3vw,32px)', w: 'clamp(64px,10vw,120px)', ydir: 'column', yal: 'flex-start', line: 'block', ph: '190px' },
+      tm: mob ? { cols: 'none', flow: 'column', auto: '78%', ox: 'auto', snap: 'x mandatory', bleed: 'calc(-1 * clamp(20px,5vw,48px))', pad: 'clamp(20px,5vw,48px)', pb: '8px', gap: '12px', ar: '1/1' } : { cols: 'repeat(auto-fill,minmax(min(100%,262px),1fr))', flow: 'row', auto: 'auto', ox: 'visible', snap: 'none', bleed: '0', pad: '0', pb: '0', gap: '16px', ar: '4/5' },
+      heroH: mob ? 'min(calc(100svh - 150px), 620px)' : 'min(86svh,780px)', heroPad: mob ? '28px 20px 24px' : 'clamp(40px,7vw,96px) clamp(20px,5vw,48px)', heroGap: mob ? '14px' : '20px', heroBtnFlex: mob ? '1 1 100%' : '0 0 auto', heroBtnH: mob ? '52px' : '56px',
+      storyAR: mob ? '4/3' : '4/5', valAR: mob ? '16/9' : '3/2', ftBrandCol: mob ? '1/-1' : 'auto', licBasis: mob ? '100%' : 'auto',
+      t, is, mob, desk, notDesk: !desk, menuOpen: st.menu && (!desk || hv === 'minimi'),
+      hdr: { perus: desk && hv === 'perus', kelluva: desk && hv === 'kelluva', lapinakyva: desk && hv === 'lapinakyva', info: desk && hv === 'info', minimi: desk && hv === 'minimi' },
+      hdrSpacer: (!desk || fixedHdr) && !heroTop, hdrSpace: !desk ? '72px' : hv === 'kelluva' ? '92px' : '84px',
+      glassBg: solid ? 'rgba(28,31,33,.92)' : 'rgba(28,31,33,0)', glassBlur: solid ? 'blur(12px)' : 'none', glassLine: solid ? 'rgba(243,241,234,.12)' : 'rgba(243,241,234,0)',
+      openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+      setFi: () => this.setLang('fi'), setEn: () => this.setLang('en'),
+      fiBg: L === 'fi' ? TXT : 'transparent', fiFg: L === 'fi' ? BG : TXT, enBg: L === 'en' ? TXT : 'transparent', enFg: L === 'en' ? BG : TXT,
+      nav, navAll: [{ label: t.home, href: '#/' }].concat(nav), svcList,
+      showPh: !is.home && !is.palvelu, ph: (() => { const p = t.pages[st.page]; return p ? { e: p[0], h: p[1], l: p[2] } : {}; })(),
+      paths, next, todayRest,
+      steps: t.steps.map(([a, b], i) => ({ n: i + 1, t: a, d: b })),
+      classes: t.classes.map(([k, n, sub, d, note, im, href, lnk]) => ({ t: n, sub, d, note, hasNote: !!note, img: IMG[im], tag: TYPE[k].tag, tagFg: TYPE[k].tagFg, href, lnk, hasLink: !!href })),
+      dayTabs: t.days.map((label, i) => ({ label, on: st.day === i, bg: st.day === i ? COPPER : CARD, fg: st.day === i ? BG : TXT, pick: () => this.setState({ day: i }) })),
+      filters: [['all', t.all], ['WOD', 'WOD'], ['HYROX', 'HYROX WOD'], ['MamaWOD', 'MamaWOD'], ['WOD80', 'WOD80'], ['K60', 'K60'], ['Juniorit', L === 'fi' ? 'Juniorit' : 'Juniors'], ['Open Gym', 'Open Gym']].map(([k, label]) => ({ label, ...on(fl === k), pick: () => this.setState({ filter: k }) })),
+      dayClasses, isOG, notOG: !isOG, ogPanel: isOG && (sv === 'lista' || sv === 'sirut'), vLista: !isOG && sv === 'lista', vSirut: !isOG && sv === 'sirut', vJana: sv === 'aikajana', vViikko: sv === 'viikko', showDays: sv !== 'viikko', janaTicks, janaGrid, janaMain, janaSide, janaMainFree, janaSideFree, janaHint, weekCols, showNow, nowX, nowL, ogWhole, ogMain, ogSide, mainRows, sideRows, mainEmpty: mainRows.length === 0, sideEmpty: sideRows.length === 0, sideEmptyTxt, mainCount: cnt(mainRows.length), sideCount: cnt(sideRows.length), sage: SAGE, pickOG: () => this.setState({ filter: 'Open Gym' }),
+      svc, otherSvcs: svcList.filter(s => s.id !== st.sub).slice(0, 4),
+      showPrices: is.home || is.hinnasto, prices,
+      setNormal: () => this.setState({ disc: false }), setDisc: () => this.setState({ disc: true }), disc: st.disc, normOn: !st.disc,
+      normBg: st.disc ? 'transparent' : COPPER, normFg: st.disc ? TXT : BG, discBg: st.disc ? COPPER : 'transparent', discFg: st.disc ? BG : TXT,
+      showValues: is.home || is.meista, values: t.values.map(([a, b], i) => ({ t: a, d: b, img: IMG[['v1', 'v2', 'v3'][i]] })),
+      team: TEAM.map(c => { const k = L === 'fi' ? 0 : 1; const f = c.role[0] === 'Perustaja'; const ph = c.role[0] === 'Fysioterapeutti'; return { i: c.i, n: c.n, r: c.role[k], focus: c.focus[k], bio: c.bio[k], certs: c.certs, photo: c.photo[k], tagBg: f ? COPPER : ph ? SAGE : 'rgba(28,31,33,.75)', tagFg: f || ph ? BG : TXT }; }),
+      coaches: [{ n: 'Oliver Hurrell', i: 'OH', r: t.coach, p: '045 313 6889', tel: 'tel:+358453136889' }, { n: 'Martti Myllynen', i: 'MM', r: t.coach, p: '044 201 5743', tel: 'tel:+358442015743' }],
+      starts: t.starts.map(([n, badge, sub, fitTxt, list, cta, href, price, unit], i) => ({ n, price, unit, badge, hasBadge: !!badge, sub, fit: fitTxt.charAt(0).toLowerCase() === fitTxt.charAt(0) || fitTxt.indexOf('CrossFit') === 0 ? fitTxt : fitTxt.charAt(0).toLowerCase() + fitTxt.slice(1), list, cta, href, img: i === 0 ? './assets/c38e42e2a0e852f5fca44a388a573da3.jpg' : './assets/e52fff2f384fbaa9c021efbeb2aa0370.jpg', bg: i === 0 ? '#1E4A2E' : '#272B2E', bd: i === 0 ? COPPER : 'rgba(243,241,234,.12)', btnBg: i === 0 ? COPPER : 'transparent', btnFg: i === 0 ? BG : TXT, btnBd: i === 0 ? COPPER : 'rgba(243,241,234,.35)' })),
+      showForm: is.aloita || is.yhteys, formH: is.yhteys ? t.formHC : t.formH, sent: st.sent, notSent: !st.sent,
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      hasFaq: faqs.length > 0, faqs,
+      quote: t.quotes[st.qi % t.quotes.length],
+      prevQ: () => { this._qHold = true; this.setState({ qi: (st.qi + t.quotes.length - 1) % t.quotes.length }); },
+      nextQ: () => { this._qHold = true; this.setState({ qi: (st.qi + 1) % t.quotes.length }); },
+      qDots: t.quotes.map((q, i) => ({ on: st.qi === i, w: st.qi === i ? '22px' : '8px', bg: st.qi === i ? COPPER : 'rgba(243,241,234,.3)', label: (L === 'fi' ? 'Lainaus ' : 'Quote ') + (i + 1), pick: () => { this._qHold = true; this.setState({ qi: i }); } })),
+      showCta: !is.aloita && !is.yhteys && fv !== 'kutsu'
+    };
+  }
+}
+</script>
+</body>
+</html>
