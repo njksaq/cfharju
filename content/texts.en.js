@@ -323,6 +323,7 @@ window.CFH.TEXTS.en = {
   sideShort: 'Side',
   ogShort: 'Open Gym',
   sideFree: 'Side hall free',
+  bothFree: 'Both halls free',
   mainFree: 'Main hall free',
   mainFreeDay: 'No classes – free all day (Open Gym)',
   ogCheck: 'Please check WODconnect for private sessions.',

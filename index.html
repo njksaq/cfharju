@@ -16,17 +16,17 @@
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
 <link rel="icon" href="./assets/logo.png">
-<script src="./vendor/react.js?v=20261208d"></script>
-<script src="./vendor/react-dom.js?v=20261208d"></script>
+<script src="./vendor/react.js?v=20261208e"></script>
+<script src="./vendor/react-dom.js?v=20261208e"></script>
 <!-- Sisältö: tekstit, aikataulu, hinnat, yhteystiedot (muokattavat tiedostot, ks. README.md) -->
-<script src="./content/site.js?v=20261208d"></script>
-<script src="./content/schedule.js?v=20261208d"></script>
-<script src="./content/services.js?v=20261208d"></script>
-<script src="./content/team.js?v=20261208d"></script>
-<script src="./content/texts.fi.js?v=20261208d"></script>
-<script src="./content/texts.en.js?v=20261208d"></script>
-<script src="./content/sheets.js?v=20261208d"></script>
-<script src="./support.js?v=20261208d"></script>
+<script src="./content/site.js?v=20261208e"></script>
+<script src="./content/schedule.js?v=20261208e"></script>
+<script src="./content/services.js?v=20261208e"></script>
+<script src="./content/team.js?v=20261208e"></script>
+<script src="./content/texts.fi.js?v=20261208e"></script>
+<script src="./content/texts.en.js?v=20261208e"></script>
+<script src="./content/sheets.js?v=20261208e"></script>
+<script src="./support.js?v=20261208e"></script>
 </head>
 <body>
 <x-dc>
@@ -249,8 +249,7 @@
 <sc-for list="{{ calDays }}" as="d"><div style="position:relative;height:{{ calH }};border-radius:12px;background:#222628;border:1px solid {{ d.bd }};overflow:hidden">
 <sc-for list="{{ calHours }}" as="k"><span style="position:absolute;left:0;right:0;top:{{ k.y }};height:1px;background:rgba(243,241,234,.07)"></span></sc-for>
 <span style="position:absolute;top:0;bottom:0;left:56%;width:0;border-left:1px dashed rgba(243,241,234,.12)"></span>
-<sc-for list="{{ d.free }}" as="f"><span style="position:absolute;top:{{ f.top }};height:{{ f.h }};left:{{ f.left }};width:{{ f.width }};border-radius:7px;border:1px dashed rgba(243,241,234,.2);background:rgba(243,241,234,.035);opacity:{{ f.op }};box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;overflow:hidden;text-align:center;color:#BDBAB3;pointer-events:none"><sc-if value="{{ f.on }}"><b style="font:800 10px/1.1 Montserrat,sans-serif">{{ f.l1 }}</b><span style="font:700 9px/1.1 'Open Sans',sans-serif;opacity:.85">{{ f.l2 }}</span></sc-if></span></sc-for>
-<sc-for list="{{ d.og }}" as="f"><span style="position:absolute;left:4px;right:4px;top:{{ f.top }};height:{{ f.h }};border-radius:8px;background:rgba(70,196,90,.22);border:1.5px solid #46C45A;color:#7ED98A;font:800 12px Montserrat,sans-serif;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;box-sizing:border-box;overflow:hidden;text-align:center">{{ f.l }}</span></sc-for>
+<sc-for list="{{ d.free }}" as="f"><span style="position:absolute;top:{{ f.top }};height:{{ f.h }};left:{{ f.left }};width:{{ f.width }};border-radius:7px;border:1px dashed {{ f.bd }};background:{{ f.bg }};opacity:{{ f.op }};box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:4px 3px;overflow:hidden;text-align:center;color:#BDBAB3;pointer-events:none"><sc-if value="{{ f.time }}"><b style="font:800 10px/1.15 Montserrat,sans-serif;color:#DAD7D0">{{ f.time }}</b></sc-if><sc-if value="{{ f.l1 }}"><b style="font:800 10px/1.1 Montserrat,sans-serif;color:#7ED98A">{{ f.l1 }}</b></sc-if><sc-if value="{{ f.l2 }}"><span style="font:700 10px/1.15 'Open Sans',sans-serif;opacity:.9">{{ f.l2 }}</span></sc-if></span></sc-for>
 <sc-for list="{{ d.blocks }}" as="c"><a href="{{ c.href }}" title="{{ c.title }}" style="position:absolute;top:{{ c.top }};height:{{ c.h }};left:{{ c.left }};width:{{ c.width }};border-radius:7px;background:{{ c.tag }};color:#0B0B0C;opacity:{{ c.op }};padding:5px 5px;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;overflow:hidden;text-decoration:none;white-space:nowrap;border-top:2px solid rgba(255,255,255,.12);box-shadow:0 0 0 1.5px #222628;transition:opacity .2s,transform .15s" style-hover="transform:translateY(-1px);box-shadow:0 0 0 1.5px #222628,0 6px 14px rgba(0,0,0,.35)"><b style="font:800 13px/1 Montserrat,sans-serif">{{ c.time }}</b><span style="font:700 11px/1.1 'Open Sans',sans-serif;overflow:hidden;text-overflow:ellipsis">{{ c.c }}</span><sc-if value="{{ c.side }}"><span style="font:800 8px/1 Montserrat,sans-serif;letter-spacing:0;text-transform:uppercase;opacity:.7;overflow:hidden;text-overflow:ellipsis">{{ c.sideL }}</span></sc-if></a></sc-for>
 <sc-if value="{{ calNowOn }}"><span style="position:absolute;left:0;right:0;top:{{ calNowY }};height:{{ d.nowH }};background:{{ d.nowBg }};z-index:3;pointer-events:none"></span><sc-if value="{{ d.today }}"><span style="position:absolute;left:-1px;top:{{ calNowY }};width:9px;height:9px;margin-top:-3.5px;border-radius:50%;background:#E8705A;z-index:3;pointer-events:none"></span></sc-if></sc-if>
 </div></sc-for>
@@ -655,6 +654,17 @@ const intersect = (A, B) => {
   );
   return out;
 };
+// Välilistan A osat, jotka eivät ole välilistassa B (esim. vain yhden salin vapaat ajat).
+const subtract = (A, B) =>
+  A.flatMap(([a0, a1]) => {
+    let parts = [[a0, a1]];
+    B.forEach(([b0, b1]) => {
+      parts = parts.flatMap(([p0, p1]) =>
+        b1 <= p0 || b0 >= p1 ? [[p0, p1]] : [[p0, Math.max(p0, b0)], [Math.min(p1, b1), p1]],
+      );
+    });
+    return parts.filter(([p0, p1]) => p1 - p0 >= MIN_FREE_MINUTES);
+  });
 // Jättää pois aamuyön välin (ennen klo 7.30), jolloin sali on kiinni.
 const withoutEarlyMorning = (gaps) => gaps.filter(([start, end]) => !(start === 0 && end <= 450));
 
@@ -1178,50 +1188,50 @@ class Component extends DCLogic {
       const isToday = i === today;
       // Iso sali ja sivusali näytetään aina rinnakkain; vapaat ajat piirretään himmeinä "Open Gym" -alueina
       const hasSide = true;
-      const freeBox = (gaps, side) =>
+      // Open Gym -suodatin päällä: vapaat ajat näytetään selitteineen (kellonaika + mikä sali on vapaa).
+      // Muuten alueet ovat pelkkiä himmeitä katkoviivalaatikoita ilman tekstiä.
+      // kind: 'main' = vain iso sali, 'side' = vain sivusali, 'whole' = molemmat yhtä aikaa vapaina
+      const freeBox = (gaps, kind) =>
         gaps
           .map(([from, to]) => {
             const start = Math.max(from, CAL_START);
             const end = Math.min(to, CAL_END);
             if (end - start <= 0) return null;
+            const mins = end - start;
+            const side = kind === 'side';
+            const whole = kind === 'whole';
             return {
               top: calTop(start),
               h: calHeight(start, end),
-              on: end - start >= 45,
-              l1: t.ogShort,
-              l2: side ? t.sideFree : t.mainFree,
-              op: isOpenGym ? 0.5 : filter === 'all' ? 1 : 0.35,
-              left: side ? 'calc(56% + 2px)' : '4px',
-              width: side ? 'calc(44% - 6px)' : 'calc(56% - 6px)',
+              bd: isOpenGym ? 'rgba(126,217,138,.5)' : 'rgba(243,241,234,.2)',
+              bg: isOpenGym ? 'rgba(70,196,90,.08)' : 'rgba(243,241,234,.035)',
+              time: isOpenGym && mins >= 45 ? intervalText([from, to]) : '',
+              l1: isOpenGym && whole && mins >= 75 ? t.ogShort : '',
+              l2: isOpenGym && mins >= 75 ? (whole ? t.bothFree : side ? t.sideFree : t.mainFree) : '',
+              op: isOpenGym || filter === 'all' ? 1 : 0.35,
+              left: whole ? '4px' : side ? 'calc(56% + 2px)' : '4px',
+              width: whole ? 'calc(100% - 8px)' : side ? 'calc(44% - 6px)' : 'calc(56% - 6px)',
             };
           })
           .filter(Boolean);
+      const fr = FREE_TIMES[i];
+      // Open Gym -suodattimessa molemmat salit vapaina = yksi yhteinen laatikko, muuten salikohtaiset
+      const freeList = isOpenGym
+        ? freeBox(fr.whole, 'whole')
+            .concat(freeBox(subtract(fr.main, fr.whole), 'main'))
+            .concat(freeBox(subtract(fr.side, fr.whole), 'side'))
+        : freeBox(fr.main, 'main').concat(freeBox(fr.side, 'side'));
       return {
-        free: freeBox(FREE_TIMES[i].main, false).concat(freeBox(FREE_TIMES[i].side, true)),
+        free: freeList,
         label: t.days[i],
         today: isToday,
         todayL: L === 'fi' ? 'tänään' : 'today',
         hbg: isToday ? ACCENT : CARD,
         hfg: isToday ? BG : TEXT,
-        bd: isToday ? 'rgba(70,196,90,.55)' : 'rgba(243,241,234,.1)',
+        bd: 'rgba(243,241,234,.1)',
         hasSide,
         nowH: isToday ? '2px' : '1px',
         nowBg: isToday ? '#E8705A' : 'rgba(232,112,90,.35)',
-        // Open Gym -suodatin: koko salin vapaat ajat kalenterissa
-        og: isOpenGym
-          ? FREE_TIMES[i].whole
-              .map(([from, to]) => {
-                const start = Math.max(from, CAL_START);
-                const end = Math.min(to, CAL_END);
-                if (end - start <= 0) return null;
-                return {
-                  top: calTop(start),
-                  h: calHeight(start, end),
-                  l: end - start >= 45 ? intervalText([from, to]) : '',
-                };
-              })
-              .filter(Boolean)
-          : [],
         blocks: lessons.map((lesson) => {
           const start = toMinutes(lesson[0]);
           const side = isSideHall(lesson);
