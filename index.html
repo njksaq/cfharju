@@ -211,13 +211,9 @@
 </div>
 <sc-if value="{{ ogPanel }}">
 <div style="display:flex;flex-direction:column;gap:14px">
-<div style="border-radius:18px;background:rgba(70,196,90,.1);border:1.5px solid rgba(70,196,90,.45);padding:16px;display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px"><b style="font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ accentHover }}">{{ t.wholeFree }}</b><span style="font-size:12px;color:#BDBAB3">{{ t.bothHalls }}</span></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ ogWhole }}" as="x"><span style="min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:{{ accent }};color:#0B0B0C;border:1.5px solid {{ accent }};font:800 15px Montserrat,sans-serif;white-space:nowrap">{{ x }}</span></sc-for></div>
-</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
-<div style="border-radius:18px;background:#222628;border:1px solid rgba(243,241,234,.1);padding:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px"><b style="font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ gold }}">{{ t.mainHall }}</b><span style="font-size:12px;color:#BDBAB3">{{ t.freeLbl }}</span></div><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ ogMain }}" as="x"><span style="min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:#272B2E;color:#ECE9E2;border:1.5px solid rgba(243,241,234,.14);font:800 15px Montserrat,sans-serif;white-space:nowrap">{{ x }}</span></sc-for></div></div>
-<div style="border-radius:18px;background:#222628;border:1px solid rgba(243,241,234,.1);padding:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px"><b style="font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ gold }}">{{ t.sideHall }}</b><span style="font-size:12px;color:#BDBAB3">{{ t.freeLbl }}</span></div><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ ogSide }}" as="x"><span style="min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:#272B2E;color:#ECE9E2;border:1.5px solid rgba(243,241,234,.14);font:800 15px Montserrat,sans-serif;white-space:nowrap">{{ x }}</span></sc-for></div></div>
+<div style="border-radius:18px;background:#222628;border:1px solid rgba(243,241,234,.1);padding:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px"><b style="font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ gold }}">{{ t.mainHall }}</b></div><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ ogMain }}" as="x"><span style="min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:rgba(70,196,90,.2);color:#9BE6A6;border:0;font:800 15px Montserrat,sans-serif;white-space:nowrap">{{ x }}</span></sc-for></div></div>
+<div style="border-radius:18px;background:#222628;border:1px solid rgba(243,241,234,.1);padding:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px"><b style="font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ gold }}">{{ t.sideHall }}</b></div><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ ogSide }}" as="x"><span style="min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:rgba(70,196,90,.2);color:#9BE6A6;border:0;font:800 15px Montserrat,sans-serif;white-space:nowrap">{{ x }}</span></sc-for></div></div>
 </div>
 <p style="margin:0;font-size:14px;color:{{ accentHover }};font-weight:700">{{ t.ogCheck }}</p>
 </div>
@@ -249,7 +245,7 @@
 <sc-for list="{{ calDays }}" as="d"><div style="position:relative;height:{{ calH }};border-radius:12px;background:#222628;border:1px solid {{ d.bd }};overflow:hidden">
 <sc-for list="{{ calHours }}" as="k"><span style="position:absolute;left:0;right:0;top:{{ k.y }};height:1px;background:rgba(243,241,234,.07)"></span></sc-for>
 <span style="position:absolute;top:0;bottom:0;left:56%;width:0;border-left:1px dashed rgba(243,241,234,.12)"></span>
-<sc-for list="{{ d.free }}" as="f"><span style="position:absolute;top:{{ f.top }};height:{{ f.h }};left:{{ f.left }};width:{{ f.width }};border-radius:7px;border:1px dashed {{ f.bd }};background:{{ f.bg }};opacity:{{ f.op }};box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:4px 3px;overflow:hidden;text-align:center;color:#BDBAB3;pointer-events:none"><sc-if value="{{ f.time }}"><b style="font:800 10px/1.15 Montserrat,sans-serif;color:#DAD7D0">{{ f.time }}</b></sc-if><sc-if value="{{ f.l1 }}"><b style="font:800 10px/1.1 Montserrat,sans-serif;color:#7ED98A">{{ f.l1 }}</b></sc-if><sc-if value="{{ f.l2 }}"><span style="font:700 10px/1.15 'Open Sans',sans-serif;opacity:.9">{{ f.l2 }}</span></sc-if></span></sc-for>
+<sc-for list="{{ d.free }}" as="f"><span style="position:absolute;top:{{ f.top }};height:{{ f.h }};left:{{ f.left }};width:{{ f.width }};border-radius:7px;background:rgba(70,196,90,.2);opacity:{{ f.op }};box-sizing:border-box;display:flex;align-items:flex-start;justify-content:center;padding:5px 3px;overflow:hidden;text-align:center;pointer-events:none"><sc-if value="{{ f.time }}"><b style="font:800 10px/1.15 Montserrat,sans-serif;color:#9BE6A6">{{ f.time }}</b></sc-if></span></sc-for>
 <sc-for list="{{ d.blocks }}" as="c"><a href="{{ c.href }}" title="{{ c.title }}" style="position:absolute;top:{{ c.top }};height:{{ c.h }};left:{{ c.left }};width:{{ c.width }};border-radius:7px;background:{{ c.tag }};color:#0B0B0C;opacity:{{ c.op }};padding:5px 5px;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;overflow:hidden;text-decoration:none;white-space:nowrap;border-top:2px solid rgba(255,255,255,.12);box-shadow:0 0 0 1.5px #222628;transition:opacity .2s,transform .15s" style-hover="transform:translateY(-1px);box-shadow:0 0 0 1.5px #222628,0 6px 14px rgba(0,0,0,.35)"><b style="font:800 13px/1 Montserrat,sans-serif">{{ c.time }}</b><span style="font:700 11px/1.1 'Open Sans',sans-serif;overflow:hidden;text-overflow:ellipsis">{{ c.c }}</span><sc-if value="{{ c.side }}"><span style="font:800 8px/1 Montserrat,sans-serif;letter-spacing:0;text-transform:uppercase;opacity:.7;overflow:hidden;text-overflow:ellipsis">{{ c.sideL }}</span></sc-if></a></sc-for>
 <sc-if value="{{ calNowOn }}"><span style="position:absolute;left:0;right:0;top:{{ calNowY }};height:{{ d.nowH }};background:{{ d.nowBg }};z-index:3;pointer-events:none"></span><sc-if value="{{ d.today }}"><span style="position:absolute;left:-1px;top:{{ calNowY }};width:9px;height:9px;margin-top:-3.5px;border-radius:50%;background:#E8705A;z-index:3;pointer-events:none"></span></sc-if></sc-if>
 </div></sc-for>
@@ -1188,39 +1184,26 @@ class Component extends DCLogic {
       const isToday = i === today;
       // Iso sali ja sivusali näytetään aina rinnakkain; vapaat ajat piirretään himmeinä "Open Gym" -alueina
       const hasSide = true;
-      // Open Gym -suodatin päällä: vapaat ajat näytetään selitteineen (kellonaika + mikä sali on vapaa).
-      // Muuten alueet ovat pelkkiä himmeitä katkoviivalaatikoita ilman tekstiä.
-      // kind: 'main' = vain iso sali, 'side' = vain sivusali, 'whole' = molemmat yhtä aikaa vapaina
-      const freeBox = (gaps, kind) =>
+      // Open Gym -alueet: iso sali ja sivusali saavat aina omat vihreät laatikkonsa omissa sarakkeissaan
+      // (ei koskaan yhteistä laatikkoa). Laatikossa on vain kellonaikaikkuna; liian lyhyissä ei tekstiä.
+      const freeBox = (gaps, side) =>
         gaps
           .map(([from, to]) => {
             const start = Math.max(from, CAL_START);
             const end = Math.min(to, CAL_END);
             if (end - start <= 0) return null;
-            const mins = end - start;
-            const side = kind === 'side';
-            const whole = kind === 'whole';
             return {
               top: calTop(start),
               h: calHeight(start, end),
-              bd: isOpenGym ? 'rgba(126,217,138,.5)' : 'rgba(243,241,234,.2)',
-              bg: isOpenGym ? 'rgba(70,196,90,.08)' : 'rgba(243,241,234,.035)',
-              time: isOpenGym && mins >= 45 ? intervalText([from, to]) : '',
-              l1: isOpenGym && whole && mins >= 75 ? t.ogShort : '',
-              l2: isOpenGym && mins >= 75 ? (whole ? t.bothFree : side ? t.sideFree : t.mainFree) : '',
-              op: isOpenGym || filter === 'all' ? 1 : 0.35,
-              left: whole ? '4px' : side ? 'calc(56% + 2px)' : '4px',
-              width: whole ? 'calc(100% - 8px)' : side ? 'calc(44% - 6px)' : 'calc(56% - 6px)',
+              time: end - start >= 45 ? intervalText([from, to]) : '',
+              op: isOpenGym || filter === 'all' ? 1 : 0.3,
+              left: side ? 'calc(56% + 2px)' : '4px',
+              width: side ? 'calc(44% - 6px)' : 'calc(56% - 6px)',
             };
           })
           .filter(Boolean);
       const fr = FREE_TIMES[i];
-      // Open Gym -suodattimessa molemmat salit vapaina = yksi yhteinen laatikko, muuten salikohtaiset
-      const freeList = isOpenGym
-        ? freeBox(fr.whole, 'whole')
-            .concat(freeBox(subtract(fr.main, fr.whole), 'main'))
-            .concat(freeBox(subtract(fr.side, fr.whole), 'side'))
-        : freeBox(fr.main, 'main').concat(freeBox(fr.side, 'side'));
+      const freeList = freeBox(fr.main, false).concat(freeBox(fr.side, true));
       return {
         free: freeList,
         label: t.days[i],
@@ -1257,8 +1240,8 @@ class Component extends DCLogic {
     const calHint = isOpenGym
       ? t.ogCheck
       : L === 'fi'
-        ? 'Iso sali vasemmalla, sivusali oikealla. Katkoviivalla merkityt ajat ovat Open Gym -aikaa. Klikkaa tuntia nähdäksesi lisätiedot.'
-        : 'Main hall on the left, side hall on the right. Dashed areas are Open Gym time. Click a class for details.';
+        ? 'Iso sali vasemmalla, sivusali oikealla. Vihreät alueet ovat Open Gym -aikaa. Klikkaa tuntia nähdäksesi lisätiedot.'
+        : 'Main hall on the left, side hall on the right. Green areas are Open Gym time. Click a class for details.';
 
     // Suodatinpainikkeet ja selitteet seuraavat CLASS_TYPES-listan järjestystä
     const types = Object.keys(CLASS_TYPES);
