@@ -261,6 +261,7 @@ window.CFH.TEXTS.en = {
   fAgain: 'Send another message',
   mapTitle: 'Find us in Savela',
   mapBtn: 'Open in Google Maps',
+  dirBtn: 'Directions',
   mapIframe: 'CrossFit Harju location on Google Maps',
 
   // ─── Tunnit-sivu: tuntityypit (korttilista)
@@ -421,12 +422,8 @@ window.CFH.TEXTS.en = {
     callSub: 'Fastest way to book an intro',
     mail: 'Email',
     mailSub: 'Longer question? Write and we reply soon',
-    route: 'Directions',
-    routeSub: 'Drop by – Onkapannu 2, Savela',
     igSub: 'Slide into our DMs or see the vibe',
-    wa: 'Message us on WhatsApp',
-    waSub: 'The quickest way to ask – we usually reply the same day.',
-    waBtn: 'Open WhatsApp',
+    waSub: 'Drop us a message, we usually reply the same day',
   },
 
   // ─── Usein kysytyt kysymykset

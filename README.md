@@ -181,7 +181,7 @@ Tiedosto: `content/site.js`, olio `SITE`.
 | Kenttä | Mihin vaikuttaa |
 | --- | --- |
 | `email` | sähköposti: yhteystiedot-sivu, alatunniste, "Kirjoita"-laatta |
-| `address`, `mapsUrl` | osoite ja "Reittiohjeet"-laatan Google Maps -linkki |
+| `address`, `mapsUrl` | osoite ja "Avaa Google Mapsissa" -painikkeen linkki |
 | `phones` | puhelinnumerot. Ensimmäinen näkyy alatunnisteessa ja "Soita"-laatassa. `display` on näytettävä muoto, `tel` kansainvälinen (`+358…`) |
 | `legalName` | yrityksen nimi (alatunniste, yhteystiedot) |
 | `links.shop` | verkkokauppa/jäsenyyden osto |
@@ -195,7 +195,7 @@ Tiedosto: `content/site.js`, olio `SITE`.
 
 - **Tyhjä linkki (`''`)** = kuvake näkyy himmeänä eikä ole klikattava. WhatsApp on nyt tässä tilassa.
 - Kun lisäät osoitteen, esimerkiksi `whatsapp: 'https://wa.me/358453136889'`, yläpalkin, valikon ja alatunnisteen kuvakkeet muuttuvat toimiviksi linkeiksi.
-- Yhteystiedot-sivun WhatsApp-laatta on vielä erillinen "tulossa"-laatta (teksti kohdassa `tiles` tiedostoissa `texts.*.js`). Muuta se linkiksi `index.html`:n Yhteystiedot-osiosta, kun WhatsApp otetaan käyttöön.
+- Yhteystiedot-sivun WhatsApp-laatta (Instagramin vieressä) seuraa samaa linkkiä: tyhjänä laatta on himmeä, linkin kanssa se avaa WhatsAppin. Laatan teksti on `tiles.waSub` tiedostoissa `texts.*.js`.
 
 ### Kuvat
 
@@ -242,7 +242,7 @@ Osoitteet ovat muotoa `#/sivu` (esim. `#/tunnit`, `#/palvelut/hyrox`), joten siv
 
 ### Kartta
 Yhteystiedot-sivun kartta on Googlen upotettu kartta (iframe, ei API-avainta, ladataan vasta kun sivu avataan). Asetukset ovat `content/site.js`:ssä:
-- `mapsUrl`: salin oma Maps-linkki, jonka "Avaa Google Mapsissa" -painike ja Reittiohjeet-laatta avaavat.
+- `mapsUrl`: salin oma Maps-linkki, jonka "Avaa Google Mapsissa" -painike avaa. Viereinen "Reittiohjeet"-painike avaa Google Mapsin valmiiksi reittiohjeisiin: määränpää tulee `mapsEmbedQuery`-hakusanasta, lähtöpiste on käyttäjän oma sijainti.
 - `mapsEmbedQuery`: hakusana, jolla upotettu kartta keskitetään (oletus osoite). Jos haluat tarkan pinnin salin kohdalle, avaa sali Google Mapsissa, kopioi osoiterivin koordinaatit (esim. `62.24,25.74`) ja liitä ne tähän.
 
 ### Lomake: miten se toimii
