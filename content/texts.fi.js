@@ -248,6 +248,17 @@ window.CFH.TEXTS.fi = {
   fMsg: 'Kerro lyhyesti tavoitteistasi',
   fSend: 'Lähetä',
   fThanks: 'Kiitos! Otamme sinuun yhteyttä pian.',
+  fTopic: 'Aihe',
+  fTopicPick: 'Valitse aihe',
+  fPhoneOpt: 'Puhelin (valinnainen)',
+  fMsgC: 'Viesti',
+  fSending: 'Lähetetään…',
+  fErr: 'Lähetys ei onnistunut. Yritä uudelleen tai kirjoita osoitteeseen',
+  fRetry: 'Yritä uudelleen',
+  fAgain: 'Lähetä uusi viesti',
+  mapTitle: 'Löydät meidät Savelasta',
+  mapBtn: 'Avaa Google Mapsissa',
+  mapIframe: 'CrossFit Harjun sijainti Google Mapsissa',
 
   // ─── Tunnit-sivu: tuntityypit (korttilista)
   classesH: 'Tuntityypit',
