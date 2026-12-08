@@ -16,17 +16,17 @@
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
 <link rel="icon" href="./assets/logo.png">
-<script src="./vendor/react.js?v=20261208e"></script>
-<script src="./vendor/react-dom.js?v=20261208e"></script>
+<script src="./vendor/react.js?v=20261208f"></script>
+<script src="./vendor/react-dom.js?v=20261208f"></script>
 <!-- Sisältö: tekstit, aikataulu, hinnat, yhteystiedot (muokattavat tiedostot, ks. README.md) -->
-<script src="./content/site.js?v=20261208e"></script>
-<script src="./content/schedule.js?v=20261208e"></script>
-<script src="./content/services.js?v=20261208e"></script>
-<script src="./content/team.js?v=20261208e"></script>
-<script src="./content/texts.fi.js?v=20261208e"></script>
-<script src="./content/texts.en.js?v=20261208e"></script>
-<script src="./content/sheets.js?v=20261208e"></script>
-<script src="./support.js?v=20261208e"></script>
+<script src="./content/site.js?v=20261208f"></script>
+<script src="./content/schedule.js?v=20261208f"></script>
+<script src="./content/services.js?v=20261208f"></script>
+<script src="./content/team.js?v=20261208f"></script>
+<script src="./content/texts.fi.js?v=20261208f"></script>
+<script src="./content/texts.en.js?v=20261208f"></script>
+<script src="./content/sheets.js?v=20261208f"></script>
+<script src="./support.js?v=20261208f"></script>
 </head>
 <body>
 <x-dc>
@@ -1196,14 +1196,14 @@ class Component extends DCLogic {
               top: calTop(start),
               h: calHeight(start, end),
               time: end - start >= 45 ? intervalText([from, to]) : '',
-              op: isOpenGym || filter === 'all' ? 1 : 0.3,
+              op: 1,
               left: side ? 'calc(56% + 2px)' : '4px',
               width: side ? 'calc(44% - 6px)' : 'calc(56% - 6px)',
             };
           })
           .filter(Boolean);
       const fr = FREE_TIMES[i];
-      const freeList = freeBox(fr.main, false).concat(freeBox(fr.side, true));
+      const freeList = isOpenGym ? freeBox(fr.main, false).concat(freeBox(fr.side, true)) : [];
       return {
         free: freeList,
         label: t.days[i],
@@ -1240,8 +1240,8 @@ class Component extends DCLogic {
     const calHint = isOpenGym
       ? t.ogCheck
       : L === 'fi'
-        ? 'Iso sali vasemmalla, sivusali oikealla. Vihreät alueet ovat Open Gym -aikaa. Klikkaa tuntia nähdäksesi lisätiedot.'
-        : 'Main hall on the left, side hall on the right. Green areas are Open Gym time. Click a class for details.';
+        ? 'Iso sali vasemmalla, sivusali oikealla. Näet vapaat Open Gym -ajat Open Gym -painikkeella. Klikkaa tuntia nähdäksesi lisätiedot.'
+        : 'Main hall on the left, side hall on the right. Use the Open Gym button to see free Open Gym times. Click a class for details.';
 
     // Suodatinpainikkeet ja selitteet seuraavat CLASS_TYPES-listan järjestystä
     const types = Object.keys(CLASS_TYPES);
@@ -1282,10 +1282,10 @@ class Component extends DCLogic {
       mainEmptyTxt: dayLessons.some((l) => !isSideHall(l)) ? t.noClasses : t.mainFreeDay,
       sideEmpty: sideRows.length === 0,
       sideEmptyTxt: sideLessons.length ? t.noClasses : t.sideFreeDay,
-      // Puhelinlistassa vapaat ajat tekstirivinä (pois kun tunti on valittu suodattimella)
-      mainFreeOn: filter === 'all' && !!free.main.length && mainRows.length > 0,
+      // Vapaat ajat näkyvät vain Open Gym -suodattimella (ei oletusnäkymässä)
+      mainFreeOn: false,
       mainFreeTxt: free.main.map(intervalText).join(', '),
-      sideFreeOn: filter === 'all' && !!free.side.length && sideRows.length > 0 && !free.sideAll,
+      sideFreeOn: false,
       sideFreeTxt: free.side.map(intervalText).join(', '),
       mainCount: countText(mainRows.length),
       sideCount: countText(sideRows.length),
