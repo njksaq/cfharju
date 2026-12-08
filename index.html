@@ -16,17 +16,17 @@
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
 <link rel="icon" href="./assets/logo.png">
-<script src="./vendor/react.js?v=20261208b"></script>
-<script src="./vendor/react-dom.js?v=20261208b"></script>
+<script src="./vendor/react.js?v=20261208c"></script>
+<script src="./vendor/react-dom.js?v=20261208c"></script>
 <!-- Sisältö: tekstit, aikataulu, hinnat, yhteystiedot (muokattavat tiedostot, ks. README.md) -->
-<script src="./content/site.js?v=20261208b"></script>
-<script src="./content/schedule.js?v=20261208b"></script>
-<script src="./content/services.js?v=20261208b"></script>
-<script src="./content/team.js?v=20261208b"></script>
-<script src="./content/texts.fi.js?v=20261208b"></script>
-<script src="./content/texts.en.js?v=20261208b"></script>
-<script src="./content/sheets.js?v=20261208b"></script>
-<script src="./support.js?v=20261208b"></script>
+<script src="./content/site.js?v=20261208c"></script>
+<script src="./content/schedule.js?v=20261208c"></script>
+<script src="./content/services.js?v=20261208c"></script>
+<script src="./content/team.js?v=20261208c"></script>
+<script src="./content/texts.fi.js?v=20261208c"></script>
+<script src="./content/texts.en.js?v=20261208c"></script>
+<script src="./content/sheets.js?v=20261208c"></script>
+<script src="./support.js?v=20261208c"></script>
 </head>
 <body>
 <x-dc>
@@ -472,19 +472,39 @@
 </section>
 </sc-if>
 
-<!-- ── YHTEYDENOTTOLOMAKE (Aloita- ja Yhteystiedot-sivu) ── -->
+<!-- ── KARTTA: Google Maps -upotus (ei API-avainta), osoite ja reittipainike ── -->
+<sc-if value="{{ is.yhteys }}">
+<section style="padding:clamp(40px,6vw,72px) clamp(20px,5vw,48px) 0">
+<div style="max-width:1200px;margin:0 auto;border-radius:24px;background:#272B2E;border:1px solid rgba(243,241,234,.11);overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+<div style="min-height:300px;background:#1C1F21"><iframe src="{{ mapEmbed }}" title="{{ t.mapIframe }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen="allowfullscreen" style="display:block;width:100%;height:100%;min-height:300px;border:0;filter:saturate(.85)"></iframe></div>
+<div style="padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;justify-content:center;gap:16px">
+<h2 style="font:800 clamp(24px,3vw,32px)/1.1 Montserrat,sans-serif;margin:0">{{ t.mapTitle }}</h2>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#DAD7D0"><b>{{ site.name }}</b><br>{{ site.street }}<br>{{ site.postalCode }} {{ site.city }}</p>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#BDBAB3">{{ t.hours }}</p>
+<a href="{{ site.mapsUrl }}" target="_blank" rel="noopener" style="align-self:flex-start;min-height:52px;display:inline-flex;align-items:center;gap:10px;padding:0 24px;border-radius:14px;background:{{ accent }};color:#0B0B0C;font:800 15px Montserrat,sans-serif;text-decoration:none" style-hover="background:{{ accentHover }};color:#0B0B0C">{{ t.mapBtn }}<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0B0B0C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+</div>
+</div>
+</section>
+</sc-if>
+
+<!-- ── YHTEYDENOTTOLOMAKE (Aloita- ja Yhteystiedot-sivu): lasinen kortti, lähetys Google Formsiin (content/site.js → FORM) ── -->
 <sc-if value="{{ showForm }}">
-<section id="lomake" style="scroll-margin-top:96px;padding:clamp(48px,7vw,88px) clamp(20px,5vw,48px)">
-<div style="max-width:720px;margin:0 auto;border-radius:24px;background:#1E4A2E;padding:clamp(24px,4vw,44px)">
+<section id="lomake" style="position:relative;overflow:hidden;scroll-margin-top:96px;padding:clamp(48px,7vw,88px) clamp(20px,5vw,48px)">
+<div aria-hidden="true" style="position:absolute;left:50%;top:18%;width:min(560px,80vw);height:min(560px,80vw);transform:translateX(-85%);border-radius:50%;background:radial-gradient(circle,rgba(70,196,90,.55),rgba(30,74,46,0) 68%);pointer-events:none"></div>
+<div aria-hidden="true" style="position:absolute;left:50%;top:40%;width:min(480px,70vw);height:min(480px,70vw);transform:translateX(-5%);border-radius:50%;background:radial-gradient(circle,rgba(217,183,126,.42),rgba(217,183,126,0) 68%);pointer-events:none"></div>
+<div style="position:relative;max-width:720px;margin:0 auto;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.18),0 12px 32px rgba(0,0,0,.32);padding:clamp(24px,4vw,44px)">
 <h2 style="font:800 clamp(26px,3.4vw,36px)/1.1 Montserrat,sans-serif;margin:0 0 20px">{{ formH }}</h2>
-<sc-if value="{{ sent }}"><p style="font:700 18px 'Open Sans',sans-serif;margin:0;padding:20px;border-radius:14px;background:rgba(28,31,33,.4);color:{{ accentHover }}">{{ t.fThanks }}</p></sc-if>
+<sc-if value="{{ sent }}"><div role="status" style="padding:20px;border-radius:16px;background:rgba(28,31,33,.45);border:1px solid rgba(126,217,138,.35);display:flex;flex-direction:column;gap:14px;align-items:flex-start"><p style="font:700 18px 'Open Sans',sans-serif;margin:0;color:{{ accentHover }}">{{ t.fThanks }}</p><button type="button" onClick="{{ again }}" style="min-height:44px;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#ECE9E2;font:700 14px 'Open Sans',sans-serif;cursor:pointer">{{ t.fAgain }}</button></div></sc-if>
 <sc-if value="{{ notSent }}">
 <form onSubmit="{{ submit }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px">
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">{{ t.fName }}<input required="required" name="name" autocomplete="name" style="min-height:50px;border-radius:12px;border:1.5px solid rgba(243,241,234,.18);padding:0 14px;font-size:16px;background:#1C1F21;color:#ECE9E2"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">{{ t.fPhone }}<input name="tel" type="tel" autocomplete="tel" style="min-height:50px;border-radius:12px;border:1.5px solid rgba(243,241,234,.18);padding:0 14px;font-size:16px;background:#1C1F21;color:#ECE9E2"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;grid-column:1/-1">{{ t.fEmail }}<input required="required" name="email" type="email" autocomplete="email" style="min-height:50px;border-radius:12px;border:1.5px solid rgba(243,241,234,.18);padding:0 14px;font-size:16px;background:#1C1F21;color:#ECE9E2"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;grid-column:1/-1">{{ t.fMsg }}<textarea name="msg" rows="3" style="border-radius:12px;border:1.5px solid rgba(243,241,234,.18);padding:12px 14px;font-size:16px;resize:vertical;background:#1C1F21;color:#ECE9E2"></textarea></label>
-<button type="submit" style="grid-column:1/-1;min-height:56px;border:0;border-radius:14px;background:{{ accent }};color:#0B0B0C;font:800 16px Montserrat,sans-serif;cursor:pointer">{{ t.fSend }}</button>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">{{ t.fName }}<input required="required" name="name" autocomplete="name" maxlength="120" style="min-height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.22);padding:0 14px;font-size:16px;background:rgba(15,17,18,.38);color:#ECE9E2;width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">{{ t.fPhoneOpt }}<input name="tel" type="tel" autocomplete="tel" maxlength="40" style="min-height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.22);padding:0 14px;font-size:16px;background:rgba(15,17,18,.38);color:#ECE9E2;width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;grid-column:1/-1">{{ t.fEmail }}<input required="required" name="email" type="email" autocomplete="email" maxlength="160" style="min-height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.22);padding:0 14px;font-size:16px;background:rgba(15,17,18,.38);color:#ECE9E2;width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;grid-column:1/-1">{{ t.fTopic }}<select required="required" name="topic" style="min-height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.22);padding:0 14px;font-size:16px;background:rgba(15,17,18,.38);color:#ECE9E2;width:100%;appearance:auto;color-scheme:dark;cursor:pointer"><sc-if value="{{ noPreTopic }}"><option value="" selected="selected">{{ t.fTopicPick }}</option></sc-if><sc-if value="{{ hasPreTopic }}"><option value="">{{ t.fTopicPick }}</option></sc-if><sc-for list="{{ topics }}" as="o"><option value="{{ o.value }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;grid-column:1/-1">{{ t.fMsgC }}<textarea required="required" name="msg" rows="4" maxlength="4000" style="border-radius:14px;border:1px solid rgba(255,255,255,.22);padding:12px 14px;font-size:16px;resize:vertical;background:rgba(15,17,18,.38);color:#ECE9E2;width:100%"></textarea></label>
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<sc-if value="{{ isError }}"><p role="alert" style="grid-column:1/-1;margin:0;padding:12px 14px;border-radius:12px;background:rgba(190,60,50,.28);border:1px solid rgba(255,140,130,.45);font-size:15px;line-height:1.5">{{ t.fErr }} <a href="{{ fallbackHref }}" style="color:#FFFFFF;font-weight:700">{{ fallbackEmail }}</a>.</p></sc-if>
+<button type="submit" disabled="{{ isSending }}" style="grid-column:1/-1;min-height:56px;border:0;border-radius:14px;background:{{ accent }};color:#0B0B0C;font:800 16px Montserrat,sans-serif;cursor:pointer;opacity:{{ sendOpacity }}">{{ sendLabel }}</button>
 </form>
 </sc-if>
 </div>
@@ -686,6 +706,7 @@ class Component extends DCLogic {
     day: 0, // valittu päivä aikataulun listanäkymässä (0 = maanantai)
     filter: 'all', // aikataulun suodatin: 'all' tai tuntityyppi
     sent: false, // yhteydenottolomake lähetetty
+    fstate: 'idle', // lomakkeen tila: idle | sending | error
     qi: 0, // näytettävä lainaus
     dataVer: 0, // kasvaa, kun Sheetsistä tulee uutta dataa
     annoClosed: null, // suljettu tiedote (teksti), muistetaan istunnon ajan
@@ -706,7 +727,7 @@ class Component extends DCLogic {
   }
 
   navigate(hash) {
-    this.setState({ ...this.parseRoute(hash), menu: false, faq: 0, sent: false });
+    this.setState({ ...this.parseRoute(hash), menu: false, faq: 0, sent: false, fstate: 'idle' });
     try {
       history.replaceState(null, '', hash);
     } catch (e) {}
@@ -1435,18 +1456,61 @@ class Component extends DCLogic {
   }
 
   // Yhteydenottolomake (Aloita- ja Yhteystiedot-sivu) ja sivun alaosan kutsu toimintaan.
-  // Lomake on esimerkki: se ei vielä lähetä mitään, vaan näyttää kiitosviestin.
-  formVals({ st, t }) {
+  // Lähetys: POST Google Forms -lomakkeen formResponse-osoitteeseen (content/site.js → FORM).
+  // Jos formUrl on tyhjä, lomake toimii DEMO-tilassa (näyttää kiitosviestin, ei lähetä mitään).
+  formVals({ st, t, L }) {
     const isStart = st.page === 'aloita';
     const isContact = st.page === 'yhteys';
+    const F = window.CFH.FORM || {};
+    const lang = L === 'en' ? 'en' : 'fi';
+    const pre = isStart ? F.startTopic || '' : '';
+    const topics = (F.topics || []).map((o) => ({ value: o.value, label: o[lang] || o.fi, sel: o.value === pre }));
+    const q = encodeURIComponent(SITE.mapsEmbedQuery || [SITE.name, SITE.address.street, SITE.address.city].join(' '));
     return {
       showForm: isStart || isContact,
       formH: isContact ? t.formHC : t.formH,
       sent: st.sent,
       notSent: !st.sent,
+      topics,
+      hasPreTopic: !!pre,
+      noPreTopic: !pre,
+      isError: st.fstate === 'error',
+      isSending: st.fstate === 'sending',
+      sendLabel: st.fstate === 'sending' ? t.fSending : st.fstate === 'error' ? t.fRetry : t.fSend,
+      sendOpacity: st.fstate === 'sending' ? '.6' : '1',
+      fallbackEmail: F.fallbackEmail || SITE.email,
+      fallbackHref: 'mailto:' + (F.fallbackEmail || SITE.email),
+      mapEmbed: 'https://maps.google.com/maps?q=' + q + '&hl=' + lang + '&z=15&output=embed',
+      again: () => this.setState({ sent: false, fstate: 'idle' }),
       submit: (e) => {
         e.preventDefault();
-        this.setState({ sent: true });
+        if (st.fstate === 'sending') return;
+        const form = e.target;
+        const v = (n) => (form.elements[n] ? String(form.elements[n].value || '').trim() : '');
+        // Roskapostin loukku: botit täyttävät piilokentän. Näytetään kiitos mutta ei lähetetä.
+        if (v('website')) {
+          this.setState({ sent: true, fstate: 'idle' });
+          return;
+        }
+        if (!F.formUrl) {
+          // DEMO-tila: ei lähetystä ennen kuin formUrl on asetettu.
+          this.setState({ sent: true, fstate: 'idle' });
+          return;
+        }
+        const ent = F.entries || {};
+        const body = new URLSearchParams();
+        body.append(ent.name, v('name'));
+        body.append(ent.email, v('email'));
+        if (v('tel')) body.append(ent.phone, v('tel'));
+        body.append(ent.topic, v('topic'));
+        body.append(ent.message, v('msg'));
+        if (ent.lang) body.append(ent.lang, lang);
+        this.setState({ fstate: 'sending' });
+        // no-cors: Google Forms ei salli vastauksen lukemista, mutta lähetys menee perille.
+        // Verkkovirhe (offline, esto) tulee poikkeuksena ja näytetään virheviestinä.
+        fetch(F.formUrl, { method: 'POST', mode: 'no-cors', body })
+          .then(() => this.setState({ sent: true, fstate: 'idle' }))
+          .catch(() => this.setState({ fstate: 'error' }));
       },
       showCta: !isStart && !isContact,
     };

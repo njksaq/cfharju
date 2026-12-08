@@ -19,9 +19,12 @@ window.CFH.SITE = {
     postalCode: '40700',
     city: 'Jyväskylä',
   },
-  // Reittiohjeet-laatan linkki (Google Maps -haku).
-  mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=CrossFit+Harju+Onkapannu+2+Jyv%C3%A4skyl%C3%A4',
+  // "Avaa Google Mapsissa" -painikkeen ja Reittiohjeet-laatan linkki (salin oma Maps-linkki).
+  mapsUrl: 'https://maps.app.goo.gl/djcmGDG2wP9nLYAR6',
+  // Yhteystiedot-sivun kartta (Google Maps -upotus, ei API-avainta). Hakusana, jolla kartta
+  // keskitetään. Jos haluat tarkan pinnin, korvaa osoitteella tai koordinaateilla,
+  // esim. '62.2426,25.7473' (lat,lng).
+  mapsEmbedQuery: 'CrossFit Harju, Onkapannu 2, 40700 Jyväskylä',
 
   // Puhelinnumerot. "display" näytetään sivulla, "tel" on soittolinkki (kansainvälinen muoto).
   // Ensimmäinen numero näkyy myös alatunnisteessa ja "Soita"-laatassa.
@@ -45,6 +48,45 @@ window.CFH.SITE = {
     blog: 'https://www.crossfitharju.com/blogi',
     privacy: 'https://www.crossfitharju.com/tietosuojaseloste',
   },
+};
+
+// ─── Yhteydenottolomake ──────────────────────────────────────────────────────
+// Lomake lähettää vastaukset taustalla Google Forms -lomakkeelle, josta ne päätyvät
+// Google Sheets -taulukkoon. Vastaanottajan sähköposti EI ole tässä (julkisessa koodissa),
+// vaan Forms/Sheets-puolella (Apps Script tai Forms-ilmoitukset), ks. README: "Yhteydenottolomake".
+window.CFH.FORM = {
+  // 1) Google Formsin lähetysosoite: avaa lomakkeesi lomakelinkki, vaihda lopusta /viewform
+  //    muotoon /formResponse. Esim. 'https://docs.google.com/forms/d/e/1FAIpQLS.../formResponse'
+  //    Tyhjä = DEMO-tila: lomake näyttää kiitosviestin mutta ei lähetä mitään.
+  formUrl: '',
+
+  // 2) Kenttien tunnisteet (entry.NNNNNNNNN). Löytyvät Formsin "Hae esitäytetty linkki" -toiminnolla,
+  //    ks. README.
+  entries: {
+    name: 'entry.0000000001',
+    email: 'entry.0000000002',
+    phone: 'entry.0000000003',
+    topic: 'entry.0000000004',
+    message: 'entry.0000000005',
+    lang: 'entry.0000000006', // valinnainen: lomakkeen kieli (fi/en). Tyhjä '' = ei lähetetä.
+  },
+
+  // 3) Näytetään virheviestissä, jos lähetys ei onnistu. Tämä on tarkoituksella julkinen
+  //    yleisosoite (sama kuin 'email' yllä), ei ilmoitusten vastaanottaja.
+  fallbackEmail: 'crossfitharju@gmail.com',
+
+  // 4) Aiheet pudotusvalikossa. "value" lähetetään taulukkoon (pidä ennallaan, ja tee Formsiin
+  //    täsmälleen samat vaihtoehdot), "fi"/"en" ovat sivulla näkyvät tekstit.
+  topics: [
+    { value: 'Kokeilutunti', fi: 'Kokeilutunti / Varaa maksuton tapaaminen', en: 'Trial class / Book a free intro' },
+    { value: 'Hinnat ja jäsenyydet', fi: 'Hinnat ja jäsenyydet', en: 'Prices and memberships' },
+    { value: 'Aikataulu', fi: 'Aikataulu', en: 'Schedule' },
+    { value: 'Yritysasiakkaat ja ryhmät', fi: 'Yritysasiakkaat ja ryhmät', en: 'Companies and groups' },
+    { value: 'Palaute', fi: 'Palaute', en: 'Feedback' },
+    { value: 'Muu', fi: 'Muu', en: 'Other' },
+  ],
+  // Aloita-sivulla esivalittu aihe (value). '' = ei esivalintaa.
+  startTopic: 'Kokeilutunti',
 };
 
 // Kuvat. Vaihda kuva korvaamalla tiedosto assets/-kansiossa samalla nimellä (helpoin tapa)

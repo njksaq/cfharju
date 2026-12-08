@@ -251,6 +251,17 @@ window.CFH.TEXTS.en = {
   fMsg: 'Tell us briefly about your goals',
   fSend: 'Send',
   fThanks: 'Thank you! We’ll get back to you soon.',
+  fTopic: 'Topic',
+  fTopicPick: 'Choose a topic',
+  fPhoneOpt: 'Phone (optional)',
+  fMsgC: 'Message',
+  fSending: 'Sending…',
+  fErr: 'Sending failed. Please try again or email',
+  fRetry: 'Try again',
+  fAgain: 'Send another message',
+  mapTitle: 'Find us in Savela',
+  mapBtn: 'Open in Google Maps',
+  mapIframe: 'CrossFit Harju location on Google Maps',
 
   // ─── Tunnit-sivu: tuntityypit (korttilista)
   classesH: 'Class types',
