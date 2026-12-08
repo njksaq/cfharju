@@ -16,16 +16,17 @@
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
 <link rel="icon" href="./assets/logo.png">
-<script src="./vendor/react.js?v=20261208a"></script>
-<script src="./vendor/react-dom.js?v=20261208a"></script>
+<script src="./vendor/react.js?v=20261208b"></script>
+<script src="./vendor/react-dom.js?v=20261208b"></script>
 <!-- Sisältö: tekstit, aikataulu, hinnat, yhteystiedot (muokattavat tiedostot, ks. README.md) -->
-<script src="./content/site.js?v=20261208a"></script>
-<script src="./content/schedule.js?v=20261208a"></script>
-<script src="./content/services.js?v=20261208a"></script>
-<script src="./content/team.js?v=20261208a"></script>
-<script src="./content/texts.fi.js?v=20261208a"></script>
-<script src="./content/texts.en.js?v=20261208a"></script>
-<script src="./support.js?v=20261208a"></script>
+<script src="./content/site.js?v=20261208b"></script>
+<script src="./content/schedule.js?v=20261208b"></script>
+<script src="./content/services.js?v=20261208b"></script>
+<script src="./content/team.js?v=20261208b"></script>
+<script src="./content/texts.fi.js?v=20261208b"></script>
+<script src="./content/texts.en.js?v=20261208b"></script>
+<script src="./content/sheets.js?v=20261208b"></script>
+<script src="./support.js?v=20261208b"></script>
 </head>
 <body>
 <x-dc>
@@ -64,6 +65,11 @@
 <a href="#/aloita" style="display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:{{ accent }};color:#0B0B0C;font:800 14px Montserrat,sans-serif;text-decoration:none;white-space:nowrap">{{ t.introShort }}</a>
 <button onClick="{{ openMenu }}" aria-label="Valikko" style="width:44px;height:44px;border-radius:50%;border:0;background:rgba(243,241,234,.1);display:grid;place-items:center;cursor:pointer;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ECE9E2" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"></path></svg></button>
 </header>
+</sc-if>
+
+<!-- ── Tiedotepalkki: näkyy Sheetsin Tiedote-välilehden päivämäärien välillä ── -->
+<sc-if value="{{ showAnno }}">
+<div role="status" style="position:fixed;top:{{ annoTop }};left:50%;transform:translateX(-50%);z-index:49;width:max-content;max-width:calc(100% - 24px);display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-radius:999px;background:#1E4A2E;border:1.5px solid #46C45A;color:#ECE9E2;font:600 14px/1.35 'Open Sans',sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)"><span>{{ anno }}</span><button onClick="{{ annoClose }}" aria-label="{{ annoCloseL }}" style="flex:none;width:30px;height:30px;border-radius:50%;border:0;background:rgba(243,241,234,.14);color:#ECE9E2;font:700 16px/1 'Open Sans',sans-serif;cursor:pointer">×</button></div>
 </sc-if>
 
 <!-- ── Koko ruudun valikko (puhelin): sivut, palvelut, yhteystiedot ja kielenvaihto ── -->
@@ -316,7 +322,7 @@
 <sc-for list="{{ prices }}" as="p">
 <article style="border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;gap:12px;background:{{ p.bg }};border:1.5px solid {{ p.bd }}">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px"><h3 style="font:800 22px Montserrat,sans-serif;margin:0">{{ p.n }}</h3><sc-if value="{{ p.featured }}"><span style="background:{{ accent }};color:#0B0B0C;border-radius:999px;padding:4px 12px;font:800 12px Montserrat,sans-serif">{{ t.popular }}</span></sc-if></div>
-<div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px"><span style="display:flex;align-items:baseline;gap:4px"><b style="font:800 52px/1 Montserrat,sans-serif;letter-spacing:-.03em">{{ p.price }} €</b><span style="font-size:16px;font-weight:600;color:#BDBAB3">{{ p.unit }}</span></span><span style="display:flex;align-items:baseline;gap:4px;padding-left:14px;border-left:1px solid rgba(243,241,234,.18)"><b style="font:800 24px/1 Montserrat,sans-serif;letter-spacing:-.02em;color:{{ accentHover }}">{{ p.red }} €<sup style="font-size:14px">*</sup></b><span style="font-size:13px;font-weight:600;color:#BDBAB3">{{ t.redLbl }}</span></span></div>
+<div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px"><span style="display:flex;align-items:baseline;gap:4px"><b style="font:800 52px/1 Montserrat,sans-serif;letter-spacing:-.03em">{{ p.price }} €</b><span style="font-size:16px;font-weight:600;color:#BDBAB3">{{ p.unit }}</span></span><sc-if value="{{ p.hasRed }}"><span style="display:flex;align-items:baseline;gap:4px;padding-left:14px;border-left:1px solid rgba(243,241,234,.18)"><b style="font:800 24px/1 Montserrat,sans-serif;letter-spacing:-.02em;color:{{ accentHover }}">{{ p.red }} €<sup style="font-size:14px">*</sup></b><span style="font-size:13px;font-weight:600;color:#BDBAB3">{{ t.redLbl }}</span></span></sc-if></div>
 <p style="margin:0;font-size:15px;line-height:1.55;flex:1;color:#DAD7D0">{{ p.d }}</p>
 <a href="{{ site.shop }}" target="_blank" rel="noopener" style="min-height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:800 15px Montserrat,sans-serif;text-decoration:none;background:{{ p.btnBg }};color:{{ p.btnFg }};border:1.5px solid {{ p.btnBd }}">{{ p.cta }}</a>
 </article>
@@ -579,11 +585,13 @@ const toHHMM = (min) =>
 
 // Viikkoaikataulu aikajärjestykseen: SCHEDULE[0] = maanantai ... SCHEDULE[6] = sunnuntai.
 // Tunti on [aika, tyyppi] tai [aika, tyyppi, 'side'] (sivusali).
-const WEEK = SCHEDULE.map((day) => day.slice().sort((a, b) => a[0].localeCompare(b[0])));
+let WEEK = [];
 const isSideHall = (lesson) => lesson[2] === 'side';
 
 // Tuntityypin asetukset content/schedule.js:n CLASS_TYPES-listasta.
 const classMinutes = (type) => CLASS_TYPES[type].minutes || 60;
+// Tunnin kesto: aikataulun "loppuu"-aika (Sheets) tai tuntityypin oletus.
+const lessonMinutes = (lesson) => lesson[3] || classMinutes(lesson[1]);
 // Tuntityypin nimi kielellä L: label / labelEn, muuten tyypin avain.
 const classLabel = (type, L) => {
   const ct = CLASS_TYPES[type];
@@ -604,7 +612,7 @@ const classColors = (type) => {
 const MIN_FREE_MINUTES = 30;
 const freeGaps = (lessons) => {
   const busy = lessons
-    .map((l) => [toMinutes(l[0]), toMinutes(l[0]) + classMinutes(l[1])])
+    .map((l) => [toMinutes(l[0]), toMinutes(l[0]) + lessonMinutes(l)])
     .sort((a, b) => a[0] - b[0]);
   const gaps = [];
   let cursor = 0;
@@ -632,7 +640,8 @@ const withoutEarlyMorning = (gaps) => gaps.filter(([start, end]) => !(start === 
 
 // Vapaat ajat päivittäin: main = iso sali, side = sivusali, whole = molemmat yhtä aikaa vapaina,
 // sideAll = sivusali vapaana koko päivän.
-const FREE_TIMES = WEEK.map((day) => {
+let FREE_TIMES = [];
+const buildFreeTimes = () => WEEK.map((day) => {
   const main = withoutEarlyMorning(freeGaps(day.filter((l) => !isSideHall(l))));
   const side = freeGaps(day.filter(isSideHall));
   return {
@@ -642,6 +651,14 @@ const FREE_TIMES = WEEK.map((day) => {
     sideAll: side.length === 1 && side[0][0] === 0 && side[0][1] === 1440,
   };
 });
+
+// Aikataulu luetaan window.CFH.SCHEDULE-listasta (content/schedule.js tai Google Sheets, ks. sheets.js).
+// Kutsutaan käynnistyksessä ja aina, kun Sheetsistä tulee uutta dataa.
+const rebuildSchedule = () => {
+  WEEK = window.CFH.SCHEDULE.map((day) => day.slice().sort((a, b) => a[0].localeCompare(b[0])));
+  FREE_TIMES = buildFreeTimes();
+};
+rebuildSchedule();
 
 // Viikkokalenterin aika-akseli: klo 7.00–21.00. Muuntaa minuutit prosenteiksi kalenterin korkeudesta.
 const CAL_START = 7 * 60;
@@ -672,6 +689,8 @@ class Component extends DCLogic {
     filter: 'all', // aikataulun suodatin: 'all' tai tuntityyppi
     sent: false, // yhteydenottolomake lähetetty
     qi: 0, // näytettävä lainaus
+    dataVer: 0, // kasvaa, kun Sheetsistä tulee uutta dataa
+    annoClosed: null, // suljettu tiedote (teksti), muistetaan istunnon ajan
   };
 
   // ── Reititys ──
@@ -752,6 +771,12 @@ class Component extends DCLogic {
       hash = location.hash;
     } catch (e) {}
     const today = (new Date().getDay() + 6) % 7; // 0 = maanantai
+    // Google Sheets: tuore aikataulu/hinnasto/tiedote -> lasketaan uudelleen ja piirretään (sheets.js)
+    window.CFH.onData = () => {
+      rebuildSchedule();
+      this.setState({ dataVer: Date.now() });
+    };
+    if (window.CFH.refreshFromSheets) window.CFH.refreshFromSheets();
     this.setState({
       ...this.parseRoute(hash),
       lang: this.detectLanguage(),
@@ -903,6 +928,7 @@ class Component extends DCLogic {
       ...this.faqVals(ctx),
       ...this.quoteVals(ctx),
       ...this.formVals(ctx),
+      ...this.announcementVals(ctx),
     };
   }
 
@@ -1067,15 +1093,18 @@ class Component extends DCLogic {
 
     // Etusivu: seuraava tunti ja sen jälkeiset (tänään; jos tunteja ei enää ole, huomisesta)
     const laterToday = WEEK[today].filter((l) => l[0] > nowHHMM);
-    const nextLesson = laterToday[0] || WEEK[(today + 1) % 7][0];
+    // Seuraava päivä, jolla on tunteja (jos tänään ei enää ole)
+    let nextDay = (today + 1) % 7;
+    for (let n = 0; n < 7 && !WEEK[nextDay].length; n++) nextDay = (nextDay + 1) % 7;
+    const nextLesson = laterToday[0] || WEEK[nextDay][0] || WEEK[today][0];
     const next = {
       label: laterToday[0] ? t.nextLbl : `${t.nextLbl} · ${t.tomorrow}`,
       time: fmt(nextLesson[0]),
       c: classLabel(nextLesson[1], L),
       full: fmt(nextLesson[0]) + ' ' + classLabel(nextLesson[1], L),
-      dur: classMinutes(nextLesson[1]) + ' min',
+      dur: lessonMinutes(nextLesson) + ' min',
     };
-    const afterNext = laterToday[0] ? laterToday.slice(1, 4) : WEEK[(today + 1) % 7].slice(1, 4);
+    const afterNext = laterToday[0] ? laterToday.slice(1, 4) : WEEK[nextDay].slice(1, 4);
     const todayRest = afterNext.map((l) => ({
       time: fmt(l[0]),
       c: classLabel(l[1], L),
@@ -1096,13 +1125,13 @@ class Component extends DCLogic {
     const lessonRow = (lesson) => ({
       nowBefore: false,
       nowTxt: (L === 'fi' ? 'nyt ' : 'now ') + fmt(nowHHMM),
-      op: st.day === today && toMinutes(lesson[0]) + classMinutes(lesson[1]) <= nowMinutes ? 0.5 : 1,
+      op: st.day === today && toMinutes(lesson[0]) + lessonMinutes(lesson) <= nowMinutes ? 0.5 : 1,
       href: classHref(lesson[1]),
       time: fmt(lesson[0]),
       c: classLabel(lesson[1], L),
       bd: classColors(lesson[1]).bd,
       tag: classColors(lesson[1]).tag,
-      dur: classMinutes(lesson[1]) !== 60 ? classMinutes(lesson[1]) + ' min' : '',
+      dur: lessonMinutes(lesson) !== 60 ? lessonMinutes(lesson) + ' min' : '',
     });
     const markNowLine = (rows) => {
       if (st.day !== today) return rows;
@@ -1158,14 +1187,14 @@ class Component extends DCLogic {
           return {
             href: classHref(lesson[1]),
             top: calTop(start),
-            h: calHeight(start, start + classMinutes(lesson[1])),
+            h: calHeight(start, start + lessonMinutes(lesson)),
             time: fmt(lesson[0]),
             c: label,
             tag: classColors(lesson[1]).tag,
             op: isOpenGym ? 0.25 : passesFilter(lesson) ? 1 : 0.18,
             side,
             sideL: t.sideHall,
-            title: `${t.days[i]} ${fmt(lesson[0])} ${label} · ${side ? t.sideHall : t.mainHall}`,
+            title: `${t.days[i]} ${fmt(lesson[0])} ${label} · ${side ? t.sideHall : t.mainHall}${lesson[4] ? ' · ' + lesson[4] : ''}`,
             // Sivusalin tunnit ovat sarakkeen oikeassa reunassa, iso sali vasemmalla
             left: side ? 'calc(56% + 2px)' : '4px',
             width: hasSide ? (side ? 'calc(44% - 6px)' : 'calc(56% - 6px)') : 'calc(100% - 8px)',
@@ -1268,6 +1297,7 @@ class Component extends DCLogic {
           cta: t.choose + ' ' + p.name,
           price: p.price,
           red: p.reducedPrice,
+          hasRed: p.reducedPrice != null,
           unit: p.monthly ? t.perMonth : '',
           d: p.description,
           featured,
@@ -1376,6 +1406,33 @@ class Component extends DCLogic {
         label: (L === 'fi' ? 'Lainaus ' : 'Quote ') + (i + 1),
         pick: () => show(i),
       })),
+    };
+  }
+
+  // Tiedotepalkki (Google Sheetsin Tiedote-välilehti, ks. content/sheets.js). Näkyy vain voimassaoloaikana
+  // ja sen voi sulkea ruksista (muistetaan istunnon ajan).
+  announcementVals({ L, desk }) {
+    const a = window.CFH.ANNOUNCEMENT;
+    const text = a ? a[L] || a.fi : '';
+    let closed = this.state.annoClosed;
+    if (closed === null) {
+      try {
+        closed = sessionStorage.getItem('cfh-anno-closed') || '';
+      } catch (e) {
+        closed = '';
+      }
+    }
+    return {
+      showAnno: !!text && closed !== text,
+      anno: text,
+      annoTop: desk ? '90px' : '72px',
+      annoClose: () => {
+        try {
+          sessionStorage.setItem('cfh-anno-closed', text);
+        } catch (e) {}
+        this.setState({ annoClosed: text });
+      },
+      annoCloseL: L === 'fi' ? 'Sulje tiedote' : 'Close announcement',
     };
   }
 
