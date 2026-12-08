@@ -258,6 +258,7 @@ window.CFH.TEXTS.fi = {
   fAgain: 'Lähetä uusi viesti',
   mapTitle: 'Löydät meidät Savelasta',
   mapBtn: 'Avaa Google Mapsissa',
+  dirBtn: 'Reittiohjeet',
   mapIframe: 'CrossFit Harjun sijainti Google Mapsissa',
 
   // ─── Tunnit-sivu: tuntityypit (korttilista)
@@ -410,12 +411,8 @@ window.CFH.TEXTS.fi = {
     callSub: 'Nopein tapa sopia tutustuminen',
     mail: 'Sähköposti',
     mailSub: 'Pidempi kysymys? Kirjoita, vastaamme pian',
-    route: 'Reittiohjeet',
-    routeSub: 'Piipahda paikalle – Onkapannu 2, Savela',
     igSub: 'Slidaa DM:iin tai kurkkaa treenifiilikset',
-    wa: 'Laita viestiä WhatsAppissa',
-    waSub: 'Nopein tapa kysyä – vastaamme yleensä saman päivän aikana.',
-    waBtn: 'Avaa WhatsApp',
+    waSub: 'Laita viesti, vastaamme yleensä saman päivän aikana',
   },
 
   // ─── Usein kysytyt kysymykset
