@@ -16,16 +16,16 @@
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
 <link rel="icon" href="./assets/logo.png">
-<script src="./vendor/react.js?v=20261207h"></script>
-<script src="./vendor/react-dom.js?v=20261207h"></script>
+<script src="./vendor/react.js?v=20261208a"></script>
+<script src="./vendor/react-dom.js?v=20261208a"></script>
 <!-- Sisältö: tekstit, aikataulu, hinnat, yhteystiedot (muokattavat tiedostot, ks. README.md) -->
-<script src="./content/site.js?v=20261207h"></script>
-<script src="./content/schedule.js?v=20261207h"></script>
-<script src="./content/services.js?v=20261207h"></script>
-<script src="./content/team.js?v=20261207h"></script>
-<script src="./content/texts.fi.js?v=20261207h"></script>
-<script src="./content/texts.en.js?v=20261207h"></script>
-<script src="./support.js?v=20261207h"></script>
+<script src="./content/site.js?v=20261208a"></script>
+<script src="./content/schedule.js?v=20261208a"></script>
+<script src="./content/services.js?v=20261208a"></script>
+<script src="./content/team.js?v=20261208a"></script>
+<script src="./content/texts.fi.js?v=20261208a"></script>
+<script src="./content/texts.en.js?v=20261208a"></script>
+<script src="./support.js?v=20261208a"></script>
 </head>
 <body>
 <x-dc>
@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Open+Sans:wght@400;500;600;700&amp;display=swap">
-<style>html{scroll-behavior:smooth}body{margin:0;background:#1C1F21;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:#ECE9E2}a:hover{color:#FFFFFF}input,textarea,button{font:inherit}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass-pill{background:rgba(39,43,46,.94)!important}}</style>
+<style>html{scroll-behavior:smooth}body{margin:0;background:#1C1F21;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:#ECE9E2}a:hover{color:#FFFFFF}a,button,summary,[role=button]{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #7ED98A;outline-offset:3px}a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}input,textarea,button{font:inherit}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass-pill{background:rgba(39,43,46,.94)!important}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ExerciseGym","name":"CrossFit Harju","url":"https://www.crossfitharju.com","email":"crossfitharju@gmail.com","telephone":"+358453136889","address":{"@type":"PostalAddress","streetAddress":"Onkapannu 2","postalCode":"40700","addressLocality":"Jyväskylä","addressCountry":"FI"},"sameAs":["https://www.instagram.com/crossfitharju","https://www.facebook.com/crossfitharju"],"parentOrganization":{"@type":"Organization","name":"Harju Athletics Oy"}}</script>
 </helmet>
 <div style="font-family:'Open Sans',sans-serif;color:#ECE9E2;background:#1C1F21;min-height:100vh">
@@ -693,10 +693,20 @@ class Component extends DCLogic {
     try {
       history.replaceState(null, '', hash);
     } catch (e) {}
-    try {
-      window.scrollTo(0, 0);
-    } catch (e) {}
+    // Uusi sivu alkaa aina ylhäältä: heti (ilman pehmeää vieritystä) ja uudelleen renderin jälkeen.
+    this.scrollTop();
+    this._pendingTop = true;
     if (this._anchor) setTimeout(() => this.scrollToId(this._anchor), 120);
+  }
+
+  scrollTop() {
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    } catch (e) {
+      try {
+        window.scrollTo(0, 0);
+      } catch (e2) {}
+    }
   }
 
   scrollToId(id) {
@@ -769,6 +779,15 @@ class Component extends DCLogic {
       e.preventDefault();
       this.navigate(link.getAttribute('href'));
     };
+    // Selaimen takaisin/eteenpäin tai käsin muutettu osoite (#/tunnit) ohjataan samaan reittiin.
+    this._onHash = () => {
+      let h = '';
+      try {
+        h = location.hash;
+      } catch (e) {}
+      if (/^#\/?/.test(h) && (h === '' || h.startsWith('#/'))) this.navigate(h);
+    };
+    window.addEventListener('hashchange', this._onHash);
     window.addEventListener('resize', this._onResize);
     document.addEventListener('click', this._onClick, true);
 
@@ -783,9 +802,14 @@ class Component extends DCLogic {
   componentWillUnmount() {
     clearInterval(this._quoteTimer);
     window.removeEventListener('resize', this._onResize);
+    window.removeEventListener('hashchange', this._onHash);
     document.removeEventListener('click', this._onClick, true);
   }
   componentDidUpdate() {
+    if (this._pendingTop) {
+      this._pendingTop = false;
+      if (!this._anchor) this.scrollTop();
+    }
     this.updateHead();
   }
 
