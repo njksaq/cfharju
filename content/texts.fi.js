@@ -107,8 +107,8 @@ window.CFH.TEXTS.fi = {
     {
       tag: 'Lahjakortit',
       h: 'Anna lahjaksi treeniä',
-      d: 'Lahjakortti käy jäsenyyksiin, 10-korttiin, workshopeihin ja tapahtumiin. Voimassa 12 kk.',
-      list: ['Vapaavalintainen summa', '10-kortti lahjaksi', 'Aloituspaketti uudelle treenaajalle'],
+      d: 'Lahjakortti käy jäsenyyksiin, workshopeihin ja tapahtumiin. Voimassa 12 kk.',
+      list: ['Vapaavalintainen summa', 'Aloituspaketti uudelle treenaajalle'],
       p: 'alk. 20 €',
       cta: 'Osta lahjakortti',
     },
@@ -139,13 +139,6 @@ window.CFH.TEXTS.fi = {
       reducedPrice: 90,
       description: 'Rajattomasti tunteja kuukaudessa.',
       monthly: true,
-    },
-    {
-      name: '10-kortti',
-      price: 145,
-      reducedPrice: 125,
-      description: '10 käyntiä ilman kuukausimaksua.',
-      monthly: false,
     },
   ],
 
@@ -221,7 +214,7 @@ window.CFH.TEXTS.fi = {
     {
       title: 'Suoraan jäseneksi',
       badge: '',
-      subtitle: 'Light, Unlimited tai 10-kortti',
+      subtitle: 'Light tai Unlimited',
       suitableFor: 'sinulla on jo CrossFit-kokemusta.',
       bullets: ['Suoraan ryhmätunneille', 'Valitse sopiva jäsenyys', 'Ei aloitusmaksua'],
       buttonText: 'Katso jäsenyydet',
@@ -442,7 +435,7 @@ window.CFH.TEXTS.fi = {
       ],
       [
         'Paljonko CrossFit Harjun jäsenyys maksaa?',
-        'Light-jäsenyys maksaa 89 €/kk, Unlimited 104 €/kk ja 10-kortti 145 €. Alennetut hinnat ovat 76 €, 90 € ja 125 €.',
+        'Light-jäsenyys maksaa 89 €/kk ja Unlimited 104 €/kk. Alennetut hinnat ovat 76 € ja 90 €.',
       ],
       [
         'Onko CrossFit Harju lisensoitu CrossFit- ja HYROX-sali?',
@@ -500,7 +493,7 @@ window.CFH.TEXTS.fi = {
     hinnasto: [
       [
         'Mikä jäsenyys sopii minulle?',
-        'Light on suosituin ja edullisin tapa treenata säännöllisesti. Unlimited sopii, jos treenaat lähes päivittäin, ja 10-kortti satunnaiseen treeniin.',
+        'Light on suosituin ja edullisin tapa treenata säännöllisesti. Unlimited sopii, jos treenaat lähes päivittäin.',
       ],
       [
         'Miten liityn jäseneksi?',
@@ -550,7 +543,7 @@ window.CFH.TEXTS.fi = {
     ],
     hinnasto: [
       'Hinnasto – CrossFit-jäsenyys alk. 89 €/kk | CrossFit Harju',
-      'Light 89 €/kk, Unlimited 104 €/kk ja 10-kortti 145 €. Selkeät CrossFit-jäsenyydet Jyväskylässä.',
+      'Light 89 €/kk ja Unlimited 104 €/kk. Selkeät CrossFit-jäsenyydet Jyväskylässä.',
     ],
     meista: [
       'Meistä ja valmentajat | CrossFit Harju Jyväskylä',
