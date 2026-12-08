@@ -32,7 +32,8 @@ window.CFH.SHEETS = {
       .replace(/[̀-ͯ]/g, '')
       .replace(/[^a-z0-9]/g, '');
 
-  function parseCSV(text) {
+  // CSV -> rivit (listoja)
+  function parseRows(text) {
     const rows = [];
     let row = [];
     let cell = '';
@@ -61,15 +62,20 @@ window.CFH.SHEETS = {
       row.push(cell);
       rows.push(row);
     }
+    return rows.map((r) => r.map((v) => v.trim()));
+  }
+  // CSV -> rivit, joissa ensimmäinen rivi on avaimina (hinnasto, tiedote)
+  function parseCSV(text) {
+    const rows = parseRows(text);
     if (!rows.length) return [];
     const head = rows[0].map(norm);
     return rows
       .slice(1)
-      .filter((r) => r.some((v) => v.trim() !== ''))
+      .filter((r) => r.some((v) => v !== ''))
       .map((r) => {
         const o = {};
         head.forEach((h, i) => {
-          if (h) o[h] = (r[i] || '').trim();
+          if (h) o[h] = r[i] || '';
         });
         return o;
       });
@@ -93,25 +99,32 @@ window.CFH.SHEETS = {
     if (h > 23 || min > 59) return null;
     return String(h).padStart(2, '0') + ':' + String(min).padStart(2, '0');
   };
-  const toMin = (hhmm) => +hhmm.slice(0, 2) * 60 + +hhmm.slice(3);
 
+  // Aikataulu-välilehden asettelu: päivät vierekkäin. Rivi 1: päivän nimi (yhdistetty solu, joten
+  // CSV:ssä vain ensimmäisessä sarakkeessa). Rivi 2: "Iso sali: aika", "Iso sali: tunti",
+  // "Sivusali: aika", "Sivusali: tunti". Alla jokaisessa sarakeparissa yksi tunti per rivi.
   function buildSchedule(rows) {
-    const types = Object.keys(CFH.CLASS_TYPES);
     const typeByKey = {};
-    types.forEach((t) => (typeByKey[norm(t)] = t));
+    Object.keys(CFH.CLASS_TYPES).forEach((t) => (typeByKey[norm(t)] = t));
     const week = [[], [], [], [], [], [], []];
+    if (rows.length < 3) return null;
+    let day;
+    const dayOf = rows[0].map((c) => {
+      if (c) day = DAYS[norm(c).slice(0, 2)];
+      return day;
+    });
     let count = 0;
-    rows.forEach((r) => {
-      const day = DAYS[norm(pick(r, 'paiva', 'day')).slice(0, 2)];
-      const start = parseTime(pick(r, 'alkaa', 'start'));
-      const type = typeByKey[norm(pick(r, 'tunti', 'class'))];
-      if (day === undefined || !start || !type) return; // tuntematon rivi ohitetaan
-      const end = parseTime(pick(r, 'loppuu', 'end'));
-      const len = end && toMin(end) > toMin(start) ? toMin(end) - toMin(start) : 0;
-      const side = /sivu|side/i.test(pick(r, 'sali', 'hall')) ? 'side' : undefined;
-      // [alku, tyyppi, 'side'|undefined, kesto minuutteina (0 = tyypin oletus), valmentaja]
-      week[day].push([start, type, side, len || undefined, pick(r, 'valmentaja', 'coach') || undefined]);
-      count++;
+    rows[1].forEach((label, j) => {
+      const key = norm(label);
+      if (!/^(aika|alkaa|time|start)|(aika|alkaa|time|start)$/.test(key) || dayOf[j] === undefined) return;
+      const side = /sivu|side/.test(key) ? 'side' : undefined;
+      rows.slice(2).forEach((r) => {
+        const start = parseTime(r[j]);
+        const type = typeByKey[norm(r[j + 1])];
+        if (!start || !type) return; // tyhjä tai tuntematon solu ohitetaan
+        week[dayOf[j]].push([start, type, side]);
+        count++;
+      });
     });
     return count ? week : null;
   }
@@ -194,7 +207,7 @@ window.CFH.SHEETS = {
 
   const apply = (key, csv) => {
     try {
-      return BUILDERS[key](parseCSV(csv));
+      return BUILDERS[key](key === 'schedule' ? parseRows(csv) : parseCSV(csv));
     } catch (e) {
       console.warn('[CFH] Sheets-tieto ' + key + ' ei kelvannut, käytetään varalla olevaa', e);
       return false;

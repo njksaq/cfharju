@@ -590,8 +590,6 @@ const isSideHall = (lesson) => lesson[2] === 'side';
 
 // Tuntityypin asetukset content/schedule.js:n CLASS_TYPES-listasta.
 const classMinutes = (type) => CLASS_TYPES[type].minutes || 60;
-// Tunnin kesto: aikataulun "loppuu"-aika (Sheets) tai tuntityypin oletus.
-const lessonMinutes = (lesson) => lesson[3] || classMinutes(lesson[1]);
 // Tuntityypin nimi kielellä L: label / labelEn, muuten tyypin avain.
 const classLabel = (type, L) => {
   const ct = CLASS_TYPES[type];
@@ -612,7 +610,7 @@ const classColors = (type) => {
 const MIN_FREE_MINUTES = 30;
 const freeGaps = (lessons) => {
   const busy = lessons
-    .map((l) => [toMinutes(l[0]), toMinutes(l[0]) + lessonMinutes(l)])
+    .map((l) => [toMinutes(l[0]), toMinutes(l[0]) + classMinutes(l[1])])
     .sort((a, b) => a[0] - b[0]);
   const gaps = [];
   let cursor = 0;
@@ -1102,7 +1100,7 @@ class Component extends DCLogic {
       time: fmt(nextLesson[0]),
       c: classLabel(nextLesson[1], L),
       full: fmt(nextLesson[0]) + ' ' + classLabel(nextLesson[1], L),
-      dur: lessonMinutes(nextLesson) + ' min',
+      dur: classMinutes(nextLesson[1]) + ' min',
     };
     const afterNext = laterToday[0] ? laterToday.slice(1, 4) : WEEK[nextDay].slice(1, 4);
     const todayRest = afterNext.map((l) => ({
@@ -1125,13 +1123,13 @@ class Component extends DCLogic {
     const lessonRow = (lesson) => ({
       nowBefore: false,
       nowTxt: (L === 'fi' ? 'nyt ' : 'now ') + fmt(nowHHMM),
-      op: st.day === today && toMinutes(lesson[0]) + lessonMinutes(lesson) <= nowMinutes ? 0.5 : 1,
+      op: st.day === today && toMinutes(lesson[0]) + classMinutes(lesson[1]) <= nowMinutes ? 0.5 : 1,
       href: classHref(lesson[1]),
       time: fmt(lesson[0]),
       c: classLabel(lesson[1], L),
       bd: classColors(lesson[1]).bd,
       tag: classColors(lesson[1]).tag,
-      dur: lessonMinutes(lesson) !== 60 ? lessonMinutes(lesson) + ' min' : '',
+      dur: classMinutes(lesson[1]) !== 60 ? classMinutes(lesson[1]) + ' min' : '',
     });
     const markNowLine = (rows) => {
       if (st.day !== today) return rows;
@@ -1187,14 +1185,14 @@ class Component extends DCLogic {
           return {
             href: classHref(lesson[1]),
             top: calTop(start),
-            h: calHeight(start, start + lessonMinutes(lesson)),
+            h: calHeight(start, start + classMinutes(lesson[1])),
             time: fmt(lesson[0]),
             c: label,
             tag: classColors(lesson[1]).tag,
             op: isOpenGym ? 0.25 : passesFilter(lesson) ? 1 : 0.18,
             side,
             sideL: t.sideHall,
-            title: `${t.days[i]} ${fmt(lesson[0])} ${label} · ${side ? t.sideHall : t.mainHall}${lesson[4] ? ' · ' + lesson[4] : ''}`,
+            title: `${t.days[i]} ${fmt(lesson[0])} ${label} · ${side ? t.sideHall : t.mainHall}`,
             // Sivusalin tunnit ovat sarakkeen oikeassa reunassa, iso sali vasemmalla
             left: side ? 'calc(56% + 2px)' : '4px',
             width: hasSide ? (side ? 'calc(44% - 6px)' : 'calc(56% - 6px)') : 'calc(100% - 8px)',

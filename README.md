@@ -107,7 +107,7 @@ Aikataulu, jäsenyyshinnat ja tiedote luetaan Google Sheets -taulukosta (pohja: 
 
 | Välilehti | Sarakkeet | Huomioita |
 | --- | --- | --- |
-| Aikataulu | Päivä, Alkaa, Loppuu, Tunti, Valmentaja, Sali | Päivä, tunti ja sali pudotusvalikosta. Loppuu ja Valmentaja valinnaisia (Loppuu tyhjänä = tuntityypin oletuskesto, Valmentaja näkyy hiirivihjeenä kalenterissa). Sali tyhjä = iso sali. Open Gym -ajat lasketaan itse. |
+| Aikataulu | Päivät vierekkäin (ma–su). Jokaisella päivällä 4 saraketta: Iso sali aika + tunti, Sivusali aika + tunti | Yksi tunti = yksi rivi, aika muodossa `07:00`, tunti pudotusvalikosta (väri tulee itsestään). Rivien järjestyksellä ei ole väliä. Tunnin kesto tulee tuntityypistä. Open Gym -ajat lasketaan itse. |
 | Hinnasto | Jäsenyys, Hinta, Alennettu, Jakso, Kuvaus, Järjestys, Jäsenyys (EN), Kuvaus (EN) | Ensimmäinen järjestyksessä korostetaan. Alennettu tyhjänä = ei näytetä. EN-sarakkeet valinnaisia. |
 | Tiedote | Teksti, Alkaa, Päättyy, Teksti (EN) | Päivä muodossa `2026-12-24`. Tiedote näkyy sivun yläreunassa vain Alkaa–Päättyy-välillä (päivät mukaan lukien), ja sen voi sulkea ruksista. |
 
