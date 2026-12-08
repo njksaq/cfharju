@@ -319,6 +319,7 @@ window.CFH.TEXTS.fi = {
   sideShort: 'Sivu',
   ogShort: 'Open Gym',
   sideFree: 'Sivusali vapaa',
+  bothFree: 'Molemmat salit vapaina',
   mainFree: 'Iso sali vapaa',
   mainFreeDay: 'Ei tunteja – vapaana koko päivän (Open Gym)',
   ogCheck: 'Tarkista yksityisvuorot vielä WODconnectista.',
