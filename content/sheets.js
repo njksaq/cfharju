@@ -12,9 +12,9 @@
 window.CFH = window.CFH || {};
 
 window.CFH.SHEETS = {
-  schedule: '', // Aikataulu-välilehti
-  prices: '', // Hinnasto-välilehti
-  announcement: '', // Tiedote-välilehti (valinnainen)
+  schedule: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR97BNXAIrlQKUNB_9UcAQYygprSQDJpBnouJdllR7sYNHm8kOdP43VgqAIfWKFwQdg7xSmwvjYFbEY/pub?gid=2026555757&single=true&output=csv', // Aikataulu-välilehti
+  prices: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR97BNXAIrlQKUNB_9UcAQYygprSQDJpBnouJdllR7sYNHm8kOdP43VgqAIfWKFwQdg7xSmwvjYFbEY/pub?gid=709037129&single=true&output=csv', // Hinnasto-välilehti
+  announcement: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR97BNXAIrlQKUNB_9UcAQYygprSQDJpBnouJdllR7sYNHm8kOdP43VgqAIfWKFwQdg7xSmwvjYFbEY/pub?gid=305816041&single=true&output=csv', // Tiedote-välilehti (valinnainen)
   timeoutMs: 6000, // kuinka kauan luetaan ennen kuin luovutetaan
 };
 
