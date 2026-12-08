@@ -265,10 +265,10 @@ Kun PR on yhdistetty, GitHub Pages päivittää julkaistun sivun automaattisesti
 
 **Sivu on tyhjä tai vain taustaväri.** Avaa selaimen konsoli (F12 → Console). Yleisin syy on puuttuva pilkku, lainausmerkki tai sulku jossakin `content/`-tiedostossa; virheilmoitus kertoo tiedoston ja rivin. Toinen syy: sivu avattu `file://`-osoitteella, käytä palvelinta ([ohje](#sivuston-ajaminen-omalla-koneella)).
 
-**Muutos ei näy sivulla.** Selain tai GitHub Pages välimuistittaa tiedostoja. Skriptien perässä on versionumero (`?v=20261207h`). Vaihda se kaikkiin `<script src>`-riveihin kerralla, esim.:
+**Muutos ei näy sivulla.** Selain tai GitHub Pages välimuistittaa tiedostoja. Skriptien perässä on versionumero (`?v=20261208a`). Vaihda se kaikkiin `<script src>`-riveihin kerralla, esim.:
 
 ```sh
-sed -i 's/?v=20261207h/?v=20270105a/g' index.html
+sed -i 's/?v=20261208a/?v=20270105a/g' index.html
 ```
 
 (Sama komento macOS:ssä: `sed -i '' …`.) Kokeile myös kovaa päivitystä (Ctrl/Cmd + Shift + R) tai yksityistä ikkunaa.
