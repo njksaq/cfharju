@@ -5,6 +5,7 @@ CrossFit Harjun (Jyväskylä) uusi verkkosivusto. Tällä hetkellä kyseessä on
 Sivusto on **staattinen**: ei palvelinta, tietokantaa eikä rakennusvaihetta (build). Tiedostot voi avata, muokata tekstieditorilla ja viedä sellaisenaan mille tahansa staattiselle hostille.
 
 - Julkaistu prototyyppi: https://njksaq.github.io/cfharju/
+- Aikataulu, hinnat ja tiedote tulevat Google Sheetsistä (ks. [Google Sheets](#google-sheets-aikataulu-hinnasto-ja-tiedote)).
 - Sivuja on 7: etusivu, Aloita, Tunnit, Palvelut (+ yksittäiset palvelut), Hinnasto, Meistä ja Yhteystiedot. Kieli on suomi tai englanti.
 - Hakukoneilta sivu on toistaiseksi piilotettu (`noindex`, ks. [Julkaisu](#julkaisu-ja-siirto-pysyvälle-hostille)).
 
@@ -35,9 +36,11 @@ Sivusto on **staattinen**: ei palvelinta, tietokantaa eikä rakennusvaihetta (bu
 
 | Haluan muuttaa… | Muokkaa tiedostoa | Kohta |
 | --- | --- | --- |
-| tuntien aikoja, uusi tunti, poistettu tunti | `content/schedule.js` | `SCHEDULE` |
+| tuntien aikoja, uusi tunti, poistettu tunti | **Google Sheets** (Aikataulu-välilehti), ks. [Google Sheets](#google-sheets-aikataulu-hinnasto-ja-tiedote) | – |
+| tiedote sivun yläreunaan | **Google Sheets** (Tiedote-välilehti) | – |
 | tuntityypin väriä, kestoa tai nimeä | `content/schedule.js` | `CLASS_TYPES` |
-| jäsenyyksien hintoja | `content/texts.fi.js` ja `texts.en.js` | `prices` |
+| jäsenyyksien hintoja | **Google Sheets** (Hinnasto-välilehti) | – |
+| varalla olevaa aikataulua tai hintoja (jos Sheets ei lataudu) | `content/schedule.js`, `content/texts.*.js` | `SCHEDULE`, `prices` |
 | sivun tekstiä (otsikot, esittelyt, UKK) | `content/texts.fi.js` ja `texts.en.js` | ks. otsikkokommentit |
 | palvelun (WOD, HYROX, Juniorit…) esittelyä | `content/services.js` | palvelun `fi`/`en` |
 | valmentajia | `content/team.js` | `TEAM` |
@@ -89,7 +92,33 @@ Kaikki `content/`-tiedostot ovat tavallista JavaScriptiä, ja jokaisen alussa on
 - Rivien lopussa on pilkut. Jos poistat tai lisäät rivin, tarkista pilkut ja sulut: puuttuva pilkku tai sulku rikkoo koko sivun.
 - Tallennuksen jälkeen avaa sivu ja katso, että se latautuu. Virhe näkyy selaimen konsolissa (F12 → Console).
 
-### Aikataulu ja tuntityypit
+### Google Sheets: aikataulu, hinnasto ja tiedote
+
+Aikataulu, jäsenyyshinnat ja tiedote luetaan Google Sheets -taulukosta (pohja: `CrossFit-Harju-sivuston-taulukko.xlsx`, jossa on myös suomenkielinen Ohje-välilehti). Sivu lukee taulukon aina latautuessaan, joten muutos näkyy sivulla muutamassa minuutissa. Jos luku epäonnistuu (ei verkkoa, osoite tyhjä, taulukko rikki), sivu näyttää varalla `content/schedule.js`:n aikataulun ja `content/texts.*.js`:n hinnat. Sivu ei siis voi mennä rikki taulukon takia.
+
+**Käyttöönotto (kerran):**
+
+1. Lataa `CrossFit-Harju-sivuston-taulukko.xlsx` Google Driveen ja avaa se Google Sheetsillä (Avaa > Google Sheets). Tarkista, että taulukon kieli on Suomi (Tiedosto > Asetukset).
+2. Julkaise jokainen kolmesta välilehdestä erikseen: Tiedosto > Jaa > Julkaise verkkoon > valitse välilehti (esim. Aikataulu), muoto **CSV** > Julkaise. Kopioi osoite.
+3. Liitä osoitteet tiedostoon `content/sheets.js` kohtaan `window.CFH.SHEETS` (`schedule`, `prices`, `announcement`). Tyhjä osoite = välilehteä ei lueta, ja sivu käyttää varalla olevaa sisältöä.
+4. Tee muutos pull requestilla (ks. [Työtapa](#työtapa-muutokset-pull-requestilla)). Tämän jälkeen sivun sisältöä muokataan pelkästään taulukossa.
+
+**Päivittäinen muokkaus:** muokkaa taulukkoa. Ei koodia, ei pull requesteja. Muokkausoikeus on niillä, joille taulukko on jaettu (Jaa-painike).
+
+| Välilehti | Sarakkeet | Huomioita |
+| --- | --- | --- |
+| Aikataulu | Päivät vierekkäin (ma–su). Jokaisella päivällä 4 saraketta: Iso sali aika + tunti, Sivusali aika + tunti | Yksi tunti = yksi rivi, aika muodossa `07:00`, tunti pudotusvalikosta (väri tulee itsestään). Rivien järjestyksellä ei ole väliä. Tunnin kesto tulee tuntityypistä. Open Gym -ajat lasketaan itse. |
+| Hinnasto | Jäsenyys, Hinta, Alennettu, Jakso, Kuvaus, Järjestys, Jäsenyys (EN), Kuvaus (EN) | Ensimmäinen järjestyksessä korostetaan. Alennettu tyhjänä = ei näytetä. EN-sarakkeet valinnaisia. |
+| Tiedote | Teksti, Alkaa, Päättyy, Teksti (EN) | Päivä muodossa `2026-12-24`. Tiedote näkyy sivun yläreunassa vain Alkaa–Päättyy-välillä (päivät mukaan lukien), ja sen voi sulkea ruksista. |
+
+- Uusi tuntityyppi (esim. uusi tuntinimi) lisätään edelleen `content/schedule.js`:n `CLASS_TYPES`-listaan, ja samalla pudotusvalikon arvoihin taulukossa (Tiedot > Tietojen vahvistus). Tuntematon tunti ohitetaan sivulla.
+- Hinnat näytetään vain sivulla: ne eivät päivity Holvin verkkokauppaan. Jos hinnat ovat Holvissa, ne pitää päivittää sinne erikseen.
+- **Eivät tule taulukosta:** UKK-vastausten ja hakukuvauksen hintamaininnat (`texts.*.js`), etusivun palvelukorttien hinnat ja Aloita-sivun aloituspaketit. Ne muokataan koodissa.
+- Sivu muistaa viimeksi haetun taulukon selaimessa (`localStorage`, avain `cfh-sheets-v1`), jotta aikataulu ei välähdä vanhana. Tuore data haetaan aina taustalla.
+
+### Aikataulu ja tuntityypit (varalla oleva aikataulu)
+
+Tiedosto: `content/schedule.js`. Tämä on **varalla käytettävä aikataulu**: jos `content/sheets.js`:ssä on Aikataulu-osoite ja luku onnistuu, taulukon aikataulu syrjäyttää tämän. `CLASS_TYPES` (värit, kestot) on aina tässä tiedostossa.
 
 Tiedosto: `content/schedule.js`.
 
@@ -108,9 +137,9 @@ Tiedosto: `content/schedule.js`.
 - Sivu näyttää viikkokalenterin (leveillä näytöillä) tai yhden päivän listan (puhelimella). Molemmat käyttävät samaa `SCHEDULE`-listaa.
 - Aikataulu on tällä hetkellä **esimerkki**. Oikea aikataulu voidaan myöhemmin hakea varausjärjestelmästä (esim. WODconnect) sen sijaan, että se kirjoitetaan käsin.
 
-### Hinnat ja jäsenyydet
+### Hinnat ja jäsenyydet (varalla olevat hinnat)
 
-Hinnat ovat tekstitiedostoissa, kohdassa `prices`, sekä `texts.fi.js` että `texts.en.js`:
+Hinnat luetaan ensisijaisesti Google Sheetsistä (ks. yllä). Varalla olevat hinnat ovat tekstitiedostoissa, kohdassa `prices`, sekä `texts.fi.js` että `texts.en.js`:
 
 ```js
 prices: [

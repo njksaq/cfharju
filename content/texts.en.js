@@ -106,8 +106,8 @@ window.CFH.TEXTS.en = {
     {
       tag: 'Gift cards',
       h: 'Give the gift of training',
-      d: 'Valid for memberships, the 10-pass, workshops and events. Valid for 12 months.',
-      list: ['Any amount', '10-pass as a gift', 'Starter pack for a new athlete'],
+      d: 'Valid for memberships, workshops and events. Valid for 12 months.',
+      list: ['Any amount', 'Starter pack for a new athlete'],
       p: 'from €20',
       cta: 'Buy a gift card',
     },
@@ -138,13 +138,6 @@ window.CFH.TEXTS.en = {
       reducedPrice: 90,
       description: 'Unlimited classes every month.',
       monthly: true,
-    },
-    {
-      name: '10-pass',
-      price: 145,
-      reducedPrice: 125,
-      description: '10 visits, no monthly fee.',
-      monthly: false,
     },
   ],
 
@@ -220,7 +213,7 @@ window.CFH.TEXTS.en = {
     {
       title: 'Straight to membership',
       badge: '',
-      subtitle: 'Light, Unlimited or 10-pass',
+      subtitle: 'Light or Unlimited',
       suitableFor: 'you already have CrossFit experience.',
       bullets: [
         'Straight to group classes',
@@ -447,7 +440,7 @@ window.CFH.TEXTS.en = {
       ],
       [
         'How much does a CrossFit Harju membership cost?',
-        'Light costs €89/month, Unlimited €104/month and a 10-pass €145. Reduced prices are €76, €90 and €125.',
+        'Light costs €89/month and Unlimited €104/month. Reduced prices are €76 and €90.',
       ],
       [
         'Is CrossFit Harju a licensed CrossFit and HYROX gym?',
@@ -502,7 +495,7 @@ window.CFH.TEXTS.en = {
     hinnasto: [
       [
         'Which membership is right for me?',
-        'Light is the most popular and best-value way to train regularly. Unlimited suits near-daily training, and the 10-pass suits occasional training.',
+        'Light is the most popular and best-value way to train regularly. Unlimited suits near-daily training.',
       ],
       [
         'How do I become a member?',
@@ -552,7 +545,7 @@ window.CFH.TEXTS.en = {
     ],
     hinnasto: [
       'Pricing – CrossFit membership from €89/month | CrossFit Harju',
-      'Light €89/month, Unlimited €104/month, 10-pass €145. Simple CrossFit memberships in Jyväskylä.',
+      'Light €89/month and Unlimited €104/month. Simple CrossFit memberships in Jyväskylä.',
     ],
     meista: [
       'About us & coaches | CrossFit Harju Jyväskylä',
