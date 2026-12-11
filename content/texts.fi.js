@@ -23,8 +23,8 @@ window.CFH.TEXTS.fi = {
 
   // ─── Etusivu: hero (iso kuva ja pääotsikko)
   heroEyebrow: 'CrossFit · HYROX · Jyväskylä',
-  heroH1a: 'Valmennettua treeniä.',
-  heroH1b: 'Yhdessä.',
+  heroH1a: 'Tervetuloa',
+  heroH1b: 'Harjulle.',
   heroSub:
     'Ammattivalmentajat, tiivis porukka ja treenit, jotka skaalataan juuri sinun tasollesi. Iällä tai kuntotasolla ei ole väliä.',
   heroCta1: 'Olen uusi – aloita tästä',
