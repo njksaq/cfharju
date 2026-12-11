@@ -16,17 +16,17 @@
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
 <link rel="icon" href="./assets/logo.png">
-<script src="./vendor/react.js?v=20261211a"></script>
-<script src="./vendor/react-dom.js?v=20261211a"></script>
+<script src="./vendor/react.js?v=20261211b"></script>
+<script src="./vendor/react-dom.js?v=20261211b"></script>
 <!-- Sisältö: tekstit, aikataulu, hinnat, yhteystiedot (muokattavat tiedostot, ks. README.md) -->
-<script src="./content/site.js?v=20261211a"></script>
-<script src="./content/schedule.js?v=20261211a"></script>
-<script src="./content/services.js?v=20261211a"></script>
-<script src="./content/team.js?v=20261211a"></script>
-<script src="./content/texts.fi.js?v=20261211a"></script>
-<script src="./content/texts.en.js?v=20261211a"></script>
-<script src="./content/sheets.js?v=20261211a"></script>
-<script src="./support.js?v=20261211a"></script>
+<script src="./content/site.js?v=20261211b"></script>
+<script src="./content/schedule.js?v=20261211b"></script>
+<script src="./content/services.js?v=20261211b"></script>
+<script src="./content/team.js?v=20261211b"></script>
+<script src="./content/texts.fi.js?v=20261211b"></script>
+<script src="./content/texts.en.js?v=20261211b"></script>
+<script src="./content/sheets.js?v=20261211b"></script>
+<script src="./support.js?v=20261211b"></script>
 </head>
 <body>
 <x-dc>
@@ -115,7 +115,7 @@
 <h2 style="font:800 clamp(30px,4.2vw,48px)/1.04 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 28px;text-wrap:balance">{{ t.pathsH }}</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px">
 <a href="#/aloita" style="position:relative;min-height:300px;border-radius:20px;overflow:hidden;background:#1E4A2E;color:#ECE9E2;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:28px;grid-row:span 3">
-<img src="./assets/valmennus-taulu.jpg" alt="{{ t.startAlt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7">
+<img src="{{ homeStart.src }}" alt="{{ homeStart.alt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ homeStart.pos }};opacity:.7">
 <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(28,31,33,.96),rgba(28,31,33,0) 70%)"></div>
 <span style="position:relative;align-self:flex-start;background:{{ accent }};color:#0B0B0C;border-radius:999px;padding:4px 12px;font:800 12px Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase">{{ t.free }}</span>
 <span style="position:relative;font:800 clamp(24px,2.6vw,32px)/1.05 Montserrat,sans-serif">{{ t.pathNew }}</span>
@@ -123,7 +123,7 @@
 </a>
 <sc-for list="{{ paths }}" as="p">
 <a href="{{ p.href }}" style="min-height:92px;border-radius:18px;background:#272B2E;border:1px solid rgba(243,241,234,.11);color:#ECE9E2;text-decoration:none;display:flex;align-items:center;gap:14px;padding:10px 18px 10px 10px" style-hover="background:#2E3337;color:#ECE9E2">
-<img src="{{ p.img }}" alt="" loading="lazy" width="56" height="56" style="width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none">
+<img src="{{ p.img }}" alt="" loading="lazy" width="56" height="56" style="width:56px;height:56px;border-radius:12px;object-fit:cover;object-position:{{ p.pos }};flex:none">
 <span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font:800 16px Montserrat,sans-serif">{{ p.t }}</b><span style="font-size:13px;color:#BDBAB3">{{ p.s }}</span></span>
 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="{{ accent }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
 </a>
@@ -174,7 +174,7 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:stretch;max-width:920px">
 <sc-for list="{{ starts }}" as="p">
 <article style="border-radius:22px;overflow:hidden;background:{{ p.bg }};border:1.5px solid {{ p.bd }};display:flex;flex-direction:column">
-<div style="position:relative;aspect-ratio:16/10;overflow:hidden"><img src="{{ p.img }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0"><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,31,33,0) 55%,rgba(28,31,33,.55) 100%)"></span></div>
+<div style="position:relative;aspect-ratio:16/10;overflow:hidden"><img src="{{ p.img }}" alt="{{ p.alt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ p.pos }}"><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,31,33,0) 55%,rgba(28,31,33,.55) 100%)"></span></div>
 <div style="padding:clamp(20px,2.6vw,26px);display:flex;flex-direction:column;gap:14px;flex:1">
 <sc-if value="{{ p.hasBadge }}"><span style="align-self:flex-start;border-radius:999px;padding:4px 12px;background:{{ accent }};color:#0B0B0C;font:800 11px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase">{{ p.badge }}</span></sc-if>
 <div style="display:flex;flex-direction:column;gap:4px"><h3 style="font:800 23px Montserrat,sans-serif;margin:0">{{ p.n }}</h3><span style="font:700 14px Montserrat,sans-serif;color:#BDBAB3">{{ p.sub }}</span></div>
@@ -188,7 +188,7 @@
 <p style="margin:0;font-size:15px;color:#BDBAB3">{{ t.startUnsure }} <a href="#lomake" style="color:{{ accentHover }};font-weight:700">{{ t.startUnsureL }}</a>{{ t.startUnsureT }}</p>
 </div>
 <div style="margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,4vw,56px);align-items:center">
-<img src="./assets/treeni-naiset.jpg" alt="{{ t.startAlt }}" loading="lazy" style="width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:22px">
+<img src="{{ whoPhoto.src }}" alt="{{ whoPhoto.alt }}" loading="lazy" style="width:100%;aspect-ratio:3/2;object-fit:cover;object-position:{{ whoPhoto.pos }};border-radius:22px">
 <div><h2 style="font:800 clamp(26px,3.4vw,40px)/1.05 Montserrat,sans-serif;margin:0 0 18px">{{ t.whoH }}</h2>
 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
 <sc-for list="{{ t.who }}" as="w"><li style="display:flex;gap:12px;font-size:17px;line-height:1.5"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#D9B77E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>{{ w }}</span></li></sc-for>
@@ -322,6 +322,7 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;align-items:stretch">
 <sc-for list="{{ prices }}" as="p">
 <article style="border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;gap:12px;background:{{ p.bg }};border:1.5px solid {{ p.bd }}">
+<sc-if value="{{ p.hasPhoto }}"><img src="{{ p.photoSrc }}" alt="{{ p.photoAlt }}" loading="lazy" style="display:block;width:calc(100% + 48px);max-width:none;margin:-28px -24px 6px;aspect-ratio:2/1;max-height:210px;object-fit:cover;object-position:{{ p.photoPos }};border-radius:20px 20px 0 0"></sc-if>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px"><h3 style="font:800 22px Montserrat,sans-serif;margin:0">{{ p.n }}</h3><sc-if value="{{ p.featured }}"><span style="background:{{ accent }};color:#0B0B0C;border-radius:999px;padding:4px 12px;font:800 12px Montserrat,sans-serif">{{ t.popular }}</span></sc-if></div>
 <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px"><span style="display:flex;align-items:baseline;gap:4px"><b style="font:800 52px/1 Montserrat,sans-serif;letter-spacing:-.03em">{{ p.price }} €</b><span style="font-size:16px;font-weight:600;color:#BDBAB3">{{ p.unit }}</span></span><sc-if value="{{ p.hasRed }}"><span style="display:flex;align-items:baseline;gap:4px;padding-left:14px;border-left:1px solid rgba(243,241,234,.18)"><b style="font:800 24px/1 Montserrat,sans-serif;letter-spacing:-.02em;color:{{ accentHover }}">{{ p.red }} €<sup style="font-size:14px">*</sup></b><span style="font-size:13px;font-weight:600;color:#BDBAB3">{{ t.redLbl }}</span></span></sc-if></div>
 <p style="margin:0;font-size:15px;line-height:1.55;flex:1;color:#DAD7D0">{{ p.d }}</p>
@@ -703,6 +704,10 @@ const CALENDAR_MIN = 900; // yli: viikkokalenteri (muuten yhden päivän lista)
 
 // Valokuva avaimella (content/site.js → PHOTOS) kielen L mukaan. Avain puuttuu tai kuvaa ei löydy
 // = paikkamerkki ("Kuvaehdotus") näkyy kuvan tilalla.
+// Hinnaston oletuskuvat jäsenyyden nimen mukaan (pienet kirjaimet). Kuva vaihtuu PHOTOS-listasta
+// tai antamalla jäsenyydelle oma `photo`-avain (texts.*.js tai taulukon "Kuva"-sarake).
+const PRICE_PHOTOS = { light: 'hintaLight', unlimited: 'hintaUnlimited' };
+
 function photoVals(key, L) {
   const p = key && PHOTOS && PHOTOS[key];
   return {
@@ -1331,24 +1336,36 @@ class Component extends DCLogic {
   // Etusivun polut ("Mistä haluat aloittaa?") ja vaiheet.
   homeVals({ L, t }) {
     const hyrox = SERVICES.find((s) => s.id === 'hyrox')[L];
+    const ph = (key) => {
+      const v = photoVals(key, L);
+      return { img: v.photoSrc, pos: v.photoPos, alt: v.photoAlt };
+    };
+    const hs = photoVals('dropin', L);
     return {
+      // Iso "Olen uusi" -laatta: kuva PHOTOS-avaimella (puuttuessa vanha kuva)
+      homeStart: hs.hasPhoto
+        ? { src: hs.photoSrc, alt: hs.photoAlt, pos: hs.photoPos }
+        : { src: IMAGES.coaching, alt: t.startAlt, pos: '50% 50%' },
       paths: [
-        { t: t.pathPro, s: t.pathProSub, href: '#/hinnasto', img: IMAGES.hero },
-        { t: hyrox.name, s: hyrox.short, href: '#/palvelut/hyrox', img: IMAGES.gym },
-        { t: t.pathMore, s: t.pathMoreSub, href: '#/palvelut', img: IMAGES.training },
+        { t: t.pathPro, s: t.pathProSub, href: '#/hinnasto', ...ph('assaultbike') },
+        { t: hyrox.name, s: hyrox.short, href: '#/palvelut/hyrox', ...ph('hyrox') },
+        { t: t.pathMore, s: t.pathMoreSub, href: '#/palvelut', ...ph('seinapallo') },
       ],
       steps: t.steps.map(([title, text], i) => ({ n: i + 1, t: title, d: text })),
     };
   }
 
   // Hinnasto (etusivu ja Hinnasto-sivu). Ensimmäinen jäsenyys korostetaan.
-  pricingVals({ st, t }) {
+  pricingVals({ st, L, t }) {
     const is = { home: st.page === 'home', hinnasto: st.page === 'hinnasto' };
     return {
       showPrices: is.home || is.hinnasto,
       prices: t.prices.map((p, i) => {
         const featured = i === 0;
+        // Kuva: taulukon/tekstitiedoston `photo`-avain, muuten jäsenyyden nimen oletuskuva; ei kumpaakaan = ei kuvaa
+        const pv = photoVals(p.photo || PRICE_PHOTOS[String(p.name || '').trim().toLowerCase()], L);
         return {
+          ...pv,
           n: p.name,
           cta: t.choose + ' ' + p.name,
           price: p.price,
@@ -1402,15 +1419,20 @@ class Component extends DCLogic {
   }
 
   // Aloita-sivun aloituspaketit. Ensimmäinen paketti korostetaan.
-  startVals({ t }) {
+  startVals({ L, t }) {
     // Kuvaus jatkaa lausetta "Sopii sinulle, jos ..." – pieni alkukirjain, paitsi "CrossFit".
     const sentenceCase = (text) =>
       text.charAt(0).toLowerCase() === text.charAt(0) || text.indexOf('CrossFit') === 0
         ? text
         : text.charAt(0).toLowerCase() + text.slice(1);
+    const wp = photoVals('koira', L);
     return {
+      whoPhoto: wp.hasPhoto
+        ? { src: wp.photoSrc, alt: wp.photoAlt, pos: wp.photoPos }
+        : { src: IMAGES.training, alt: t.startAlt, pos: '50% 50%' },
       starts: t.starts.map((s, i) => {
         const featured = i === 0;
+        const sp = photoVals(featured ? 'nurmiryhma' : 'talvipyora', L);
         return {
           n: s.title,
           price: s.price,
@@ -1422,7 +1444,9 @@ class Component extends DCLogic {
           list: s.bullets,
           cta: s.buttonText,
           href: s.buttonHref,
-          img: featured ? IMAGES.training : IMAGES.hero,
+          img: sp.hasPhoto ? sp.photoSrc : featured ? IMAGES.training : IMAGES.hero,
+          pos: sp.hasPhoto ? sp.photoPos : '50% 0',
+          alt: sp.hasPhoto ? sp.photoAlt : '',
           bg: featured ? GREEN : CARD,
           bd: featured ? ACCENT : LINE,
           btnBg: featured ? ACCENT : TRANSPARENT,

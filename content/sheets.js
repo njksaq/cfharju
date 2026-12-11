@@ -146,6 +146,7 @@ window.CFH.SHEETS = {
         monthly: /kk|kuu|month/i.test(pick(r, 'jakso', 'period')),
         d: pick(r, 'kuvaus', 'description'),
         dEn: pick(r, 'kuvausen', 'descriptionen'),
+        photo: pick(r, 'kuva', 'photo', 'image'), // valinnainen: avain content/site.js → PHOTOS
       }))
       .filter((p) => p.name && p.price !== null);
     if (!items.length) return null;
@@ -157,6 +158,7 @@ window.CFH.SHEETS = {
         reducedPrice: p.reduced === null ? undefined : p.reduced,
         description: (lang === 'en' && p.dEn) || p.d,
         monthly: p.monthly,
+        photo: p.photo || undefined,
       }));
     return { fi: make('fi'), en: make('en') };
   }
