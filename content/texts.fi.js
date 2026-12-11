@@ -61,10 +61,6 @@ window.CFH.TEXTS.fi = {
       'Ammattimaisuus',
       'Valmentajamme ovat liikunta-alan ammattilaisia – fysioterapeutteja ja personal trainereita. Palvelu on aina treenaajalähtöistä.',
     ],
-    [
-      'Kokonaisvaltainen hyvinvointi',
-      'Fyysisen kunnon lisäksi huomioimme psyykkisen hyvinvoinnin. Kaikki ovat tervetulleita treenaamaan omana itsenään.',
-    ],
   ],
 
   // ─── Hinnasto: jäsenyydet, alennusten selitykset ja verkkokauppa
