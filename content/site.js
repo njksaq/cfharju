@@ -102,3 +102,71 @@ window.CFH.IMAGES = {
   gym: './assets/sali-rento.jpg', // rento tunnelma salilla
   coaches: './assets/valmentajat.jpg', // perustajat yhdessä (ei vielä käytössä sivulla)
 };
+
+// Valokuvat Meistä-sivun aikajanalle, tarinakuvaan ja palvelusivuille. Avainta käytetään
+// tiedostoissa services.js (palvelun `photo`) ja texts.fi.js / texts.en.js (aikajanan `photo`, `storyPhoto`).
+//   src = tiedosto   pos = kuvan rajaus (CSS object-position, "x% y%": mikä kohta pysyy näkyvissä,
+//   kun kuva leikataan laatikkoon)   fi / en = kuvaus ruudunlukijoille ja hakukoneille (alt-teksti)
+// Jos paikalle ei ole kuvaa (avain puuttuu), sivulla näkyy "Kuvaehdotus"-paikkamerkki.
+window.CFH.PHOTOS = {
+  kontti: {
+    src: './assets/kontti-ulkotreeni.jpg', pos: '50% 60%',
+    fi: 'Harjun treenikontti ja ulkotreenialue: kontin ovet auki, painoja ja soutulaite nurmella',
+    en: 'The Harju training container and outdoor area: doors open, weights and a rower on the turf',
+  },
+  seppala: {
+    src: './assets/sali-seppala-soutulaite-2022.jpg', pos: '50% 50%',
+    fi: 'Valmentajat ja treenaajat salilla soutulaitteen ja laatikkohyllyn äärellä, taustalla ajastin',
+    en: 'Coaches and athletes at the gym by the rower and the box shelves, a timer on the wall',
+  },
+  avajaiset: {
+    src: './assets/yhteiskuva-pikkujoulukisat-2022.jpg', pos: '50% 40%',
+    fi: 'Iso joukko treenaajia yhteiskuvassa salilla pikkujoulukisoissa 2022',
+    en: 'A big group of members in a team photo at the gym, Christmas party competition 2022',
+  },
+  valmennus: {
+    src: './assets/valmennus-leuanveto.jpg', pos: '50% 35%',
+    fi: 'Valmentaja seuraa vierestä, kun treenaaja tekee leuanvetoa salin telineellä',
+    en: 'A coach watching as an athlete does a pull-up on the rig',
+  },
+  savela: {
+    src: './assets/yhteiskuva-tiimikisat-2024.jpg', pos: '50% 40%',
+    fi: 'Treenaajat yhteiskuvassa Savelan salilla tiimikisoissa tammikuussa 2024',
+    en: 'Members in a group photo at the new Savela gym, team competition January 2024',
+  },
+  nyt: {
+    src: './assets/yhteiskuva-talvikisat-2026.jpg', pos: '50% 50%',
+    fi: 'Värikkäisiin paitoihin pukeutunut koko porukka yhteiskuvassa talvikisoissa 2026',
+    en: 'The whole community in colourful shirts in a group photo at the winter competition 2026',
+  },
+  tarina: {
+    src: './assets/yhteiso-nauru.jpg', pos: '50% 40%',
+    fi: 'Kaksi treenaajaa nauramassa yhdessä salin lattialla treenin jälkeen',
+    en: 'Two members laughing together on the gym floor after a workout',
+  },
+  wod: {
+    src: './assets/wod-hiekkasakki.jpg', pos: '50% 45%',
+    fi: 'Kolme treenaajaa nostaa yhdessä raskasta hiekkasäkkiä salin lattialla',
+    en: 'Three athletes lifting a heavy sandbag together on the gym floor',
+  },
+  hyrox: {
+    src: './assets/hyrox-juoksu-levypaino.jpg', pos: '50% 50%',
+    fi: 'Treenaajat juoksevat ulkona levypaino kädessä',
+    en: 'Athletes running outdoors carrying a weight plate',
+  },
+  dropin: {
+    src: './assets/dropin-kattely.jpg', pos: '50% 30%',
+    fi: 'Treenaajat kättelevät ja kannustavat toisiaan salilla ennen treeniä',
+    en: 'Athletes shaking hands and cheering each other on at the gym before a workout',
+  },
+  ohjelma: {
+    src: './assets/ohjelma-leuanveto-rigi.jpg', pos: '50% 8%',
+    fi: 'Treenaaja tekee leuanvetoa painovyö ja ketju vyötäröllä CrossFit Harjun rigillä',
+    en: 'An athlete doing a weighted pull-up on the rig at CrossFit Harju',
+  },
+  yritykset: {
+    src: './assets/yritykset-selfie-ryhma.jpg', pos: '50% 50%',
+    fi: 'Valmentaja ottaa selfien ison treenaajajoukon kanssa salilla',
+    en: 'A coach taking a selfie with a big group of members at the gym',
+  },
+};

@@ -346,6 +346,7 @@ window.CFH.TEXTS.fi = {
     { v: '2022', l: 'CrossFit Harju avattiin' },
     { v: '2024', l: 'Harju 2.0 Savelassa' },
   ],
+  storyPhotoKey: 'tarina', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
   storyPhoto:
     'Perustajat Oliver, Martti ja Giovanna yhdessä salilla, mieluiten vanhan treenikontin tai Savelan uuden salin edessä.',
   photoTip: 'Kuvaehdotus',
@@ -355,6 +356,7 @@ window.CFH.TEXTS.fi = {
     {
       y: '2021',
       s: 'Kesä',
+      photo: 'kontti',
       h: 'Harjun treenikontti',
       d: 'Kaikki alkoi Martin perustamasta Harjun treenikontista. Kesällä 2021 kontilla treenattiin ulkona: rautaa, kahvakuulia ja hyvää porukkaa raikkaassa ilmassa. Nopeasti kävi selväksi, että tällaiselle treenille on Jyväskylässä kysyntää.',
       p: 'Treenikontti kesällä, porukka treenaamassa ulkona. Vanha kuva tai kännykkäkuva toimii hyvin – aitous on tässä plussaa.',
@@ -362,6 +364,7 @@ window.CFH.TEXTS.fi = {
     {
       y: '2021',
       s: 'Syksy',
+      photo: 'seppala',
       h: 'Sisätilat Seppälässä',
       d: 'Ulkotreeneille tarvittiin talveksi katto pään päälle. Syksyllä 2021 toiminta jatkui pienimuotoisesti sisätiloissa Seppälässä, ja ensimmäiset vakiotreenaajat löysivät tiensä mukaan.',
       p: 'Seppälän ensimmäinen sali: pieni tila, muutama laite ja ensimmäiset vakiotreenaajat.',
@@ -369,6 +372,7 @@ window.CFH.TEXTS.fi = {
     {
       y: '2022',
       s: 'Kevät',
+      photo: 'avajaiset',
       h: 'CrossFit Harju avaa ovensa',
       d: 'Kun Oliver ja Giovanna tulivat mukaan, haave omasta CrossFit-salista toteutui. CrossFit Harju avattiin keväällä 2022 samoihin tiloihin Seppälään, ja ensimmäinen virallinen WOD-tunti vedettiin täydellä porukalla.',
       p: 'Avajaispäivä tai ensimmäinen virallinen WOD: perustajat ja ensimmäiset jäsenet ryhmäkuvassa.',
@@ -376,6 +380,7 @@ window.CFH.TEXTS.fi = {
     {
       y: '2022',
       s: 'Valmennustiimi',
+      photo: 'valmennus',
       h: 'Ammattilaiset mukaan heti alusta',
       d: 'Heti alusta asti valmennustiimiin saatiin mukaan kokenut ammattilainen ja fysioterapeutti Lauri Hentunen. Ammattitaitoinen valmennus ja turvallinen tekniikka ovat siitä lähtien olleet Harjun kivijalka.',
       p: 'Lauri ohjaamassa tekniikkaa tai liikkuvuutta – valmentaja ja treenaaja samassa kuvassa.',
@@ -383,6 +388,7 @@ window.CFH.TEXTS.fi = {
     {
       y: '2024',
       s: 'Harju 2.0',
+      photo: 'savela',
       h: 'Muutto Savelaan',
       d: 'Vuonna 2024 oli seuraavan askeleen aika: CrossFit Harju 2.0 siirtyi Savelaan uusiin ja moderneihin tiloihin. Lisää neliöitä, lisää laitteita ja enemmän tilaa yhteisille treeneille ja tapahtumille.',
       p: 'Savelan sali ennen ja jälkeen: tyhjä halli vs. valmis sali täynnä treenaajia.',
@@ -390,6 +396,7 @@ window.CFH.TEXTS.fi = {
     {
       y: 'Nyt',
       s: 'Tänään',
+      photo: 'nyt',
       h: 'Kasvava tiimi ja HYROX',
       d: 'Uusien tilojen myötä myös valmentajien tarve kasvoi, ja tiimiin on saatu useita uusia vahvistuksia. Nykyään salilla treenaa CrossFitin lisäksi HYROX-porukka, juniorit, äidit ja K60-ryhmä – ja yhteisö kasvaa yhä.',
       p: 'Tuore koko porukan yhteiskuva Savelan salilla, esimerkiksi kisapäivän tai pikkujoulujen jälkeen.',
