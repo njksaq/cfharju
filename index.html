@@ -16,17 +16,17 @@
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
 <link rel="icon" href="./assets/logo.png">
-<script src="./vendor/react.js?v=20261211a"></script>
-<script src="./vendor/react-dom.js?v=20261211a"></script>
+<script src="./vendor/react.js?v=20261211c"></script>
+<script src="./vendor/react-dom.js?v=20261211c"></script>
 <!-- Sisältö: tekstit, aikataulu, hinnat, yhteystiedot (muokattavat tiedostot, ks. README.md) -->
-<script src="./content/site.js?v=20261211a"></script>
-<script src="./content/schedule.js?v=20261211a"></script>
-<script src="./content/services.js?v=20261211a"></script>
-<script src="./content/team.js?v=20261211a"></script>
-<script src="./content/texts.fi.js?v=20261211a"></script>
-<script src="./content/texts.en.js?v=20261211a"></script>
-<script src="./content/sheets.js?v=20261211a"></script>
-<script src="./support.js?v=20261211a"></script>
+<script src="./content/site.js?v=20261211c"></script>
+<script src="./content/schedule.js?v=20261211c"></script>
+<script src="./content/services.js?v=20261211c"></script>
+<script src="./content/team.js?v=20261211c"></script>
+<script src="./content/texts.fi.js?v=20261211c"></script>
+<script src="./content/texts.en.js?v=20261211c"></script>
+<script src="./content/sheets.js?v=20261211c"></script>
+<script src="./support.js?v=20261211c"></script>
 </head>
 <body>
 <x-dc>
@@ -113,8 +113,8 @@
 <div style="max-width:1200px;margin:0 auto">
 <p style="font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D9B77E;margin:0 0 14px">{{ t.pathsEyebrow }}</p>
 <h2 style="font:800 clamp(30px,4.2vw,48px)/1.04 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 28px;text-wrap:balance">{{ t.pathsH }}</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px">
-<a href="#/aloita" style="position:relative;min-height:300px;border-radius:20px;overflow:hidden;background:#1E4A2E;color:#ECE9E2;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:28px;grid-row:span 3">
+<div style="display:grid;grid-template-columns:{{ pathsCols }};gap:12px">
+<a href="#/aloita" style="position:relative;min-height:300px;border-radius:20px;overflow:hidden;background:#1E4A2E;color:#ECE9E2;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:28px;grid-row:{{ pathsSpan }}">
 <img src="./assets/valmennus-taulu.jpg" alt="{{ t.startAlt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7">
 <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(28,31,33,.96),rgba(28,31,33,0) 70%)"></div>
 <span style="position:relative;align-self:flex-start;background:{{ accent }};color:#0B0B0C;border-radius:999px;padding:4px 12px;font:800 12px Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase">{{ t.free }}</span>
@@ -122,8 +122,7 @@
 <span style="position:relative;font-size:15px;color:rgba(243,241,234,.88)">{{ t.pathNewSub }}</span>
 </a>
 <sc-for list="{{ paths }}" as="p">
-<a href="{{ p.href }}" style="min-height:92px;border-radius:18px;background:#272B2E;border:1px solid rgba(243,241,234,.11);color:#ECE9E2;text-decoration:none;display:flex;align-items:center;gap:14px;padding:10px 18px 10px 10px" style-hover="background:#2E3337;color:#ECE9E2">
-<img src="{{ p.img }}" alt="" loading="lazy" width="56" height="56" style="width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none">
+<a href="{{ p.href }}" style="min-height:92px;border-radius:18px;background:#272B2E;border:1px solid rgba(243,241,234,.11);color:#ECE9E2;text-decoration:none;display:flex;align-items:center;gap:14px;padding:10px 20px" style-hover="background:#2E3337;color:#ECE9E2">
 <span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font:800 16px Montserrat,sans-serif">{{ p.t }}</b><span style="font-size:13px;color:#BDBAB3">{{ p.s }}</span></span>
 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="{{ accent }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
 </a>
@@ -1013,6 +1012,9 @@ class Component extends DCLogic {
       // Kuvien kuvasuhteet
       storyAR: mob ? '4/3' : '4/5',
       valAR: mob ? '16/9' : '3/2',
+      // Etusivun polut: tietokoneella "Olen uusi" vasemmalla ja kolme korttia allekkain oikealla
+      pathsCols: mob ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      pathsSpan: mob ? 'auto' : 'span 3',
       // Meistä: aikajana (puhelimessa pystyssä, tietokoneella vaakarivinä vuosiluku vasemmalla)
       tl: mob
         ? { dir: 'column', gap: '10px', w: 'auto', ydir: 'row', yal: 'baseline', line: 'none', ph: '150px', phh: '220px' }
@@ -1333,9 +1335,9 @@ class Component extends DCLogic {
     const hyrox = SERVICES.find((s) => s.id === 'hyrox')[L];
     return {
       paths: [
-        { t: t.pathPro, s: t.pathProSub, href: '#/hinnasto', img: IMAGES.hero },
-        { t: hyrox.name, s: hyrox.short, href: '#/palvelut/hyrox', img: IMAGES.gym },
-        { t: t.pathMore, s: t.pathMoreSub, href: '#/palvelut', img: IMAGES.training },
+        { t: t.pathPro, s: t.pathProSub, href: '#/hinnasto' },
+        { t: hyrox.name, s: hyrox.short, href: '#/palvelut/hyrox' },
+        { t: t.pathMore, s: t.pathMoreSub, href: '#/palvelut' },
       ],
       steps: t.steps.map(([title, text], i) => ({ n: i + 1, t: title, d: text })),
     };
