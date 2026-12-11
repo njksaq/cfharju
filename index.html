@@ -16,17 +16,17 @@
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
 <link rel="icon" href="./assets/logo.png">
-<script src="./vendor/react.js?v=20261211e"></script>
-<script src="./vendor/react-dom.js?v=20261211e"></script>
+<script src="./vendor/react.js?v=20261211h"></script>
+<script src="./vendor/react-dom.js?v=20261211h"></script>
 <!-- Sisältö: tekstit, aikataulu, hinnat, yhteystiedot (muokattavat tiedostot, ks. README.md) -->
-<script src="./content/site.js?v=20261211e"></script>
-<script src="./content/schedule.js?v=20261211e"></script>
-<script src="./content/services.js?v=20261211e"></script>
-<script src="./content/team.js?v=20261211e"></script>
-<script src="./content/texts.fi.js?v=20261211e"></script>
-<script src="./content/texts.en.js?v=20261211e"></script>
-<script src="./content/sheets.js?v=20261211e"></script>
-<script src="./support.js?v=20261211e"></script>
+<script src="./content/site.js?v=20261211h"></script>
+<script src="./content/schedule.js?v=20261211h"></script>
+<script src="./content/services.js?v=20261211h"></script>
+<script src="./content/team.js?v=20261211h"></script>
+<script src="./content/texts.fi.js?v=20261211h"></script>
+<script src="./content/texts.en.js?v=20261211h"></script>
+<script src="./content/sheets.js?v=20261211h"></script>
+<script src="./support.js?v=20261211h"></script>
 </head>
 <body>
 <x-dc>
@@ -357,13 +357,13 @@
 
 <!-- ── ARVOT (etusivu ja Meistä-sivu) ── -->
 <sc-if value="{{ showValues }}">
-<section style="padding:clamp(56px,8vw,104px) clamp(20px,5vw,48px);background:#222628">
+<section style="padding:{{ valPad }};background:#222628">
 <div style="max-width:1200px;margin:0 auto">
-<p style="font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:{{ accentHover }};margin:0 0 14px">{{ t.valuesEyebrow }}</p>
-<h2 style="font:800 clamp(30px,4.2vw,48px)/1.04 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 32px">{{ t.valuesH }}</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px">
+<p style="font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:{{ accentHover }};margin:0 0 {{ valHeadGap }}">{{ t.valuesEyebrow }}</p>
+<h2 style="font:800 {{ valHSize }}/1.04 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 {{ valH2Gap }}">{{ t.valuesH }}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:{{ valGap }}">
 <sc-for list="{{ values }}" as="v">
-<article style="display:flex;flex-direction:column;gap:14px"><img src="{{ v.img }}" alt="{{ v.t }}" loading="lazy" style="width:100%;aspect-ratio:{{ valAR }};object-fit:cover;border-radius:18px"><h3 style="font:800 22px Montserrat,sans-serif;margin:0">{{ v.t }}</h3><p style="margin:0;font-size:15px;line-height:1.65;color:#DAD7D0">{{ v.d }}</p></article>
+<article style="display:flex;flex-direction:column;gap:14px;{{ valCardCss }}"><sc-if value="{{ valImg }}"><img src="{{ v.img }}" alt="{{ v.t }}" loading="lazy" style="width:100%;aspect-ratio:{{ valAR }};object-fit:cover;border-radius:18px"></sc-if><h3 style="font:800 {{ valTSize }} Montserrat,sans-serif;margin:0">{{ v.t }}</h3><p style="margin:0;font-size:15px;line-height:1.65;color:#DAD7D0">{{ v.d }}</p></article>
 </sc-for>
 </div>
 </div>
@@ -784,10 +784,25 @@ class Component extends DCLogic {
     try {
       history.replaceState(null, '', hash);
     } catch (e) {}
-    // Uusi sivu alkaa aina ylhäältä: heti (ilman pehmeää vieritystä) ja uudelleen renderin jälkeen.
-    this.scrollTop();
+    // Uusi sivu alkaa ylhäältä: heti (ilman pehmeää vieritystä) ja uudelleen renderin jälkeen.
+    // Jos osoitteessa on ankkuri (esim. lomake), hypätään suoraan siihen renderin jälkeen eikä
+    // vieritetä ylhäältä alas: ensin ylös vieritys ja sen jälkeinen pehmeä vieritys näytti siltä, että
+    // sivu alkaa ylhäältä, ja liian aikainen ajastin osui vielä vanhaan sisältöön.
+    if (!this._anchor) this.scrollTop();
     this._pendingTop = true;
-    if (this._anchor) setTimeout(() => this.scrollToId(this._anchor), 120);
+  }
+
+  // Hyppää heti (ilman animaatiota) ankkuriin ja tarkistaa uudelleen hetken päästä, jos sivun
+  // asettelu muuttuu (kuvat, fontit) tai sisältö ehtii renderöityä vasta myöhemmin.
+  jumpToAnchor(id) {
+    const jump = () => {
+      try {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+      } catch (e) {}
+    };
+    jump();
+    [60, 250, 600].forEach((ms) => setTimeout(jump, ms));
   }
 
   scrollTop() {
@@ -855,7 +870,7 @@ class Component extends DCLogic {
       w: window.innerWidth,
       day: today,
     });
-    if (this._anchor) setTimeout(() => this.scrollToId(this._anchor), 500);
+    if (this._anchor) this.jumpToAnchor(this._anchor);
 
     this._onResize = () => this.setState({ w: window.innerWidth });
     // Sivun sisäiset linkit (#/..., #lomake, #viikko-og) käsitellään tässä: ei sivun latausta.
@@ -911,7 +926,8 @@ class Component extends DCLogic {
   componentDidUpdate() {
     if (this._pendingTop) {
       this._pendingTop = false;
-      if (!this._anchor) this.scrollTop();
+      if (this._anchor) this.jumpToAnchor(this._anchor);
+      else this.scrollTop();
     }
     this.updateHead();
   }
@@ -1422,6 +1438,15 @@ class Component extends DCLogic {
       })(),
       tlList: t.timeline.map((m) => ({ ...m, ...photoVals(m.photo, L) })),
       showValues: st.page === 'home' || st.page === 'meista',
+      // Meistä-sivulla arvot näytetään tiiviinä (ei kuvia): ne näkyvät jo isompina etusivulla
+      valImg: st.page !== 'meista',
+      valPad: st.page === 'meista' ? 'clamp(32px,4vw,52px) clamp(20px,5vw,48px)' : 'clamp(56px,8vw,104px) clamp(20px,5vw,48px)',
+      valHeadGap: st.page === 'meista' ? '10px' : '14px',
+      valHSize: st.page === 'meista' ? 'clamp(24px,3vw,32px)' : 'clamp(30px,4.2vw,48px)',
+      valH2Gap: st.page === 'meista' ? '20px' : '32px',
+      valGap: st.page === 'meista' ? '14px' : '24px',
+      valTSize: st.page === 'meista' ? '19px' : '22px',
+      valCardCss: st.page === 'meista' ? 'gap:8px;padding:20px 22px;border-radius:18px;background:#2B3033;border:1px solid rgba(243,241,234,.1)' : '',
       values: t.values.map(([title, text], i) => ({
         t: title,
         d: text,
