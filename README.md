@@ -204,10 +204,10 @@ Kuvat ovat kansiossa `assets/`, ja nimet kertovat sisällön:
 | Tiedosto | Missä käytössä |
 | --- | --- |
 | `logo.png` | yläpalkki, valikko, alatunniste, välilehden ikoni |
-| `yhteisokuva.jpg` | etusivun iso kuva, polku "Treenaa" ja WOD-palvelu |
-| `treeni-naiset.jpg` | aloituskortti, arvot, palvelut |
-| `valmennus-taulu.jpg` | aloitusosio, arvot |
-| `sali-rento.jpg` | HYROX-polku, arvot |
+| `yhteisokuva.jpg` | etusivun iso kuva ja WOD-palvelu |
+| `treeni-naiset.jpg` | arvot (Yhteisöllisyys), palvelut |
+| `valmennus-taulu.jpg` | arvot (Ammattimaisuus) |
+| `sali-rento.jpg` | ei käytössä tällä hetkellä (vara) |
 | `valmentajat.jpg` | perustajien yhteiskuva (ei vielä käytössä) |
 | `kontti-ulkotreeni.jpg` | Meistä: aikajana 2021 kesä (treenikontti) |
 | `sali-seppala-soutulaite-2022.jpg` | Meistä: aikajana 2021 syksy (Seppälä) |
