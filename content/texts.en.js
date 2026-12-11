@@ -204,7 +204,7 @@ window.CFH.TEXTS.en = {
         '1-month membership for group classes',
       ],
       buttonText: 'Book an intro',
-      buttonHref: '#lomake',
+      buttonHref: '#lomake?aihe=kokeilu',
       price: '€229',
       unit: 'one-off',
     },
@@ -241,7 +241,7 @@ window.CFH.TEXTS.en = {
   ],
 
   // ─── Yhteydenottolomake
-  formH: 'Book a free intro',
+  formH: 'Get in touch',
   formHC: 'Send us a message',
   fName: 'Name',
   fEmail: 'Email',

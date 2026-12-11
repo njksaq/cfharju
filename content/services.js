@@ -5,12 +5,15 @@
 //   ph     = kuvavinkki (teksti, joka näkyy ennen kuin oikea kuva on lisätty)
 //   name   = nimi listoissa ja valikoissa
 //   h      = sivun otsikko        short = lyhyt kuvaus      body = pitkä kuvaus
+//   topic  = lomakkeen aihe (content/site.js → FORM.topics[].id), joka valitaan, kun painiketta painaa
+//   contact = true: painike avaa Yhteystiedot-sivun lomakkeen (muuten Aloita-sivun)
 //   ben    = "Mitä saat" -lista   facts = pieni tietotaulukko [otsikko, arvo]   cta = painikkeen teksti
 
 window.CFH = window.CFH || {};
 window.CFH.SERVICES = [
   {
     id: 'wod',
+    topic: 'kokeilu', // painikkeen avaama lomake: aihe (FORM.topics[].id)
     photo: 'wod', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
     img: 'hero',
     fi: {
@@ -48,6 +51,7 @@ window.CFH.SERVICES = [
   },
   {
     id: 'hyrox',
+    topic: 'kokeilu', // painikkeen avaama lomake: aihe (FORM.topics[].id)
     photo: 'hyrox', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
     img: 'gym',
     fi: {
@@ -81,6 +85,7 @@ window.CFH.SERVICES = [
   },
   {
     id: 'dropin',
+    topic: 'dropin', // painikkeen avaama lomake: aihe (FORM.topics[].id)
     photo: 'dropin', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
     img: 'hero',
     fi: {
@@ -114,6 +119,7 @@ window.CFH.SERVICES = [
   },
   {
     id: 'juniorit',
+    topic: 'kokeilu', // painikkeen avaama lomake: aihe (FORM.topics[].id)
     img: 'training',
     fi: {
       ph: 'Juniorit leikkimielisessä viestikisassa, valmentaja keskellä – iloisia ilmeitä.',
@@ -146,6 +152,7 @@ window.CFH.SERVICES = [
   },
   {
     id: 'aidit',
+    topic: 'kokeilu', // painikkeen avaama lomake: aihe (FORM.topics[].id)
     img: 'coaching',
     fi: {
       ph: 'Äitiryhmä treenaamassa yhdessä, rauhallinen tunnelma ja hymyjä.',
@@ -178,6 +185,7 @@ window.CFH.SERVICES = [
   },
   {
     id: 'k60',
+    topic: 'kokeilu', // painikkeen avaama lomake: aihe (FORM.topics[].id)
     img: 'training',
     fi: {
       ph: 'K60-ryhmä tasapaino- tai kuminauhaharjoituksessa, valmentaja ohjaamassa.',
@@ -210,6 +218,8 @@ window.CFH.SERVICES = [
   },
   {
     id: 'ohjelma',
+    topic: 'muu', // painikkeen avaama lomake: aihe (FORM.topics[].id); contact: true = Yhteystiedot-sivun lomake (muuten Aloita)
+    contact: true,
     photo: 'ohjelma', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
     img: 'gym',
     fi: {
@@ -243,6 +253,8 @@ window.CFH.SERVICES = [
   },
   {
     id: 'ravinto',
+    topic: 'muu', // painikkeen avaama lomake: aihe (FORM.topics[].id); contact: true = Yhteystiedot-sivun lomake (muuten Aloita)
+    contact: true,
     img: 'coaching',
     fi: {
       ph: 'Lähikuva terveellisestä treenin jälkeisestä ateriasta salin pöydällä.',
@@ -275,6 +287,8 @@ window.CFH.SERVICES = [
   },
   {
     id: 'yritykset',
+    topic: 'yritykset', // painikkeen avaama lomake: aihe (FORM.topics[].id); contact: true = Yhteystiedot-sivun lomake (muuten Aloita)
+    contact: true,
     photo: 'yritykset', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
     img: 'hero',
     fi: {

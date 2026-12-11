@@ -260,6 +260,8 @@ Lomake on sivun oma (lasinen) lomake, joka lähettää vastaukset taustalla Goog
 
 Aiheet ja kaikki asetukset ovat `content/site.js`:n kohdassa `window.CFH.FORM` (aiheiden suomi- ja englanninkieliset nimet, `startTopic` = Aloita-sivulla esivalittu aihe).
 
+**Polut lomakkeen aiheisiin:** linkki voi valita aiheen valmiiksi lisäämällä osoitteeseen `?aihe=<id>`, esim. `#/aloita?aihe=dropin` (avaa Aloita-sivun, valitsee aiheen ja vierittää lomakkeelle), `#/yhteys?aihe=yritykset` tai samalla sivulla `#lomake?aihe=kokeilu`. Tunnisteet (`id`) ovat `FORM.topics`-listassa: `kokeilu`, `dropin`, `hinnat`, `aikataulu`, `yritykset`, `palaute`, `muu`. Palvelusivun painike käyttää palvelun `topic`-kenttää (`content/services.js`; `contact: true` = Yhteystiedot-sivun lomake). Ilman polkua aihe jää valitsematta. Aiheen valitseminen vain vaihtaa viestikentän esimerkkitekstin, kenttä pysyy tyhjänä.
+
 ### Google Formin luonti (kerran)
 1. Luo uusi Google Form (forms.google.com). Lisää kentät tässä järjestyksessä ja **tarkalleen näillä tyypeillä**:
    | Kysymys | Tyyppi | Pakollinen |
@@ -270,7 +272,7 @@ Aiheet ja kaikki asetukset ovat `content/site.js`:n kohdassa `window.CFH.FORM` (
    | Aihe | Avattava valikko | kyllä |
    | Viesti | Kappale | kyllä |
    | Kieli | Lyhyt vastaus | ei (valinnainen, `lang`) |
-2. **Aihe-valikon vaihtoehdot** tekstinä täsmälleen: `Kokeilutunti`, `Hinnat ja jäsenyydet`, `Aikataulu`, `Yritysasiakkaat ja ryhmät`, `Palaute`, `Muu`. Ne ovat `FORM.topics[].value`-arvot. Jos muokkaat aiheita, muuta sama sekä Formsissa että `site.js`:ssä, muuten Google hylkää vastauksen.
+2. **Aihe-valikon vaihtoehdot** tekstinä täsmälleen: `Kokeilutunti`, `Drop-in-tunti`, `Hinnat ja jäsenyydet`, `Aikataulu`, `Yritysasiakkaat ja ryhmät`, `Palaute`, `Muu`. Ne ovat `FORM.topics[].value`-arvot. Jos muokkaat aiheita, muuta sama sekä Formsissa että `site.js`:ssä, muuten Google hylkää vastauksen.
 3. Asetuksissa: älä pyydä kirjautumista, älä rajoita yhteen vastaukseen, ei sähköpostin keruuta (sähköposti on oma kysymys).
 4. **Lähetysosoite**: avaa lomakkeen esikatselulinkki (silmäkuvake), osoite on muotoa `https://docs.google.com/forms/d/e/XXXX/viewform`. Vaihda lopusta `viewform` → `formResponse` ja liitä `FORM.formUrl`:iin.
 5. **Kenttätunnisteet**: Formsin kolmen pisteen valikko → *Hae esitäytetty linkki* → täytä jokaiseen kenttään jokin arvo (aihevalikkoon mikä tahansa vaihtoehto) → *Hae linkki* → kopioi linkki. Linkissä on `entry.123456789=...` kullekin kentälle. Liitä numerot `FORM.entries`-kohtaan samassa järjestyksessä (name, email, phone, topic, message, lang).
