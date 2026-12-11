@@ -16,17 +16,17 @@
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
 <link rel="icon" href="./assets/logo.png">
-<script src="./vendor/react.js?v=20261211e"></script>
-<script src="./vendor/react-dom.js?v=20261211e"></script>
+<script src="./vendor/react.js?v=20261211h"></script>
+<script src="./vendor/react-dom.js?v=20261211h"></script>
 <!-- Sisältö: tekstit, aikataulu, hinnat, yhteystiedot (muokattavat tiedostot, ks. README.md) -->
-<script src="./content/site.js?v=20261211e"></script>
-<script src="./content/schedule.js?v=20261211e"></script>
-<script src="./content/services.js?v=20261211e"></script>
-<script src="./content/team.js?v=20261211e"></script>
-<script src="./content/texts.fi.js?v=20261211e"></script>
-<script src="./content/texts.en.js?v=20261211e"></script>
-<script src="./content/sheets.js?v=20261211e"></script>
-<script src="./support.js?v=20261211e"></script>
+<script src="./content/site.js?v=20261211h"></script>
+<script src="./content/schedule.js?v=20261211h"></script>
+<script src="./content/services.js?v=20261211h"></script>
+<script src="./content/team.js?v=20261211h"></script>
+<script src="./content/texts.fi.js?v=20261211h"></script>
+<script src="./content/texts.en.js?v=20261211h"></script>
+<script src="./content/sheets.js?v=20261211h"></script>
+<script src="./support.js?v=20261211h"></script>
 </head>
 <body>
 <x-dc>
@@ -784,10 +784,25 @@ class Component extends DCLogic {
     try {
       history.replaceState(null, '', hash);
     } catch (e) {}
-    // Uusi sivu alkaa aina ylhäältä: heti (ilman pehmeää vieritystä) ja uudelleen renderin jälkeen.
-    this.scrollTop();
+    // Uusi sivu alkaa ylhäältä: heti (ilman pehmeää vieritystä) ja uudelleen renderin jälkeen.
+    // Jos osoitteessa on ankkuri (esim. lomake), hypätään suoraan siihen renderin jälkeen eikä
+    // vieritetä ylhäältä alas: ensin ylös vieritys ja sen jälkeinen pehmeä vieritys näytti siltä, että
+    // sivu alkaa ylhäältä, ja liian aikainen ajastin osui vielä vanhaan sisältöön.
+    if (!this._anchor) this.scrollTop();
     this._pendingTop = true;
-    if (this._anchor) setTimeout(() => this.scrollToId(this._anchor), 120);
+  }
+
+  // Hyppää heti (ilman animaatiota) ankkuriin ja tarkistaa uudelleen hetken päästä, jos sivun
+  // asettelu muuttuu (kuvat, fontit) tai sisältö ehtii renderöityä vasta myöhemmin.
+  jumpToAnchor(id) {
+    const jump = () => {
+      try {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+      } catch (e) {}
+    };
+    jump();
+    [60, 250, 600].forEach((ms) => setTimeout(jump, ms));
   }
 
   scrollTop() {
@@ -855,7 +870,7 @@ class Component extends DCLogic {
       w: window.innerWidth,
       day: today,
     });
-    if (this._anchor) setTimeout(() => this.scrollToId(this._anchor), 500);
+    if (this._anchor) this.jumpToAnchor(this._anchor);
 
     this._onResize = () => this.setState({ w: window.innerWidth });
     // Sivun sisäiset linkit (#/..., #lomake, #viikko-og) käsitellään tässä: ei sivun latausta.
@@ -911,7 +926,8 @@ class Component extends DCLogic {
   componentDidUpdate() {
     if (this._pendingTop) {
       this._pendingTop = false;
-      if (!this._anchor) this.scrollTop();
+      if (this._anchor) this.jumpToAnchor(this._anchor);
+      else this.scrollTop();
     }
     this.updateHead();
   }
