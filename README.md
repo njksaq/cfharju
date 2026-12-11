@@ -109,7 +109,7 @@ Aikataulu, jäsenyyshinnat ja tiedote luetaan Google Sheets -taulukosta (pohja: 
 | Välilehti | Sarakkeet | Huomioita |
 | --- | --- | --- |
 | Aikataulu | Päivät vierekkäin (ma–su). Jokaisella päivällä 4 saraketta: Iso sali aika + tunti, Sivusali aika + tunti | Yksi tunti = yksi rivi, aika muodossa `07:00`, tunti pudotusvalikosta (väri tulee itsestään). Rivien järjestyksellä ei ole väliä. Tunnin kesto tulee tuntityypistä. Open Gym -ajat lasketaan itse. |
-| Hinnasto | Jäsenyys, Hinta, Alennettu, Jakso, Kuvaus, Järjestys, Jäsenyys (EN), Kuvaus (EN) | Ensimmäinen järjestyksessä korostetaan. Alennettu tyhjänä = ei näytetä. EN-sarakkeet valinnaisia. Valinnainen sarake **Kuva**: `PHOTOS`-avain (esim. `hintaLight`), jos haluat kortille toisen kuvan. |
+| Hinnasto | Jäsenyys, Hinta, Alennettu, Jakso, Kuvaus, Järjestys, Jäsenyys (EN), Kuvaus (EN) | Ensimmäinen järjestyksessä korostetaan. Alennettu tyhjänä = ei näytetä. EN-sarakkeet valinnaisia. |
 | Tiedote | Teksti, Alkaa, Päättyy, Teksti (EN) | Päivä muodossa `2026-12-24`. Tiedote näkyy sivun yläreunassa vain Alkaa–Päättyy-välillä (päivät mukaan lukien), ja sen voi sulkea ruksista. |
 
 - Uusi tuntityyppi (esim. uusi tuntinimi) lisätään edelleen `content/schedule.js`:n `CLASS_TYPES`-listaan, ja samalla pudotusvalikon arvoihin taulukossa (Tiedot > Tietojen vahvistus). Tuntematon tunti ohitetaan sivulla.
@@ -204,10 +204,10 @@ Kuvat ovat kansiossa `assets/`, ja nimet kertovat sisällön:
 | Tiedosto | Missä käytössä |
 | --- | --- |
 | `logo.png` | yläpalkki, valikko, alatunniste, välilehden ikoni |
-| `yhteisokuva.jpg` | etusivun iso kuva ja WOD-palvelu |
-| `treeni-naiset.jpg` | arvot (Yhteisöllisyys), palvelut |
-| `valmennus-taulu.jpg` | arvot (Ammattimaisuus) |
-| `sali-rento.jpg` | ei käytössä tällä hetkellä (vara) |
+| `yhteisokuva.jpg` | etusivun iso kuva, polku "Treenaa" ja WOD-palvelu |
+| `treeni-naiset.jpg` | aloituskortti, arvot, palvelut |
+| `valmennus-taulu.jpg` | aloitusosio, arvot |
+| `sali-rento.jpg` | HYROX-polku, arvot |
 | `valmentajat.jpg` | perustajien yhteiskuva (ei vielä käytössä) |
 | `kontti-ulkotreeni.jpg` | Meistä: aikajana 2021 kesä (treenikontti) |
 | `sali-seppala-soutulaite-2022.jpg` | Meistä: aikajana 2021 syksy (Seppälä) |
@@ -217,14 +217,8 @@ Kuvat ovat kansiossa `assets/`, ja nimet kertovat sisällön:
 | `yhteiskuva-talvikisat-2026.jpg` | Meistä: aikajana "Nyt" |
 | `yhteiso-nauru.jpg` | Meistä: tarinan iso kuva |
 | `wod-hiekkasakki.jpg`, `hyrox-juoksu-levypaino.jpg`, `dropin-kattely.jpg`, `ohjelma-leuanveto-rigi.jpg`, `yritykset-selfie-ryhma.jpg` | palvelukortit ja palvelusivut (WOD, HYROX, Drop-in, Oma ohjelma, Yritykset) |
-| `dropin-kattely.jpg` | myös etusivun iso "Olen uusi" -laatta |
-| `hyrox-juoksu-levypaino.jpg` | myös etusivun HYROX-polku |
-| `assault-bike-hymy.jpg`, `seinapallo-nainen.jpg` | etusivun polut ("Treenaan jo CrossFitiä", "Muut palvelut") |
-| `aloita-nurmi-ryhma.jpg`, `talvikisat-pyora-nainen.jpg` | Aloita-sivun aloituskortit (Uuden harrastajan paketti, Suoraan jäseneksi) |
-| `koira-selfie.jpg` | Aloita-sivun "Kenelle?" -kuva |
-| `jasenyys-light-nurmi-pyora.jpg`, `jasenyys-unlimited-punnerrus.jpg` | Hinnaston Light- ja Unlimited-kortit (etusivu ja Hinnasto) |
 
-**Valokuvat (`PHOTOS`):** Meistä-sivun ja palveluiden kuvat on määritelty `content/site.js`:n `PHOTOS`-listassa (tiedosto, rajaus `pos` ja alt-tekstit FI/EN). Palvelun kuva liitetään `services.js`:ssä rivillä `photo: '...'`, aikajanan kuva `texts.*.js`:ssä rivillä `photo: '...'` ja tarinakuva rivillä `storyPhotoKey`. **Hinnaston kortit:** kuva valitaan jäsenyyden nimen mukaan (`Light` → `hintaLight`, `Unlimited` → `hintaUnlimited`, ks. `PRICE_PHOTOS` index.html:ssä), tai jäsenyyden `photo`-avaimella (`texts.*.js`) / taulukon Kuva-sarakkeella. Jos kuvaa ei löydy, kortti näytetään ilman kuvaa. Kun rivin poistaa, sivulle palaa "Kuvaehdotus"-paikkamerkki. Uudet kuvat on pakattu (pitkä sivu enintään 1600 px, ~140–300 kt, metatiedot poistettu); käyttämättä jäi muutama talvikisojen pystykuva.
+**Valokuvat (`PHOTOS`):** Meistä-sivun ja palveluiden kuvat on määritelty `content/site.js`:n `PHOTOS`-listassa (tiedosto, rajaus `pos` ja alt-tekstit FI/EN). Palvelun kuva liitetään `services.js`:ssä rivillä `photo: '...'`, aikajanan kuva `texts.*.js`:ssä rivillä `photo: '...'` ja tarinakuva rivillä `storyPhotoKey`. Kun rivin poistaa, sivulle palaa "Kuvaehdotus"-paikkamerkki. Uudet kuvat on pakattu (pitkä sivu enintään 1600 px, ~140–300 kt, metatiedot poistettu); käyttämättä jäi muutama kuva (mm. ulkotreenit nurmella ja talvikisojen pystykuvat).
 
 **Helpoin tapa vaihtaa kuva:** korvaa tiedosto samannimisellä (sama nimi, sama tyyppi) ja päivitä välimuistinumero (ks. [Ongelmatilanteet](#ongelmatilanteet)). Kuvien avaimet ovat `content/site.js`:ssä (`IMAGES`). Logo sekä etusivun hero- ja aloituskuva on kirjoitettu suoraan `index.html`:n `<img>`-tageihin (selain hakee ne ennen skriptejä), joten jos vaihdat näiden *tiedostonimiä*, hae vanha nimi `index.html`:stä ja muuta se. Pidä kuvat noin 1200–1600 px leveinä ja pakattuina (alle ~200 kt, `yhteisokuva.jpg` on suurin).
 

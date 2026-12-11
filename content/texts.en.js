@@ -60,6 +60,10 @@ window.CFH.TEXTS.en = {
       'Professionalism',
       'Our coaches are sports professionals – physiotherapists and personal trainers. Everything we do starts from the athlete.',
     ],
+    [
+      'Holistic wellbeing',
+      'Beyond physical fitness we care about mental wellbeing. Everyone is welcome to train as themselves.',
+    ],
   ],
 
   // ─── Hinnasto: jäsenyydet, alennusten selitykset ja verkkokauppa
