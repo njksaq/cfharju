@@ -9,7 +9,7 @@ window.CFH.TEXTS = window.CFH.TEXTS || {};
 window.CFH.TEXTS.fi = {
   // ─── Yleiset tekstit ja päävalikko
   home: 'Etusivu',
-  book: 'Varaa ilmainen tutustuminen',
+  book: 'Varaa ilmainen tapaaminen',
   introShort: 'Tutustu ilmaiseksi',
   free: 'Maksuton',
   nav: {
@@ -24,11 +24,11 @@ window.CFH.TEXTS.fi = {
   // ─── Etusivu: hero (iso kuva ja pääotsikko)
   heroEyebrow: 'CrossFit · HYROX · Jyväskylä',
   heroH1a: 'Tervetuloa',
-  heroH1b: 'Harjulle.',
+  heroH1b: 'Harjulle',
   heroSub:
     'Ammattivalmentajat, tiivis porukka ja treenit, jotka skaalataan juuri sinun tasollesi. Iällä tai kuntotasolla ei ole väliä.',
   heroCta1: 'Olen uusi – aloita tästä',
-  heroCta2: 'Liity suoraan jäseneksi',
+  heroCta2: 'Hyppää suoraan jäseneksi',
   heroAlt: 'CrossFit Harjun treenaajat yhteiskuvassa salilla Jyväskylässä',
   startAlt: 'Valmentaja ohjaa treenaajia CrossFit Harjulla',
 
