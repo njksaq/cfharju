@@ -11,6 +11,7 @@ window.CFH = window.CFH || {};
 window.CFH.SERVICES = [
   {
     id: 'wod',
+    photo: 'wod', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
     img: 'hero',
     fi: {
       ph: 'Täysi ryhmä kesken WODin: tangot, kahvakuulat ja valmentaja kannustamassa – liikettä ja hikeä.',
@@ -47,6 +48,7 @@ window.CFH.SERVICES = [
   },
   {
     id: 'hyrox',
+    photo: 'hyrox', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
     img: 'gym',
     fi: {
       ph: 'Kelkan työntö tai juoksu asemien välissä, ajanottokello näkyvissä taustalla.',
@@ -79,6 +81,7 @@ window.CFH.SERVICES = [
   },
   {
     id: 'dropin',
+    photo: 'dropin', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
     img: 'hero',
     fi: {
       ph: 'Vieraileva treenaaja kättelee valmentajaa salin ovella, CrossFit Harju -logo taustalla.',
@@ -207,6 +210,7 @@ window.CFH.SERVICES = [
   },
   {
     id: 'ohjelma',
+    photo: 'ohjelma', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
     img: 'gym',
     fi: {
       ph: 'Valmentaja ja treenaaja käyvät ohjelmaa läpi tabletilta salin laidalla.',
@@ -271,6 +275,7 @@ window.CFH.SERVICES = [
   },
   {
     id: 'yritykset',
+    photo: 'yritykset', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
     img: 'hero',
     fi: {
       ph: 'Työporukka parityössä, kaikki samoissa paidoissa – tiimihenkeä.',

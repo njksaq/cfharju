@@ -350,6 +350,7 @@ window.CFH.TEXTS.en = {
     { v: '2022', l: 'CrossFit Harju opened' },
     { v: '2024', l: 'Harju 2.0 in Savela' },
   ],
+  storyPhotoKey: 'tarina', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
   storyPhoto:
     'Founders Oliver, Martti and Giovanna together, ideally in front of the old training container or the new Savela gym.',
   photoTip: 'Photo idea',
@@ -359,6 +360,7 @@ window.CFH.TEXTS.en = {
     {
       y: '2021',
       s: 'Summer',
+      photo: 'kontti',
       h: 'The Harju training container',
       d: 'It all started with the Harju training container founded by Martti. In summer 2021 we trained outdoors: barbells, kettlebells and a great crew in the fresh air.',
       p: 'The container in summer, people training outside. An old phone photo works great – authenticity is a plus.',
@@ -366,6 +368,7 @@ window.CFH.TEXTS.en = {
     {
       y: '2021',
       s: 'Autumn',
+      photo: 'seppala',
       h: 'Indoors in Seppälä',
       d: 'Outdoor training needed a roof for the winter. In autumn 2021 we continued on a small scale indoors in Seppälä, and the first regulars joined in.',
       p: 'The first gym in Seppälä: a small space, a few machines and the first regulars.',
@@ -373,6 +376,7 @@ window.CFH.TEXTS.en = {
     {
       y: '2022',
       s: 'Spring',
+      photo: 'avajaiset',
       h: 'CrossFit Harju opens',
       d: 'When Oliver and Giovanna joined, the dream of an own CrossFit gym came true. CrossFit Harju opened in spring 2022 in the same space in Seppälä.',
       p: 'Opening day or the first official WOD: founders and first members in a group photo.',
@@ -380,6 +384,7 @@ window.CFH.TEXTS.en = {
     {
       y: '2022',
       s: 'Coaching team',
+      photo: 'valmennus',
       h: 'Professionals from day one',
       d: 'From the start, experienced professional and physiotherapist Lauri Hentunen joined the coaching team. Professional coaching and safe technique have been Harju’s foundation ever since.',
       p: 'Lauri coaching technique or mobility – coach and athlete in the same shot.',
@@ -387,6 +392,7 @@ window.CFH.TEXTS.en = {
     {
       y: '2024',
       s: 'Harju 2.0',
+      photo: 'savela',
       h: 'Moving to Savela',
       d: 'In 2024 it was time for the next step: CrossFit Harju 2.0 moved to new, modern premises in Savela. More space, more equipment and more room for workouts and events.',
       p: 'Savela before and after: an empty hall vs. the finished gym full of athletes.',
@@ -394,6 +400,7 @@ window.CFH.TEXTS.en = {
     {
       y: 'Now',
       s: 'Today',
+      photo: 'nyt',
       h: 'A growing team and HYROX',
       d: 'With the new space the coaching team grew too. Today, besides CrossFit, the gym is home to a HYROX crew, juniors, moms and the K60 group – and the community keeps growing.',
       p: 'A fresh group photo of the whole crew in Savela, e.g. after a comp day or Christmas party.',

@@ -16,17 +16,17 @@
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
 <link rel="icon" href="./assets/logo.png">
-<script src="./vendor/react.js?v=20261208f"></script>
-<script src="./vendor/react-dom.js?v=20261208f"></script>
+<script src="./vendor/react.js?v=20261211a"></script>
+<script src="./vendor/react-dom.js?v=20261211a"></script>
 <!-- Sisältö: tekstit, aikataulu, hinnat, yhteystiedot (muokattavat tiedostot, ks. README.md) -->
-<script src="./content/site.js?v=20261208f"></script>
-<script src="./content/schedule.js?v=20261208f"></script>
-<script src="./content/services.js?v=20261208f"></script>
-<script src="./content/team.js?v=20261208f"></script>
-<script src="./content/texts.fi.js?v=20261208f"></script>
-<script src="./content/texts.en.js?v=20261208f"></script>
-<script src="./content/sheets.js?v=20261208f"></script>
-<script src="./support.js?v=20261208f"></script>
+<script src="./content/site.js?v=20261211a"></script>
+<script src="./content/schedule.js?v=20261211a"></script>
+<script src="./content/services.js?v=20261211a"></script>
+<script src="./content/team.js?v=20261211a"></script>
+<script src="./content/texts.fi.js?v=20261211a"></script>
+<script src="./content/texts.en.js?v=20261211a"></script>
+<script src="./content/sheets.js?v=20261211a"></script>
+<script src="./support.js?v=20261211a"></script>
 </head>
 <body>
 <x-dc>
@@ -280,7 +280,7 @@
 <section style="padding:clamp(56px,8vw,104px) clamp(20px,5vw,48px)">
 <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
 <sc-for list="{{ svcList }}" as="v">
-<a href="{{ v.href }}" style="border-radius:20px;overflow:hidden;background:#272B2E;border:1px solid rgba(243,241,234,.11);text-decoration:none;color:#ECE9E2;display:flex;flex-direction:column" style-hover="background:#2E3337;color:#ECE9E2"><figure style="margin:0;aspect-ratio:16/10;border-bottom:2px dashed rgba(243,241,234,.18);background:linear-gradient(160deg,#1E4A2E,#1C1F21);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgba(243,241,234,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><figcaption style="font-size:12px;line-height:1.45;color:#BDBAB3;max-width:260px"><b style="display:block;font:800 10px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ accentHover }};margin-bottom:4px">{{ t.photoTip }}</b>{{ v.ph }}</figcaption></figure><div style="padding:20px;display:flex;flex-direction:column;gap:6px"><h2 style="font:800 20px Montserrat,sans-serif;margin:0">{{ v.name }}</h2><p style="margin:0;font-size:15px;line-height:1.55;color:#BDBAB3">{{ v.short }}</p></div></a>
+<a href="{{ v.href }}" style="border-radius:20px;overflow:hidden;background:#272B2E;border:1px solid rgba(243,241,234,.11);text-decoration:none;color:#ECE9E2;display:flex;flex-direction:column" style-hover="background:#2E3337;color:#ECE9E2"><sc-if value="{{ v.hasPhoto }}"><figure style="margin:0;position:relative;aspect-ratio:16/10;overflow:hidden;background:#1C1F21"><img src="{{ v.photoSrc }}" alt="{{ v.photoAlt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ v.photoPos }}"></figure></sc-if><sc-if value="{{ v.noPhoto }}"><figure style="margin:0;aspect-ratio:16/10;border-bottom:2px dashed rgba(243,241,234,.18);background:linear-gradient(160deg,#1E4A2E,#1C1F21);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgba(243,241,234,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><figcaption style="font-size:12px;line-height:1.45;color:#BDBAB3;max-width:260px"><b style="display:block;font:800 10px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ accentHover }};margin-bottom:4px">{{ t.photoTip }}</b>{{ v.ph }}</figcaption></figure></sc-if><div style="padding:20px;display:flex;flex-direction:column;gap:6px"><h2 style="font:800 20px Montserrat,sans-serif;margin:0">{{ v.name }}</h2><p style="margin:0;font-size:15px;line-height:1.55;color:#BDBAB3">{{ v.short }}</p></div></a>
 </sc-for>
 </div>
 </section>
@@ -295,7 +295,7 @@
 <h1 style="font:800 clamp(36px,5.6vw,72px)/1 Montserrat,sans-serif;letter-spacing:-.025em;margin:0;text-wrap:balance">{{ svc.h }}</h1>
 <p style="font-size:clamp(16px,1.5vw,19px);margin:0;color:rgba(243,241,234,.88)">{{ svc.short }}</p>
 </div>
-<figure style="margin:0;flex:1 1 340px;min-height:clamp(200px,24vw,300px);border-radius:22px;border:2px dashed rgba(243,241,234,.25);background:rgba(28,31,33,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgba(243,241,234,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><figcaption style="font-size:14px;line-height:1.5;color:#BDBAB3;max-width:340px"><b style="display:block;font:800 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ accentHover }};margin-bottom:6px">{{ t.photoTip }}</b>{{ svc.ph }}</figcaption></figure>
+<sc-if value="{{ svc.hasPhoto }}"><figure style="margin:0;flex:1 1 340px;position:relative;min-height:clamp(220px,28vw,340px);border-radius:22px;overflow:hidden;background:#1C1F21"><img src="{{ svc.photoSrc }}" alt="{{ svc.photoAlt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ svc.photoPos }}"></figure></sc-if><sc-if value="{{ svc.noPhoto }}"><figure style="margin:0;flex:1 1 340px;min-height:clamp(200px,24vw,300px);border-radius:22px;border:2px dashed rgba(243,241,234,.25);background:rgba(28,31,33,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgba(243,241,234,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><figcaption style="font-size:14px;line-height:1.5;color:#BDBAB3;max-width:340px"><b style="display:block;font:800 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ accentHover }};margin-bottom:6px">{{ t.photoTip }}</b>{{ svc.ph }}</figcaption></figure></sc-if>
 </div>
 </section>
 <section style="padding:clamp(40px,6vw,80px) clamp(20px,5vw,48px)">
@@ -396,7 +396,7 @@
 <sc-for list="{{ t.storyLead }}" as="p"><p style="margin:0;font-size:17px;line-height:1.7;color:#DAD7D0;text-wrap:pretty">{{ p }}</p></sc-for>
 <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px"><sc-for list="{{ t.storyStats }}" as="k"><div style="flex:1 1 140px;border-radius:16px;background:#272B2E;border:1px solid rgba(243,241,234,.12);padding:14px 16px;display:flex;flex-direction:column;gap:2px"><b style="font:800 28px/1 Montserrat,sans-serif;color:{{ accent }}">{{ k.v }}</b><span style="font-size:13px;color:#BDBAB3">{{ k.l }}</span></div></sc-for></div>
 </div>
-<figure style="margin:0;position:relative;aspect-ratio:{{ storyAR }};border-radius:22px;border:2px dashed rgba(243,241,234,.25);background:#272B2E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;text-align:center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgba(243,241,234,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><figcaption style="font-size:14px;line-height:1.5;color:#BDBAB3;max-width:300px"><b style="display:block;font:800 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ accentHover }};margin-bottom:6px">{{ t.photoTip }}</b>{{ t.storyPhoto }}</figcaption></figure>
+<sc-if value="{{ story.has }}"><figure style="margin:0;position:relative;aspect-ratio:{{ storyAR }};border-radius:22px;overflow:hidden;background:#272B2E"><img src="{{ story.src }}" alt="{{ story.alt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ story.pos }}"></figure></sc-if><sc-if value="{{ story.no }}"><figure style="margin:0;position:relative;aspect-ratio:{{ storyAR }};border-radius:22px;border:2px dashed rgba(243,241,234,.25);background:#272B2E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;text-align:center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgba(243,241,234,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><figcaption style="font-size:14px;line-height:1.5;color:#BDBAB3;max-width:300px"><b style="display:block;font:800 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ accentHover }};margin-bottom:6px">{{ t.photoTip }}</b>{{ t.storyPhoto }}</figcaption></figure></sc-if>
 </div>
 </section>
 
@@ -405,7 +405,7 @@
 <p style="font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D9B77E;margin:0 0 14px">{{ t.tlEyebrow }}</p>
 <h2 style="font:800 clamp(28px,3.8vw,44px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 36px">{{ t.tlH }}</h2>
 <ol style="list-style:none;margin:0;padding:0;position:relative;display:flex;flex-direction:column;gap:22px">
-<sc-for list="{{ t.timeline }}" as="m">
+<sc-for list="{{ tlList }}" as="m">
 <li style="display:flex;flex-direction:{{ tl.dir }};gap:{{ tl.gap }};align-items:stretch">
 <div style="flex:none;width:{{ tl.w }};display:flex;flex-direction:{{ tl.ydir }};align-items:{{ tl.yal }};gap:10px">
 <b style="font:800 clamp(22px,2.6vw,32px)/1 Montserrat,sans-serif;letter-spacing:-.02em;color:{{ accent }}">{{ m.y }}</b>
@@ -414,7 +414,7 @@
 </div>
 <div style="flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:16px;border-radius:22px;background:#272B2E;border:1px solid rgba(243,241,234,.12);padding:14px">
 <div style="flex:1 1 300px;padding:12px 10px;display:flex;flex-direction:column;gap:10px"><h3 style="font:800 21px/1.2 Montserrat,sans-serif;margin:0">{{ m.h }}</h3><p style="margin:0;font-size:16px;line-height:1.65;color:#DAD7D0">{{ m.d }}</p></div>
-<figure style="margin:0;flex:1 1 280px;min-height:{{ tl.ph }};border-radius:16px;border:2px dashed rgba(243,241,234,.22);background:#1C1F21;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgba(243,241,234,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><figcaption style="font-size:13px;line-height:1.5;color:#BDBAB3"><b style="display:block;font:800 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ accentHover }};margin-bottom:4px">{{ t.photoTip }}</b>{{ m.p }}</figcaption></figure>
+<sc-if value="{{ m.hasPhoto }}"><figure style="margin:0;flex:1 1 280px;position:relative;min-height:{{ tl.phh }};border-radius:16px;overflow:hidden;background:#1C1F21"><img src="{{ m.photoSrc }}" alt="{{ m.photoAlt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ m.photoPos }}"></figure></sc-if><sc-if value="{{ m.noPhoto }}"><figure style="margin:0;flex:1 1 280px;min-height:{{ tl.ph }};border-radius:16px;border:2px dashed rgba(243,241,234,.22);background:#1C1F21;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgba(243,241,234,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><figcaption style="font-size:13px;line-height:1.5;color:#BDBAB3"><b style="display:block;font:800 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ accentHover }};margin-bottom:4px">{{ t.photoTip }}</b>{{ m.p }}</figcaption></figure></sc-if>
 </div>
 </li>
 </sc-for>
@@ -575,7 +575,7 @@
 // ─── 1. Sisältö ja värit ────────────────────────────────────────────────────
 
 // content/-tiedostot lataavat tiedot globaaliin window.CFH-olioon (ks. <head>).
-const { SITE, IMAGES, CLASS_TYPES, SCHEDULE, SERVICES, TEAM, TEXTS } = window.CFH;
+const { SITE, IMAGES, PHOTOS, CLASS_TYPES, SCHEDULE, SERVICES, TEAM, TEXTS } = window.CFH;
 
 // Värit. Pohjan CSS:ssä on samat arvot kirjoitettuna suoraan, joten vaihda värit molemmista.
 const BG = '#1C1F21'; // sivun tausta
@@ -700,6 +700,19 @@ const DESKTOP_MIN = 1100; // yli: täysi yläpalkki (muuten kelluva mobiilipalkk
 const CALENDAR_MIN = 900; // yli: viikkokalenteri (muuten yhden päivän lista)
 
 // ─── 3. Component ───────────────────────────────────────────────────────────
+
+// Valokuva avaimella (content/site.js → PHOTOS) kielen L mukaan. Avain puuttuu tai kuvaa ei löydy
+// = paikkamerkki ("Kuvaehdotus") näkyy kuvan tilalla.
+function photoVals(key, L) {
+  const p = key && PHOTOS && PHOTOS[key];
+  return {
+    hasPhoto: !!p,
+    noPhoto: !p,
+    photoSrc: p ? p.src : '',
+    photoAlt: p ? p[L] : '',
+    photoPos: p ? p.pos || '50% 50%' : '50% 50%',
+  };
+}
 
 class Component extends DCLogic {
   state = {
@@ -1002,7 +1015,7 @@ class Component extends DCLogic {
       valAR: mob ? '16/9' : '3/2',
       // Meistä: aikajana (puhelimessa pystyssä, tietokoneella vaakarivinä vuosiluku vasemmalla)
       tl: mob
-        ? { dir: 'column', gap: '10px', w: 'auto', ydir: 'row', yal: 'baseline', line: 'none', ph: '150px' }
+        ? { dir: 'column', gap: '10px', w: 'auto', ydir: 'row', yal: 'baseline', line: 'none', ph: '150px', phh: '220px' }
         : {
             dir: 'row',
             gap: 'clamp(14px,3vw,32px)',
@@ -1011,6 +1024,7 @@ class Component extends DCLogic {
             yal: 'flex-start',
             line: 'block',
             ph: '190px',
+            phh: '240px',
           },
       // Meistä: valmentajakortit (puhelimessa sivusuunnassa selattava, tietokoneella ruudukko)
       tm: mob
@@ -1100,10 +1114,11 @@ class Component extends DCLogic {
       href: '#/palvelut/' + s.id,
       img: IMAGES[s.img],
       ph: s[L].ph,
+      ...photoVals(s.photo, L),
     }));
     const open = st.sub ? SERVICES.find((s) => s.id === st.sub) : null;
     const svc = open
-      ? { ...open[L], facts: open[L].facts.map(([k, v]) => ({ k, v })) }
+      ? { ...open[L], facts: open[L].facts.map(([k, v]) => ({ k, v })), ...photoVals(open.photo, L) }
       : { ben: [], facts: [] };
     return {
       svcList,
@@ -1356,6 +1371,12 @@ class Component extends DCLogic {
   aboutVals({ st, L, t }) {
     const lang = L === 'fi' ? 0 : 1; // kaksikieliset kentät ovat taulukoita [fi, en]
     return {
+      // Meistä: tarinakuva ja aikajanan kuvat (content/site.js → PHOTOS); puuttuva kuva = paikkamerkki
+      story: (() => {
+        const p = photoVals(t.storyPhotoKey, L);
+        return { has: p.hasPhoto, no: p.noPhoto, src: p.photoSrc, alt: p.photoAlt, pos: p.photoPos };
+      })(),
+      tlList: t.timeline.map((m) => ({ ...m, ...photoVals(m.photo, L) })),
       showValues: st.page === 'home' || st.page === 'meista',
       values: t.values.map(([title, text], i) => ({
         t: title,

@@ -209,6 +209,16 @@ Kuvat ovat kansiossa `assets/`, ja nimet kertovat sisällön:
 | `valmennus-taulu.jpg` | aloitusosio, arvot |
 | `sali-rento.jpg` | HYROX-polku, arvot |
 | `valmentajat.jpg` | perustajien yhteiskuva (ei vielä käytössä) |
+| `kontti-ulkotreeni.jpg` | Meistä: aikajana 2021 kesä (treenikontti) |
+| `sali-seppala-soutulaite-2022.jpg` | Meistä: aikajana 2021 syksy (Seppälä) |
+| `yhteiskuva-pikkujoulukisat-2022.jpg` | Meistä: aikajana 2022 kevät (avajaiset) |
+| `valmennus-leuanveto.jpg` | Meistä: aikajana 2022 valmennustiimi |
+| `yhteiskuva-tiimikisat-2024.jpg` | Meistä: aikajana 2024 (Savela) |
+| `yhteiskuva-talvikisat-2026.jpg` | Meistä: aikajana "Nyt" |
+| `yhteiso-nauru.jpg` | Meistä: tarinan iso kuva |
+| `wod-hiekkasakki.jpg`, `hyrox-juoksu-levypaino.jpg`, `dropin-kattely.jpg`, `ohjelma-leuanveto-rigi.jpg`, `yritykset-selfie-ryhma.jpg` | palvelukortit ja palvelusivut (WOD, HYROX, Drop-in, Oma ohjelma, Yritykset) |
+
+**Valokuvat (`PHOTOS`):** Meistä-sivun ja palveluiden kuvat on määritelty `content/site.js`:n `PHOTOS`-listassa (tiedosto, rajaus `pos` ja alt-tekstit FI/EN). Palvelun kuva liitetään `services.js`:ssä rivillä `photo: '...'`, aikajanan kuva `texts.*.js`:ssä rivillä `photo: '...'` ja tarinakuva rivillä `storyPhotoKey`. Kun rivin poistaa, sivulle palaa "Kuvaehdotus"-paikkamerkki. Uudet kuvat on pakattu (pitkä sivu enintään 1600 px, ~140–300 kt, metatiedot poistettu); käyttämättä jäi muutama kuva (mm. ulkotreenit nurmella ja talvikisojen pystykuvat).
 
 **Helpoin tapa vaihtaa kuva:** korvaa tiedosto samannimisellä (sama nimi, sama tyyppi) ja päivitä välimuistinumero (ks. [Ongelmatilanteet](#ongelmatilanteet)). Kuvien avaimet ovat `content/site.js`:ssä (`IMAGES`). Logo sekä etusivun hero- ja aloituskuva on kirjoitettu suoraan `index.html`:n `<img>`-tageihin (selain hakee ne ennen skriptejä), joten jos vaihdat näiden *tiedostonimiä*, hae vanha nimi `index.html`:stä ja muuta se. Pidä kuvat noin 1200–1600 px leveinä ja pakattuina (alle ~200 kt, `yhteisokuva.jpg` on suurin).
 
