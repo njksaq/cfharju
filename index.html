@@ -16,17 +16,17 @@
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
 <link rel="icon" href="./assets/logo.png">
-<script src="./vendor/react.js?v=20261211j"></script>
-<script src="./vendor/react-dom.js?v=20261211j"></script>
+<script src="./vendor/react.js?v=20261211k"></script>
+<script src="./vendor/react-dom.js?v=20261211k"></script>
 <!-- Sisältö: tekstit, aikataulu, hinnat, yhteystiedot (muokattavat tiedostot, ks. README.md) -->
-<script src="./content/site.js?v=20261211j"></script>
-<script src="./content/schedule.js?v=20261211j"></script>
-<script src="./content/services.js?v=20261211j"></script>
-<script src="./content/team.js?v=20261211j"></script>
-<script src="./content/texts.fi.js?v=20261211j"></script>
-<script src="./content/texts.en.js?v=20261211j"></script>
-<script src="./content/sheets.js?v=20261211j"></script>
-<script src="./support.js?v=20261211j"></script>
+<script src="./content/site.js?v=20261211k"></script>
+<script src="./content/schedule.js?v=20261211k"></script>
+<script src="./content/services.js?v=20261211k"></script>
+<script src="./content/team.js?v=20261211k"></script>
+<script src="./content/texts.fi.js?v=20261211k"></script>
+<script src="./content/texts.en.js?v=20261211k"></script>
+<script src="./content/sheets.js?v=20261211k"></script>
+<script src="./support.js?v=20261211k"></script>
 </head>
 <body>
 <x-dc>
@@ -432,7 +432,7 @@
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px">
 <div style="max-width:640px"><p style="font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:{{ accentHover }};margin:0 0 14px">{{ t.teamEyebrow }}</p><h2 style="font:800 clamp(30px,4.2vw,48px)/1.04 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 14px">{{ t.coachesH }}</h2><p style="margin:0;font-size:17px;line-height:1.65;color:#DAD7D0">{{ t.coachesSub }}</p><sc-if value="{{ mob }}"><p style="margin:12px 0 0;font:700 13px Montserrat,sans-serif;color:{{ accentHover }}">{{ t.swipe }}</p></sc-if></div>
 </div>
-<div style="display:grid;grid-template-columns:{{ tm.cols }};grid-auto-flow:{{ tm.flow }};grid-auto-columns:{{ tm.auto }};overflow-x:{{ tm.ox }};scroll-snap-type:{{ tm.snap }};margin:0 {{ tm.bleed }};padding:0 {{ tm.pad }} {{ tm.pb }};scroll-padding:0 {{ tm.pad }};gap:{{ tm.gap }}">
+<div style="display:grid;grid-template-columns:{{ tm.cols }};grid-auto-flow:{{ tm.flow }};grid-auto-columns:{{ tm.auto }};overflow-x:{{ tm.ox }};scroll-snap-type:{{ tm.snap }};margin:0 {{ tm.bleed }};padding:0 {{ tm.pad }} {{ tm.pb }};scroll-padding:0 {{ tm.pad }};gap:{{ tm.gap }};align-items:start">
 <sc-for list="{{ team }}" as="c">
 <article style="scroll-snap-align:start;border-radius:22px;background:#272B2E;border:1px solid rgba(243,241,234,.12);overflow:hidden;display:flex;flex-direction:column">
 <figure style="margin:0;position:relative;aspect-ratio:{{ tm.ar }};border-bottom:2px dashed rgba(243,241,234,.18);background:linear-gradient(160deg,#1E4A2E,#1C1F21);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center">
@@ -443,8 +443,9 @@
 </figure>
 <div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1">
 <div><h3 style="font:800 19px Montserrat,sans-serif;margin:0">{{ c.n }}</h3><span style="font-size:13px;color:{{ accentHover }};font-weight:600">{{ c.focus }}</span></div>
-<p style="margin:0;font-size:14px;line-height:1.6;color:#DAD7D0;flex:1">{{ c.bio }}</p>
-<div style="display:flex;flex-direction:column;gap:6px"><b style="font:800 10px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,241,234,.55)">{{ t.certsH }}</b><div style="display:flex;flex-wrap:wrap;gap:5px"><sc-for list="{{ c.certs }}" as="z"><span style="border-radius:8px;padding:4px 8px;background:#1C1F21;border:1px solid rgba(243,241,234,.12);font-size:12px;font-weight:600">{{ z }}</span></sc-for></div></div>
+<p id="{{ c.bioId }}" style="margin:0;font-size:14px;line-height:1.6;color:#DAD7D0">{{ c.text }}</p>
+<button type="button" onClick="{{ c.toggle }}" aria-expanded="{{ c.open }}" aria-controls="{{ c.bioId }}" style="align-self:flex-start;min-height:44px;margin:-6px 0 -4px;padding:0;border:0;background:transparent;color:{{ accentHover }};font:800 13px Montserrat,sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer"><span>{{ c.toggleLabel }}</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate({{ c.rot }});transition:transform .15s ease"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div style="display:flex;flex-direction:column;gap:6px"><b style="font:800 10px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,241,234,.55)">{{ t.certsH }}</b><div style="display:flex;flex-wrap:wrap;gap:5px"><sc-for list="{{ c.certList }}" as="z"><span style="border-radius:8px;padding:4px 8px;background:#1C1F21;border:1px solid rgba(243,241,234,.12);font-size:12px;font-weight:600">{{ z }}</span></sc-for></div></div>
 </div>
 </article>
 </sc-for>
@@ -739,6 +740,7 @@ class Component extends DCLogic {
     fade: false, // sisältö häivytetään kielenvaihdon aikana
     w: 1280, // selaimen leveys
     menu: false, // mobiilivalikko auki
+    teamOpen: {}, // auki olevat valmentajakortit (nimi → true)
     faq: 0, // auki oleva UKK-kysymys (-1 = ei mikään)
     day: 0, // valittu päivä aikataulun listanäkymässä (0 = maanantai)
     filter: 'all', // aikataulun suodatin: 'all' tai tuntityyppi
@@ -1467,6 +1469,9 @@ class Component extends DCLogic {
         img: IMAGES[['training', 'coaching', 'gym'][i]],
       })),
       team: TEAM.map((c) => {
+        const open = !!st.teamOpen[c.n];
+        const MAXC = 2; // suljetussa kortissa näytetään korkeintaan kaksi koulutusta, loput "+N"
+        const certList = open || c.certs.length <= MAXC + 1 ? c.certs : [...c.certs.slice(0, MAXC), '+' + (c.certs.length - MAXC)];
         const isFounder = c.role[0] === 'Perustaja';
         const isPhysio = c.role[0] === 'Fysioterapeutti';
         return {
@@ -1474,8 +1479,13 @@ class Component extends DCLogic {
           n: c.n,
           r: c.role[lang],
           focus: c.focus[lang],
-          bio: c.bio[lang],
-          certs: c.certs,
+          text: open ? c.bio[lang] : (c.short ? c.short[lang] : c.bio[lang]),
+          open,
+          bioId: 'bio-' + c.i,
+          toggleLabel: open ? t.readLess : t.readMore,
+          rot: open ? '180deg' : '0deg',
+          toggle: () => this.setState({ teamOpen: { ...st.teamOpen, [c.n]: !open } }),
+          certList,
           photo: c.photo ? c.photo[lang] : '',
           hasHint: !c.img && !!c.photo,
           img: c.img || '',
