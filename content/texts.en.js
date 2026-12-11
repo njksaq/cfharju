@@ -44,6 +44,8 @@ window.CFH.TEXTS.en = {
   // ─── Etusivu: "Tänään salilla" (seuraavat tunnit)
   todayEyebrow: 'At the gym today',
   todayH: 'Come train today',
+  todayDropin: 'Drop-in visitors are welcome at our classes – let us know you’re coming in advance.',
+  todayDropinL: 'More about drop-in →',
   fullWeek: 'Full weekly schedule →',
   nextLbl: 'Next class',
   tomorrow: 'tomorrow',
@@ -250,6 +252,8 @@ window.CFH.TEXTS.en = {
   fTopic: 'Topic',
   fTopicPick: 'Choose a topic',
   fPhoneOpt: 'Phone (optional)',
+  fTopicReq: 'Please choose a topic before sending.',
+  fMsgPh: 'Write your message here',
   fMsgC: 'Message',
   fSending: 'Sending…',
   fErr: 'Sending failed. Please try again or email',
