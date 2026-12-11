@@ -16,17 +16,17 @@
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
 <link rel="icon" href="./assets/logo.png">
-<script src="./vendor/react.js?v=20261211h"></script>
-<script src="./vendor/react-dom.js?v=20261211h"></script>
+<script src="./vendor/react.js?v=20261211i"></script>
+<script src="./vendor/react-dom.js?v=20261211i"></script>
 <!-- Sisältö: tekstit, aikataulu, hinnat, yhteystiedot (muokattavat tiedostot, ks. README.md) -->
-<script src="./content/site.js?v=20261211h"></script>
-<script src="./content/schedule.js?v=20261211h"></script>
-<script src="./content/services.js?v=20261211h"></script>
-<script src="./content/team.js?v=20261211h"></script>
-<script src="./content/texts.fi.js?v=20261211h"></script>
-<script src="./content/texts.en.js?v=20261211h"></script>
-<script src="./content/sheets.js?v=20261211h"></script>
-<script src="./support.js?v=20261211h"></script>
+<script src="./content/site.js?v=20261211i"></script>
+<script src="./content/schedule.js?v=20261211i"></script>
+<script src="./content/services.js?v=20261211i"></script>
+<script src="./content/team.js?v=20261211i"></script>
+<script src="./content/texts.fi.js?v=20261211i"></script>
+<script src="./content/texts.en.js?v=20261211i"></script>
+<script src="./content/sheets.js?v=20261211i"></script>
+<script src="./support.js?v=20261211i"></script>
 </head>
 <body>
 <x-dc>
@@ -223,14 +223,14 @@
 </sc-if>
 <sc-if value="{{ vLista }}">
 <div style="display:flex;flex-wrap:wrap;gap:8px 14px;margin:-6px 0 16px"><sc-for list="{{ legend }}" as="g"><span style="display:inline-flex;align-items:center;gap:6px;font:700 12px 'Open Sans',sans-serif;color:#DAD7D0"><span style="width:12px;height:12px;border-radius:4px;background:{{ g.c }}"></span>{{ g.l }}</span></sc-for></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start">
-<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px"><b style="font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ gold }}">{{ t.mainHall }}</b><span style="font-size:12px;color:#BDBAB3">{{ mainCount }}</span></div>
-<sc-for list="{{ mainRows }}" as="c"><sc-if value="{{ c.nowBefore }}"><div role="presentation" style="display:flex;align-items:center;gap:8px;margin:2px 0"><span style="padding:2px 8px;border-radius:999px;background:#E8705A;color:#0B0B0C;font:800 11px Montserrat,sans-serif;white-space:nowrap">{{ c.nowTxt }}</span><span style="flex:1;height:2px;background:#E8705A;border-radius:2px"></span></div></sc-if><a href="{{ c.href }}" style="min-height:56px;display:flex;align-items:center;gap:14px;padding:0 14px 0 16px;border-radius:12px;background:{{ c.tag }};border-top:2px solid rgba(255,255,255,.14);color:#0B0B0C;text-decoration:none;opacity:{{ c.op }};transition:opacity .2s,transform .15s" style-hover="transform:translateY(-1px)"><b style="font:800 18px Montserrat,sans-serif;width:58px;flex:none">{{ c.time }}</b><span style="flex:1;min-width:0;font:800 15px Montserrat,sans-serif">{{ c.c }}</span><span style="font:700 12px 'Open Sans',sans-serif;color:rgba(11,11,12,.7)">{{ c.dur }}</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0B0B0C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></sc-for>
+<div style="display:grid;grid-template-columns:{{ listCols }};gap:{{ listGap }};align-items:start">
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px"><b style="font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ gold }}">{{ t.mainHall }}</b><span style="font-size:12px;color:#BDBAB3;white-space:nowrap">{{ mainCount }}</span></div>
+<sc-for list="{{ mainRows }}" as="c"><sc-if value="{{ c.nowBefore }}"><div role="presentation" style="display:flex;align-items:center;gap:8px;margin:2px 0"><span style="padding:2px 8px;border-radius:999px;background:#E8705A;color:#0B0B0C;font:800 11px Montserrat,sans-serif;white-space:nowrap">{{ c.nowTxt }}</span><span style="flex:1;height:2px;background:#E8705A;border-radius:2px"></span></div></sc-if><a href="{{ c.href }}" style="min-height:{{ rowMinH }};display:flex;flex-direction:{{ rowDir }};align-items:{{ rowAlign }};gap:{{ rowGap }};padding:{{ rowPad }};border-radius:12px;background:{{ c.tag }};border-top:2px solid rgba(255,255,255,.14);color:#0B0B0C;text-decoration:none;opacity:{{ c.op }};transition:opacity .2s,transform .15s" style-hover="transform:translateY(-1px)"><b style="font:800 {{ rowTimeSize }} Montserrat,sans-serif;width:{{ rowTimeW }};flex:none">{{ c.time }}</b><span style="flex:{{ rowNameFlex }};min-width:0;font:800 {{ rowNameSize }}/1.2 Montserrat,sans-serif">{{ c.c }}</span><span style="font:700 12px 'Open Sans',sans-serif;color:rgba(11,11,12,.7)">{{ c.dur }}</span><svg style="display:{{ rowArrow }}" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0B0B0C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></sc-for>
 <sc-if value="{{ mainFreeOn }}"><p style="margin:2px 0 0;padding:12px 14px;border-radius:12px;border:1.5px dashed rgba(243,241,234,.2);color:#DAD7D0;font:600 13px/1.4 'Open Sans',sans-serif"><b style="font:800 12px Montserrat,sans-serif;color:{{ accentHover }}">{{ t.ogShort }}</b> · {{ mainFreeTxt }}</p></sc-if>
 <sc-if value="{{ mainEmpty }}"><p style="padding:16px;border-radius:12px;background:#272B2E;margin:0;color:#BDBAB3;font-size:14px">{{ mainEmptyTxt }}</p></sc-if>
 </div>
-<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px"><b style="font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ gold }}">{{ t.sideHall }}</b><span style="font-size:12px;color:#BDBAB3">{{ sideCount }}</span></div>
-<sc-for list="{{ sideRows }}" as="c"><sc-if value="{{ c.nowBefore }}"><div role="presentation" style="display:flex;align-items:center;gap:8px;margin:2px 0"><span style="padding:2px 8px;border-radius:999px;background:#E8705A;color:#0B0B0C;font:800 11px Montserrat,sans-serif;white-space:nowrap">{{ c.nowTxt }}</span><span style="flex:1;height:2px;background:#E8705A;border-radius:2px"></span></div></sc-if><a href="{{ c.href }}" style="min-height:56px;display:flex;align-items:center;gap:14px;padding:0 14px 0 16px;border-radius:12px;background:{{ c.tag }};border-top:2px solid rgba(255,255,255,.14);color:#0B0B0C;text-decoration:none;opacity:{{ c.op }};transition:opacity .2s,transform .15s" style-hover="transform:translateY(-1px)"><b style="font:800 18px Montserrat,sans-serif;width:58px;flex:none">{{ c.time }}</b><span style="flex:1;min-width:0;font:800 15px Montserrat,sans-serif">{{ c.c }}</span><span style="font:700 12px 'Open Sans',sans-serif;color:rgba(11,11,12,.7)">{{ c.dur }}</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0B0B0C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></sc-for>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px"><b style="font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ gold }}">{{ t.sideHall }}</b><span style="font-size:12px;color:#BDBAB3;white-space:nowrap">{{ sideCount }}</span></div>
+<sc-for list="{{ sideRows }}" as="c"><sc-if value="{{ c.nowBefore }}"><div role="presentation" style="display:flex;align-items:center;gap:8px;margin:2px 0"><span style="padding:2px 8px;border-radius:999px;background:#E8705A;color:#0B0B0C;font:800 11px Montserrat,sans-serif;white-space:nowrap">{{ c.nowTxt }}</span><span style="flex:1;height:2px;background:#E8705A;border-radius:2px"></span></div></sc-if><a href="{{ c.href }}" style="min-height:{{ rowMinH }};display:flex;flex-direction:{{ rowDir }};align-items:{{ rowAlign }};gap:{{ rowGap }};padding:{{ rowPad }};border-radius:12px;background:{{ c.tag }};border-top:2px solid rgba(255,255,255,.14);color:#0B0B0C;text-decoration:none;opacity:{{ c.op }};transition:opacity .2s,transform .15s" style-hover="transform:translateY(-1px)"><b style="font:800 {{ rowTimeSize }} Montserrat,sans-serif;width:{{ rowTimeW }};flex:none">{{ c.time }}</b><span style="flex:{{ rowNameFlex }};min-width:0;font:800 {{ rowNameSize }}/1.2 Montserrat,sans-serif">{{ c.c }}</span><span style="font:700 12px 'Open Sans',sans-serif;color:rgba(11,11,12,.7)">{{ c.dur }}</span><svg style="display:{{ rowArrow }}" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0B0B0C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></sc-for>
 <sc-if value="{{ sideFreeOn }}"><p style="margin:2px 0 0;padding:12px 14px;border-radius:12px;border:1.5px dashed rgba(243,241,234,.2);color:#DAD7D0;font:600 13px/1.4 'Open Sans',sans-serif"><b style="font:800 12px Montserrat,sans-serif;color:{{ accentHover }}">{{ t.ogShort }}</b> · {{ sideFreeTxt }}</p></sc-if>
 <sc-if value="{{ sideEmpty }}"><button onClick="{{ pickOG }}" style="text-align:left;cursor:pointer;padding:16px;border-radius:12px;background:#272B2E;border:1.5px dashed rgba(243,241,234,.2);margin:0;color:#DAD7D0;font:600 14px 'Open Sans',sans-serif">{{ sideEmptyTxt }}</button></sc-if>
 </div>
@@ -1186,7 +1186,7 @@ class Component extends DCLogic {
 
   // Aikataulu: etusivun "seuraava tunti", suodattimet, päivälista, Open Gym ja viikkokalenteri.
   scheduleVals(ctx) {
-    const { st, L, t, fmt, today, nowHHMM, nowMinutes, calendarWide } = ctx;
+    const { st, L, t, fmt, today, nowHHMM, nowMinutes, calendarWide, mob } = ctx;
     const filter = st.filter;
     const isOpenGym = filter === 'Open Gym';
     const passesFilter = (lesson) => filter === 'all' || lesson[1] === filter;
@@ -1343,6 +1343,19 @@ class Component extends DCLogic {
       // Mikä näkymä näytetään: Open Gym -paneeli / päivälista (puhelin) / kalenteri (tietokone)
       ogPanel: isOpenGym && !calendarWide,
       vLista: !isOpenGym && !calendarWide,
+      // Päivälista: puhelimella iso sali ja sivusali rinnakkain (kompakti rivi: aika, tunti ja kesto allekkain)
+      listCols: mob ? 'repeat(2,minmax(0,1fr))' : 'repeat(auto-fit,minmax(300px,1fr))',
+      listGap: mob ? '10px' : '20px',
+      rowMinH: mob ? '68px' : '56px',
+      rowDir: mob ? 'column' : 'row',
+      rowAlign: mob ? 'flex-start' : 'center',
+      rowGap: mob ? '2px' : '14px',
+      rowPad: mob ? '8px 10px' : '0 14px 0 16px',
+      rowTimeSize: mob ? '17px' : '18px',
+      rowTimeW: mob ? 'auto' : '58px',
+      rowNameFlex: mob ? '0 1 auto' : '1',
+      rowNameSize: mob ? '14px' : '15px',
+      rowArrow: mob ? 'none' : 'block',
       vKal: calendarWide,
       showDays: !calendarWide,
       ogWhole: free.whole.map(intervalText),
