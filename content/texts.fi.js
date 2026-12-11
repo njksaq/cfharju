@@ -412,7 +412,7 @@ window.CFH.TEXTS.fi = {
   swipe: 'Pyyhkäise nähdäksesi koko tiimin →',
   coachesH: 'Valmentajamme',
   coachesSub:
-    'Kymmenen valmentajaa, yksi tavoite: tehdä treenistäsi kehittävää, turvallista ja hauskaa. Tiimissä on liikunta-alan ammattilaisia, fysioterapeutti ja eri lajien osaajia – voimasta ja voimistelusta HYROXiin ja junioreihin.',
+    'Yksi tavoite: tehdä treenistäsi kehittävää, turvallista ja hauskaa. Valmennustiimissämme on liikunta-alan ammattilaisia, fysioterapeutteja ja eri lajien osaajia.',
   coach: 'Valmentaja',
   careersH: 'Meille töihin?',
   careersSub: 'Etsimme ajoittain uusia valmentajia. Lähetä vapaamuotoinen hakemus.',
