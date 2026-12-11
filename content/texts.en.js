@@ -417,7 +417,7 @@ window.CFH.TEXTS.en = {
   swipe: 'Swipe to see the whole team →',
   coachesH: 'Our coaches',
   coachesSub:
-    'Ten coaches, one goal: make your training effective, safe and fun. The team includes sports professionals, a physiotherapist and specialists from strength and gymnastics to HYROX and juniors.',
+    'One goal: make your training effective, safe and fun. Our coaching team includes sports professionals, physiotherapists and specialists from different sports.',
   coach: 'Coach',
   careersH: 'Work with us?',
   careersSub: 'We’re occasionally looking for new coaches. Send us an open application.',
