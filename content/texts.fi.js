@@ -45,6 +45,8 @@ window.CFH.TEXTS.fi = {
   // ─── Etusivu: "Tänään salilla" (seuraavat tunnit)
   todayEyebrow: 'Tänään salilla',
   todayH: 'Tule treenaamaan tänään',
+  todayDropin: 'Drop-in-vieraat ovat tervetulleita tunneille – ilmoita tulostasi etukäteen.',
+  todayDropinL: 'Lue lisää drop-inistä →',
   fullWeek: 'Koko viikon aikataulu →',
   nextLbl: 'Seuraava tunti',
   tomorrow: 'huomenna',
@@ -247,6 +249,8 @@ window.CFH.TEXTS.fi = {
   fTopic: 'Aihe',
   fTopicPick: 'Valitse aihe',
   fPhoneOpt: 'Puhelin (valinnainen)',
+  fTopicReq: 'Valitse aihe ennen lähettämistä.',
+  fMsgPh: 'Kirjoita viestisi tähän',
   fMsgC: 'Viesti',
   fSending: 'Lähetetään…',
   fErr: 'Lähetys ei onnistunut. Yritä uudelleen tai kirjoita osoitteeseen',

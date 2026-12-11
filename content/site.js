@@ -75,15 +75,15 @@ window.CFH.FORM = {
   //    yleisosoite (sama kuin 'email' yllä), ei ilmoitusten vastaanottaja.
   fallbackEmail: 'crossfitharju@gmail.com',
 
-  // 4) Aiheet pudotusvalikossa. "value" lähetetään taulukkoon (pidä ennallaan, ja tee Formsiin
+  // 4) Aiheet pudotusvalikossa. "ex" = viestikentän harmaa esimerkkiteksti (placeholder) aiheen valinnan jälkeen; kenttä pysyy tyhjänä. "value" lähetetään taulukkoon (pidä ennallaan, ja tee Formsiin
   //    täsmälleen samat vaihtoehdot), "fi"/"en" ovat sivulla näkyvät tekstit.
   topics: [
-    { value: 'Kokeilutunti', fi: 'Kokeilutunti / Varaa maksuton tapaaminen', en: 'Trial class / Book a free intro' },
-    { value: 'Hinnat ja jäsenyydet', fi: 'Hinnat ja jäsenyydet', en: 'Prices and memberships' },
-    { value: 'Aikataulu', fi: 'Aikataulu', en: 'Schedule' },
-    { value: 'Yritysasiakkaat ja ryhmät', fi: 'Yritysasiakkaat ja ryhmät', en: 'Companies and groups' },
-    { value: 'Palaute', fi: 'Palaute', en: 'Feedback' },
-    { value: 'Muu', fi: 'Muu', en: 'Other' },
+    { value: 'Kokeilutunti', fi: 'Kokeilutunti / Varaa maksuton tapaaminen', en: 'Trial class / Book a free intro', ex: { fi: 'Hei, haluaisin tulla drop in -tunnille lauantaina klo 10.45.', en: 'Hi, I’d like to come to a drop-in class on Saturday at 10:45.' } },
+    { value: 'Hinnat ja jäsenyydet', fi: 'Hinnat ja jäsenyydet', en: 'Prices and memberships', ex: { fi: 'Hei, mikä jäsenyys sopisi, jos treenaisin 2–3 kertaa viikossa? Onko opiskelija-alennusta?', en: 'Hi, which membership would suit me if I train 2–3 times a week? Is there a student discount?' } },
+    { value: 'Aikataulu', fi: 'Aikataulu', en: 'Schedule', ex: { fi: 'Hei, mihin aikaan on aamutunteja arkisin ja onko sunnuntaisin tunteja?', en: 'Hi, what time are the morning classes on weekdays, and are there classes on Sundays?' } },
+    { value: 'Yritysasiakkaat ja ryhmät', fi: 'Yritysasiakkaat ja ryhmät', en: 'Companies and groups', ex: { fi: 'Hei, haluaisimme järjestää työporukalle yhteisen treenin noin 15 hengelle toukokuussa.', en: 'Hi, we’d like to organise a team workout for about 15 colleagues in May.' } },
+    { value: 'Palaute', fi: 'Palaute', en: 'Feedback', ex: { fi: 'Hei, haluan antaa palautetta tiistain tunnista: ', en: 'Hi, I’d like to give feedback on Tuesday’s class: ' } },
+    { value: 'Muu', fi: 'Muu', en: 'Other', ex: { fi: 'Hei, haluaisin kysyä …', en: 'Hi, I’d like to ask about …' } },
   ],
   // Aloita-sivulla esivalittu aihe (value). '' = ei esivalintaa.
   startTopic: 'Kokeilutunti',
