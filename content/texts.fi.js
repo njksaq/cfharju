@@ -205,7 +205,7 @@ window.CFH.TEXTS.fi = {
         '1 kk jäsenyys ryhmätunneille',
       ],
       buttonText: 'Varaa tapaaminen',
-      buttonHref: '#lomake',
+      buttonHref: '#lomake?aihe=kokeilu',
       price: '229 €',
       unit: 'kertamaksu',
     },
@@ -238,7 +238,7 @@ window.CFH.TEXTS.fi = {
   ],
 
   // ─── Yhteydenottolomake
-  formH: 'Varaa maksuton tapaaminen',
+  formH: 'Ota yhteyttä',
   formHC: 'Lähetä meille viesti',
   fName: 'Nimi',
   fEmail: 'Sähköposti',
