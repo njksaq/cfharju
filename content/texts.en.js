@@ -412,12 +412,14 @@ window.CFH.TEXTS.en = {
   certsH: 'Training & certifications',
   teamTeaserH: 'Who coaches your class?',
   teamTeaserSub:
-    '10 coaches – from a physiotherapist to a weightlifting coach and a HYROX veteran.',
+    '11 coaches – from physiotherapists to weightlifting and nutrition coaching.',
   teamTeaserBtn: 'Meet the coaching team',
   swipe: 'Swipe to see the whole team →',
   coachesH: 'Our coaches',
   coachesSub:
     'One goal: make your training effective, safe and fun. Our coaching team includes sports professionals, physiotherapists and specialists from different sports.',
+  readMore: 'Read more',
+  readLess: 'Show less',
   coach: 'Coach',
   careersH: 'Work with us?',
   careersSub: 'We’re occasionally looking for new coaches. Send us an open application.',
