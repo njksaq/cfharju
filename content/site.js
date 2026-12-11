@@ -169,39 +169,4 @@ window.CFH.PHOTOS = {
     fi: 'Valmentaja ottaa selfien ison treenaajajoukon kanssa salilla',
     en: 'A coach taking a selfie with a big group of members at the gym',
   },
-  nurmiryhma: {
-    src: './assets/aloita-nurmi-ryhma.jpg', pos: '50% 15%',
-    fi: 'Treenaajat jonossa aurinkoisella ulkokentällä, valmentaja ohjeistaa ryhmää',
-    en: 'A group of athletes lined up on the sunny outdoor turf as the coach gives instructions',
-  },
-  talvipyora: {
-    src: './assets/talvikisat-pyora-nainen.jpg', pos: '50% 35%',
-    fi: 'Hymyilevä treenaaja polkee ilmapyörää talvikisoissa, taustalla muut kannustavat',
-    en: 'A smiling athlete on the air bike at the winter competition while others cheer in the background',
-  },
-  assaultbike: {
-    src: './assets/assault-bike-hymy.jpg', pos: '50% 35%',
-    fi: 'Hattupäinen treenaaja hymyilee ilmapyörän päällä CrossFit Harjun salilla',
-    en: 'A smiling athlete in a bucket hat on the air bike at CrossFit Harju',
-  },
-  seinapallo: {
-    src: './assets/seinapallo-nainen.jpg', pos: '50% 75%',
-    fi: 'Treenaajat heittävät seinäpalloja salin seinää vasten',
-    en: 'Athletes throwing wall balls against the gym wall',
-  },
-  koira: {
-    src: './assets/koira-selfie.jpg', pos: '50% 30%',
-    fi: 'Hymyilevä treenaaja ja salin koira selfiessä',
-    en: 'A smiling member and the gym dog in a selfie',
-  },
-  hintaLight: {
-    src: './assets/jasenyys-light-nurmi-pyora.jpg', pos: '50% 25%',
-    fi: 'Treenaaja polkee ilmapyörää ulkona nurmella aurinkoisena päivänä',
-    en: 'An athlete on the air bike outdoors on the turf on a sunny day',
-  },
-  hintaUnlimited: {
-    src: './assets/jasenyys-unlimited-punnerrus.jpg', pos: '50% 18%',
-    fi: 'Treenaaja tekee punnerruksia salin lattialla talvikisoissa',
-    en: 'An athlete doing push-ups on the gym floor at the winter competition',
-  },
 };
