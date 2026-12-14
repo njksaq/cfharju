@@ -275,7 +275,7 @@ Aiheet ja kaikki asetukset ovat `content/site.js`:n kohdassa `window.CFH.FORM` (
 2. **Aihe-valikon vaihtoehdot** tekstinä täsmälleen: `Kokeilutunti`, `Drop-in-tunti`, `Hinnat ja jäsenyydet`, `Aikataulu`, `Yritysasiakkaat ja ryhmät`, `Palaute`, `Muu`. Ne ovat `FORM.topics[].value`-arvot. Jos muokkaat aiheita, muuta sama sekä Formsissa että `site.js`:ssä, muuten Google hylkää vastauksen.
 3. Asetuksissa: älä pyydä kirjautumista, älä rajoita yhteen vastaukseen, ei sähköpostin keruuta (sähköposti on oma kysymys).
 4. **Lähetysosoite**: avaa lomakkeen esikatselulinkki (silmäkuvake), osoite on muotoa `https://docs.google.com/forms/d/e/XXXX/viewform`. Vaihda lopusta `viewform` → `formResponse` ja liitä `FORM.formUrl`:iin.
-5. **Kenttätunnisteet**: Formsin kolmen pisteen valikko → *Hae esitäytetty linkki* → täytä jokaiseen kenttään jokin arvo (aihevalikkoon mikä tahansa vaihtoehto) → *Hae linkki* → kopioi linkki. Linkissä on `entry.123456789=...` kullekin kentälle. Liitä numerot `FORM.entries`-kohtaan samassa järjestyksessä (name, email, phone, topic, message, lang).
+5. **Kenttätunnisteet**: Formsin kolmen pisteen valikko → *Hae esitäytetty linkki* → täytä jokaiseen kenttään jokin arvo (aihevalikkoon mikä tahansa vaihtoehto) → *Hae linkki* → kopioi linkki. Linkissä on `entry.123456789=...` kullekin kentälle. Liitä numerot `FORM.entries`-kohtaan nimillä (name, email, phone, topic, message, lang); kysymysten järjestys Formsissa ei ole väliä.
 6. Testaa: lähetä lomake sivulta ja tarkista, että rivi ilmestyy Formsin *Vastaukset → Linkitä Sheetsiin* -taulukkoon.
 
 ### Sähköposti-ilmoitus uusista viesteistä
