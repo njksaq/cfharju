@@ -162,7 +162,7 @@ window.CFH.PHOTOS = {
     en: 'Athletes shaking hands and cheering each other on at the gym before a workout',
   },
   ohjelma: {
-    src: './assets/ohjelma-leuanveto-rigi.jpg', pos: '50% 8%',
+    src: './assets/ohjelma-leuanveto-rigi.jpg', pos: '50% 12%',
     fi: 'Treenaaja tekee leuanvetoa painovyö ja ketju vyötäröllä CrossFit Harjun rigillä',
     en: 'An athlete doing a weighted pull-up on the rig at CrossFit Harju',
   },
