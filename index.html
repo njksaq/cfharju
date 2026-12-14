@@ -15,18 +15,18 @@
 <meta name="description" content="CrossFit Harju: valmennettua CrossFit- ja HYROX-treeniä Jyväskylässä. Varaa ilmainen tutustuminen.">
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
-<link rel="icon" href="./assets/logo.png?v=20261214e">
-<script src="./vendor/react.js?v=20261214e"></script>
-<script src="./vendor/react-dom.js?v=20261214e"></script>
+<link rel="icon" href="./assets/logo.png?v=20261214f">
+<script src="./vendor/react.js?v=20261214f"></script>
+<script src="./vendor/react-dom.js?v=20261214f"></script>
 <!-- Sisältö: tekstit, aikataulu, hinnat, yhteystiedot (muokattavat tiedostot, ks. README.md) -->
-<script src="./content/site.js?v=20261214e"></script>
-<script src="./content/schedule.js?v=20261214e"></script>
-<script src="./content/services.js?v=20261214e"></script>
-<script src="./content/team.js?v=20261214e"></script>
-<script src="./content/texts.fi.js?v=20261214e"></script>
-<script src="./content/texts.en.js?v=20261214e"></script>
-<script src="./content/sheets.js?v=20261214e"></script>
-<script src="./support.js?v=20261214e"></script>
+<script src="./content/site.js?v=20261214f"></script>
+<script src="./content/schedule.js?v=20261214f"></script>
+<script src="./content/services.js?v=20261214f"></script>
+<script src="./content/team.js?v=20261214f"></script>
+<script src="./content/texts.fi.js?v=20261214f"></script>
+<script src="./content/texts.en.js?v=20261214f"></script>
+<script src="./content/sheets.js?v=20261214f"></script>
+<script src="./support.js?v=20261214f"></script>
 </head>
 <body>
 <x-dc>
@@ -43,7 +43,7 @@
 <sc-if value="{{ desk }}">
 <header style="position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 24px;pointer-events:none">
 <div class="glass-pill" style="pointer-events:auto;max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 22px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.18),0 12px 32px rgba(0,0,0,.32)">
-<a href="#/" aria-label="CrossFit Harju – etusivu" style="display:flex;align-items:center;text-decoration:none;flex:none"><img src="./assets/logo.png?v=20261214e" alt="CrossFit Harju" width="64" height="40" style="width:64px;height:40px;object-fit:contain;display:block"></a>
+<a href="#/" aria-label="CrossFit Harju – etusivu" style="display:flex;align-items:center;text-decoration:none;flex:none"><img src="./assets/logo.png?v=20261214f" alt="CrossFit Harju" width="64" height="40" style="width:64px;height:40px;object-fit:contain;display:block"></a>
 <nav aria-label="Päävalikko" style="display:flex;gap:4px;flex:1;justify-content:center">
 <sc-for list="{{ nav }}" as="n"><a href="{{ n.href }}" style="color:#ECE9E2;text-decoration:none;font:600 15px 'Open Sans',sans-serif;padding:9px 14px;border-radius:999px;background:{{ n.pill }};color:{{ n.pillFg }};transition:background .2s,box-shadow .2s" style-hover="background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06));backdrop-filter:blur(10px) saturate(180%);-webkit-backdrop-filter:blur(10px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.18);color:#FFFFFF">{{ n.label }}</a></sc-for>
 </nav>
@@ -60,7 +60,7 @@
 <!-- ── Yläpalkki, puhelin ja tabletti: logo, Aloita-nappi ja valikkopainike ── -->
 <sc-if value="{{ notDesk }}">
 <header class="glass-pill" style="position:fixed;top:10px;left:10px;right:10px;z-index:50;display:flex;align-items:center;gap:6px;padding:5px 5px 5px 14px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.18),0 12px 32px rgba(0,0,0,.32)">
-<a href="#/" aria-label="CrossFit Harju – etusivu" style="display:flex;align-items:center;text-decoration:none"><img src="./assets/logo.png?v=20261214e" alt="CrossFit Harju" width="58" height="36" style="width:58px;height:36px;object-fit:contain;display:block"></a>
+<a href="#/" aria-label="CrossFit Harju – etusivu" style="display:flex;align-items:center;text-decoration:none"><img src="./assets/logo.png?v=20261214f" alt="CrossFit Harju" width="58" height="36" style="width:58px;height:36px;object-fit:contain;display:block"></a>
 <span style="flex:1"></span>
 <a href="#/aloita?aihe=kokeilu" style="display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:{{ accent }};color:#0B0B0C;font:800 14px Montserrat,sans-serif;text-decoration:none;white-space:nowrap">{{ t.introShort }}</a>
 <button onClick="{{ openMenu }}" aria-label="Valikko" style="width:44px;height:44px;border-radius:50%;border:0;background:rgba(243,241,234,.1);display:grid;place-items:center;cursor:pointer;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ECE9E2" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"></path></svg></button>
@@ -75,7 +75,7 @@
 <!-- ── Koko ruudun valikko (puhelin): sivut, palvelut, yhteystiedot ja kielenvaihto ── -->
 <sc-if value="{{ menuOpen }}">
 <div style="position:fixed;inset:0;z-index:100;background:#1C1F21;color:#ECE9E2;overflow-y:auto;display:flex;flex-direction:column">
-<div style="display:flex;align-items:center;padding:6px 6px 6px 16px"><img src="./assets/logo.png?v=20261214e" alt="CrossFit Harju" width="64" height="40" style="width:64px;height:40px;object-fit:contain"><span style="flex:1"></span><button onClick="{{ closeMenu }}" aria-label="Sulje valikko" style="width:52px;height:52px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ECE9E2" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="display:flex;align-items:center;padding:6px 6px 6px 16px"><img src="./assets/logo.png?v=20261214f" alt="CrossFit Harju" width="64" height="40" style="width:64px;height:40px;object-fit:contain"><span style="flex:1"></span><button onClick="{{ closeMenu }}" aria-label="Sulje valikko" style="width:52px;height:52px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ECE9E2" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
 <nav aria-label="Valikko" style="padding:8px 24px;display:flex;flex-direction:column">
 <sc-for list="{{ navAll }}" as="n"><a href="{{ n.href }}" style="min-height:60px;display:flex;align-items:center;border-bottom:1px solid rgba(243,241,234,.1);color:#ECE9E2;text-decoration:none;font:800 26px Montserrat,sans-serif;letter-spacing:-.01em">{{ n.label }}</a></sc-for>
 </nav>
@@ -558,7 +558,7 @@
 <svg aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="none" style="display:block;width:100%;height:clamp(60px,9vw,120px);background:#1C1F21"><path d="M0 120 L160 40 L260 90 L420 10 L560 85 L680 45 L820 100 L960 30 L1080 80 L1200 50 L1200 120 Z" fill="#1E4A2E"></path><path d="M0 120 L120 80 L240 110 L380 60 L520 112 L660 78 L800 118 L940 70 L1080 108 L1200 85 L1200 120 Z" fill="#141617"></path></svg>
 <div style="padding:8px clamp(20px,5vw,48px) 28px">
 <div style="max-width:1000px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px">
-<img src="./assets/logo.png?v=20261214e" alt="CrossFit Harju" width="150" height="96" loading="lazy" style="width:150px;height:96px;object-fit:contain;object-position:center;display:block">
+<img src="./assets/logo.png?v=20261214f" alt="CrossFit Harju" width="150" height="96" loading="lazy" style="width:150px;height:96px;object-fit:contain;object-position:center;display:block">
 <p style="margin:0;font:800 clamp(20px,2.6vw,28px)/1.25 Montserrat,sans-serif">{{ t.heroH1a }} <span style="color:{{ accent }}">{{ t.heroH1b }}</span></p>
 <span style="font-size:15px;color:#DAD7D0">{{ site.street }}, {{ site.postalCode }} {{ site.city }} · <a href="{{ site.phoneHref }}" style="color:#ECE9E2">{{ site.phone }}</a> · <a href="{{ site.emailHref }}" style="color:#ECE9E2">{{ site.email }}</a></span>
 <nav aria-label="Alavalikko" style="display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;font:600 15px 'Open Sans',sans-serif"><sc-for list="{{ navAll }}" as="n"><a href="{{ n.href }}" style="color:#ECE9E2;text-decoration:none" style-hover="color:{{ accentHover }}">{{ n.label }}</a></sc-for><a href="{{ site.blog }}" style="color:#ECE9E2;text-decoration:none" style-hover="color:{{ accentHover }}">{{ t.ft.blog }}</a><a href="{{ site.shop }}" target="_blank" rel="noopener" style="color:#ECE9E2;text-decoration:none" style-hover="color:{{ accentHover }}">{{ t.ft.shop }}</a></nav>

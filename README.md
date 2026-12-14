@@ -212,7 +212,8 @@ Kuvat ovat kansiossa `assets/`, ja nimet kertovat sisällön:
 | `kontti-ulkotreeni.jpg` | Meistä: aikajana 2021 kesä (treenikontti) |
 | `sali-seppala-soutulaite-2022.jpg` | Meistä: aikajana 2021 syksy (Seppälä) |
 | `yhteiskuva-pikkujoulukisat-2022.jpg` | Meistä: aikajana 2022 kevät (avajaiset) |
-| `valmennus-leuanveto.jpg` | Meistä: aikajana 2022 valmennustiimi |
+| `valmennustiimi-2022.jpg` | Meistä: aikajana 2022 valmennustiimi (nelihenkinen ryhmäkuva) |
+| `valmennus-leuanveto.jpg` | Ei käytössä (aiempi valmennustiimi-kuva) |
 | `yhteiskuva-tiimikisat-2024.jpg` | Meistä: aikajana 2024 (Savela) |
 | `yhteiskuva-talvikisat-2026.jpg` | Meistä: aikajana "Nyt" |
 | `yhteiso-nauru.jpg` | Meistä: tarinan iso kuva |
