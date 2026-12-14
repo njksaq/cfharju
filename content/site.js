@@ -58,17 +58,17 @@ window.CFH.FORM = {
   // 1) Google Formsin lähetysosoite: avaa lomakkeesi lomakelinkki, vaihda lopusta /viewform
   //    muotoon /formResponse. Esim. 'https://docs.google.com/forms/d/e/1FAIpQLS.../formResponse'
   //    Tyhjä = DEMO-tila: lomake näyttää kiitosviestin mutta ei lähetä mitään.
-  formUrl: '',
+  formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSezUPkEQiM9WS8Bl-iM8Q6-SLf_Dp6lNAV4LgzTfjh-MAHO_Q/formResponse',
 
   // 2) Kenttien tunnisteet (entry.NNNNNNNNN). Löytyvät Formsin "Hae esitäytetty linkki" -toiminnolla,
   //    ks. README.
   entries: {
-    name: 'entry.0000000001',
-    email: 'entry.0000000002',
-    phone: 'entry.0000000003',
-    topic: 'entry.0000000004',
-    message: 'entry.0000000005',
-    lang: 'entry.0000000006', // valinnainen: lomakkeen kieli (fi/en). Tyhjä '' = ei lähetetä.
+    name: 'entry.514723533',
+    phone: 'entry.1822412030',
+    email: 'entry.1948100437',
+    topic: 'entry.912730770', // Formsissa lyhyt vastaus: lähetetään aiheen `value` (esim. 'Kokeilutunti')
+    message: 'entry.765743509',
+    lang: '', // valinnainen: lomakkeen kieli (fi/en). Tyhjä '' = ei lähetetä (Formsissa ei ole Kieli-kysymystä).
   },
 
   // 3) Näytetään virheviestissä, jos lähetys ei onnistu. Tämä on tarkoituksella julkinen
