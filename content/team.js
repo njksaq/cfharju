@@ -17,6 +17,7 @@ window.CFH.TEAM = [
   {
     i: "OH",
     n: "Oliver Hurrell",
+    img: "./assets/valmentaja-ollie.jpg",
     role: ["Perustaja", "Founder"],
     focus: ["", ""],
     short: [
@@ -32,6 +33,7 @@ window.CFH.TEAM = [
   {
     i: "MM",
     n: "Martti Myllynen",
+    img: "./assets/valmentaja-martti.jpg",
     role: ["Perustaja", "Founder"],
     focus: ["", ""],
     short: [
@@ -47,6 +49,7 @@ window.CFH.TEAM = [
   {
     i: "GL",
     n: "Giovanna La Mela",
+    img: "./assets/valmentaja-giovanna.jpg",
     role: ["Perustaja", "Founder"],
     focus: ["", ""],
     short: [
@@ -62,6 +65,7 @@ window.CFH.TEAM = [
   {
     i: "LH",
     n: "Lauri Hentunen",
+    img: "./assets/valmentaja-lauri.jpg",
     role: ["Fysioterapeutti", "Physio"],
     focus: ["Ravintovalmennus", "Nutrition coaching"],
     short: [
@@ -77,6 +81,7 @@ window.CFH.TEAM = [
   {
     i: "MMy",
     n: "Markus Mykkänen",
+    img: "./assets/valmentaja-markus.jpg",
     role: ["Valmentaja", "Coach"],
     focus: ["Sunnuntaivalmennukset", "Sunday classes"],
     short: [
@@ -92,6 +97,7 @@ window.CFH.TEAM = [
   {
     i: "MK",
     n: "Miro Kautto",
+    img: "./assets/valmentaja-miro.jpg",
     role: ["Valmentaja", "Coach"],
     focus: ["", ""],
     short: [
@@ -107,6 +113,7 @@ window.CFH.TEAM = [
   {
     i: "OL",
     n: "Oona Lius",
+    img: "./assets/valmentaja-oona.jpg",
     role: ["Valmentaja", "Coach"],
     focus: ["", ""],
     short: [
@@ -122,6 +129,7 @@ window.CFH.TEAM = [
   {
     i: "EH",
     n: "Elias Huhtinen",
+    img: "./assets/valmentaja-elias-huhtinen.jpg",
     role: ["Valmentaja", "Coach"],
     focus: ["", ""],
     short: [
@@ -137,6 +145,7 @@ window.CFH.TEAM = [
   {
     i: "EO",
     n: "Elias Oikarinen",
+    img: "./assets/valmentaja-elias-oikarinen.jpg",
     role: ["Valmentaja", "Coach"],
     focus: ["Treeniohjelmat", "Programming"],
     short: [
@@ -152,6 +161,7 @@ window.CFH.TEAM = [
   {
     i: "LR",
     n: "Lumi Ranta",
+    img: "./assets/valmentaja-lumi.jpg",
     role: ["Valmentaja", "Coach"],
     focus: ["", ""],
     short: [
@@ -167,6 +177,7 @@ window.CFH.TEAM = [
   {
     i: "TP",
     n: "Turkka Pennanen",
+    img: "./assets/valmentaja-turkka.jpg",
     role: ["Valmentaja", "Coach"],
     focus: ["Painonnosto", "Weightlifting"],
     short: [
