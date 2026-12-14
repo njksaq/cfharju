@@ -166,6 +166,12 @@ window.CFH.PHOTOS = {
     fi: 'Treenaaja tekee leuanvetoa painovyö ja ketju vyötäröllä CrossFit Harjun rigillä',
     en: 'An athlete doing a weighted pull-up on the rig at CrossFit Harju',
   },
+  // Logo palvelukuvana (palvelut ilman omaa kuvaa): fit 'contain' = ei rajata, bg = taustaväri
+  logo: {
+    src: './assets/logo-vaalea.png', pos: '50% 50%', fit: 'contain', bg: 'linear-gradient(160deg,#1E4A2E,#1C1F21)', pad: '9%',
+    fi: 'CrossFit Harjun logo: karhu vuorten edessä ja teksti CrossFit Harju, est. 2022',
+    en: 'CrossFit Harju logo: a bear in front of mountains and the text CrossFit Harju, est. 2022',
+  },
   yritykset: {
     src: './assets/yritykset-selfie-ryhma.jpg', pos: '50% 50%',
     fi: 'Valmentaja ottaa selfien ison treenaajajoukon kanssa salilla',

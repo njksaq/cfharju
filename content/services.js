@@ -14,7 +14,7 @@ window.CFH.SERVICES = [
   {
     id: 'wod',
     topic: 'kokeilu', // painikkeen avaama lomake: aihe (FORM.topics[].id)
-    photo: 'wod', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
+    photo: 'logo', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
     img: 'hero',
     fi: {
       ph: 'Täysi ryhmä kesken WODin: tangot, kahvakuulat ja valmentaja kannustamassa – liikettä ja hikeä.',
@@ -52,7 +52,7 @@ window.CFH.SERVICES = [
   {
     id: 'hyrox',
     topic: 'kokeilu', // painikkeen avaama lomake: aihe (FORM.topics[].id)
-    photo: 'hyrox', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
+    photo: 'logo', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
     img: 'gym',
     fi: {
       ph: 'Kelkan työntö tai juoksu asemien välissä, ajanottokello näkyvissä taustalla.',
@@ -86,7 +86,7 @@ window.CFH.SERVICES = [
   {
     id: 'dropin',
     topic: 'dropin', // painikkeen avaama lomake: aihe (FORM.topics[].id)
-    photo: 'dropin', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
+    photo: 'logo', // kuva: content/site.js → PHOTOS (poista rivi = paikkamerkki)
     img: 'hero',
     fi: {
       ph: 'Vieraileva treenaaja kättelee valmentajaa salin ovella, CrossFit Harju -logo taustalla.',
@@ -120,6 +120,7 @@ window.CFH.SERVICES = [
   {
     id: 'juniorit',
     topic: 'kokeilu', // painikkeen avaama lomake: aihe (FORM.topics[].id)
+    photo: 'logo', // kuva: content/site.js → PHOTOS
     img: 'training',
     fi: {
       ph: 'Juniorit leikkimielisessä viestikisassa, valmentaja keskellä – iloisia ilmeitä.',
@@ -153,6 +154,7 @@ window.CFH.SERVICES = [
   {
     id: 'aidit',
     topic: 'kokeilu', // painikkeen avaama lomake: aihe (FORM.topics[].id)
+    photo: 'logo', // kuva: content/site.js → PHOTOS
     img: 'coaching',
     fi: {
       ph: 'Äitiryhmä treenaamassa yhdessä, rauhallinen tunnelma ja hymyjä.',
@@ -186,6 +188,7 @@ window.CFH.SERVICES = [
   {
     id: 'k60',
     topic: 'kokeilu', // painikkeen avaama lomake: aihe (FORM.topics[].id)
+    photo: 'logo', // kuva: content/site.js → PHOTOS
     img: 'training',
     fi: {
       ph: 'K60-ryhmä tasapaino- tai kuminauhaharjoituksessa, valmentaja ohjaamassa.',
@@ -255,6 +258,7 @@ window.CFH.SERVICES = [
     id: 'ravinto',
     topic: 'muu', // painikkeen avaama lomake: aihe (FORM.topics[].id); contact: true = Yhteystiedot-sivun lomake (muuten Aloita)
     contact: true,
+    photo: 'logo', // kuva: content/site.js → PHOTOS
     img: 'coaching',
     fi: {
       ph: 'Lähikuva terveellisestä treenin jälkeisestä ateriasta salin pöydällä.',
