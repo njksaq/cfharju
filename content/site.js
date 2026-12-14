@@ -127,9 +127,9 @@ window.CFH.PHOTOS = {
     en: 'A big group of members in a team photo at the gym, Christmas party competition 2022',
   },
   valmennus: {
-    src: './assets/valmennus-leuanveto.jpg', pos: '50% 35%',
-    fi: 'Valmentaja seuraa vierestä, kun treenaaja tekee leuanvetoa salin telineellä',
-    en: 'A coach watching as an athlete does a pull-up on the rig',
+    src: './assets/valmennustiimi-2022.jpg', pos: '50% 20%',
+    fi: 'Valmennustiimi 2022: neljä valmentajaa vihreissä CrossFit Harju -paidoissa käsi toistensa harteilla valkoisen tiiliseinän edessä',
+    en: 'The 2022 coaching team: four coaches in green CrossFit Harju t-shirts with arms around each other in front of a white brick wall',
   },
   savela: {
     src: './assets/yhteiskuva-tiimikisat-2024.jpg', pos: '50% 40%',
