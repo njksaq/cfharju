@@ -577,7 +577,7 @@ window.CFH.TEXTS.en = {
     ],
     yhteys: [
       'Contact – Onkapannu 2, Jyväskylä | CrossFit Harju',
-      'CrossFit Harju, Onkapannu 2, 40700 Jyväskylä, Finland. Phone +358 45 313 6889, crossfitharju@gmail.com.',
+      'CrossFit Harju, Onkapannu 2, 40700 Jyväskylä, Finland. Phone +358 45 313 6889, njksaap@gmail.com.',
     ],
   },
 };

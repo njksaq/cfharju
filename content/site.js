@@ -12,7 +12,8 @@ window.CFH.SITE = {
   name: 'CrossFit Harju',
   legalName: 'Harju Athletics Oy',
 
-  email: 'crossfitharju@gmail.com',
+  // TILAPÄINEN TESTIOSOITE (14.12.2026) – vaihda salin oikeaan osoitteeseen (crossfitharju@gmail.com) ennen julkaisua.
+  email: 'njksaap@gmail.com',
 
   address: {
     street: 'Onkapannu 2',
@@ -73,7 +74,7 @@ window.CFH.FORM = {
 
   // 3) Näytetään virheviestissä, jos lähetys ei onnistu. Tämä on tarkoituksella julkinen
   //    yleisosoite (sama kuin 'email' yllä), ei ilmoitusten vastaanottaja.
-  fallbackEmail: 'crossfitharju@gmail.com',
+  fallbackEmail: 'njksaap@gmail.com',
 
   // 4) Aiheet pudotusvalikossa. "ex" = viestikentän harmaa esimerkkiteksti (placeholder) aiheen valinnan jälkeen; kenttä pysyy tyhjänä. "value" lähetetään taulukkoon (pidä ennallaan, ja tee Formsiin
   //    täsmälleen samat vaihtoehdot), "fi"/"en" ovat sivulla näkyvät tekstit.
