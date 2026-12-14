@@ -16,17 +16,17 @@
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
 <link rel="icon" href="./assets/logo.png">
-<script src="./vendor/react.js?v=20261214a"></script>
-<script src="./vendor/react-dom.js?v=20261214a"></script>
+<script src="./vendor/react.js?v=20261214d"></script>
+<script src="./vendor/react-dom.js?v=20261214d"></script>
 <!-- Sisältö: tekstit, aikataulu, hinnat, yhteystiedot (muokattavat tiedostot, ks. README.md) -->
-<script src="./content/site.js?v=20261214a"></script>
-<script src="./content/schedule.js?v=20261214a"></script>
-<script src="./content/services.js?v=20261214a"></script>
-<script src="./content/team.js?v=20261214a"></script>
-<script src="./content/texts.fi.js?v=20261214a"></script>
-<script src="./content/texts.en.js?v=20261214a"></script>
-<script src="./content/sheets.js?v=20261214a"></script>
-<script src="./support.js?v=20261214a"></script>
+<script src="./content/site.js?v=20261214d"></script>
+<script src="./content/schedule.js?v=20261214d"></script>
+<script src="./content/services.js?v=20261214d"></script>
+<script src="./content/team.js?v=20261214d"></script>
+<script src="./content/texts.fi.js?v=20261214d"></script>
+<script src="./content/texts.en.js?v=20261214d"></script>
+<script src="./content/sheets.js?v=20261214d"></script>
+<script src="./support.js?v=20261214d"></script>
 </head>
 <body>
 <x-dc>
@@ -283,7 +283,7 @@
 <section style="padding:clamp(56px,8vw,104px) clamp(20px,5vw,48px)">
 <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
 <sc-for list="{{ svcList }}" as="v">
-<a href="{{ v.href }}" style="border-radius:20px;overflow:hidden;background:#272B2E;border:1px solid rgba(243,241,234,.11);text-decoration:none;color:#ECE9E2;display:flex;flex-direction:column" style-hover="background:#2E3337;color:#ECE9E2"><sc-if value="{{ v.hasPhoto }}"><figure style="margin:0;position:relative;aspect-ratio:16/10;overflow:hidden;background:#1C1F21"><img src="{{ v.photoSrc }}" alt="{{ v.photoAlt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ v.photoPos }}"></figure></sc-if><sc-if value="{{ v.noPhoto }}"><figure style="margin:0;aspect-ratio:16/10;border-bottom:2px dashed rgba(243,241,234,.18);background:linear-gradient(160deg,#1E4A2E,#1C1F21);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgba(243,241,234,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><figcaption style="font-size:12px;line-height:1.45;color:#BDBAB3;max-width:260px"><b style="display:block;font:800 10px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ accentHover }};margin-bottom:4px">{{ t.photoTip }}</b>{{ v.ph }}</figcaption></figure></sc-if><div style="padding:20px;display:flex;flex-direction:column;gap:6px"><h2 style="font:800 20px Montserrat,sans-serif;margin:0">{{ v.name }}</h2><p style="margin:0;font-size:15px;line-height:1.55;color:#BDBAB3">{{ v.short }}</p></div></a>
+<a href="{{ v.href }}" style="border-radius:20px;overflow:hidden;background:#272B2E;border:1px solid rgba(243,241,234,.11);text-decoration:none;color:#ECE9E2;display:flex;flex-direction:column" style-hover="background:#2E3337;color:#ECE9E2"><sc-if value="{{ v.hasPhoto }}"><figure style="margin:0;position:relative;aspect-ratio:16/10;overflow:hidden;background:{{ v.photoBg }}"><img src="{{ v.photoSrc }}" alt="{{ v.photoAlt }}" loading="lazy" style="position:absolute;inset:{{ v.photoPad }};width:calc(100% - 2*{{ v.photoPad }});height:calc(100% - 2*{{ v.photoPad }});object-fit:{{ v.photoFit }};object-position:{{ v.photoPos }}"></figure></sc-if><sc-if value="{{ v.noPhoto }}"><figure style="margin:0;aspect-ratio:16/10;border-bottom:2px dashed rgba(243,241,234,.18);background:linear-gradient(160deg,#1E4A2E,#1C1F21);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgba(243,241,234,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><figcaption style="font-size:12px;line-height:1.45;color:#BDBAB3;max-width:260px"><b style="display:block;font:800 10px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ accentHover }};margin-bottom:4px">{{ t.photoTip }}</b>{{ v.ph }}</figcaption></figure></sc-if><div style="padding:20px;display:flex;flex-direction:column;gap:6px"><h2 style="font:800 20px Montserrat,sans-serif;margin:0">{{ v.name }}</h2><p style="margin:0;font-size:15px;line-height:1.55;color:#BDBAB3">{{ v.short }}</p></div></a>
 </sc-for>
 </div>
 </section>
@@ -298,7 +298,7 @@
 <h1 style="font:800 clamp(36px,5.6vw,72px)/1 Montserrat,sans-serif;letter-spacing:-.025em;margin:0;text-wrap:balance">{{ svc.h }}</h1>
 <p style="font-size:clamp(16px,1.5vw,19px);margin:0;color:rgba(243,241,234,.88)">{{ svc.short }}</p>
 </div>
-<sc-if value="{{ svc.hasPhoto }}"><figure style="margin:0;flex:1 1 340px;position:relative;min-height:clamp(220px,28vw,340px);border-radius:22px;overflow:hidden;background:#1C1F21"><img src="{{ svc.photoSrc }}" alt="{{ svc.photoAlt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ svc.photoPos }}"></figure></sc-if><sc-if value="{{ svc.noPhoto }}"><figure style="margin:0;flex:1 1 340px;min-height:clamp(200px,24vw,300px);border-radius:22px;border:2px dashed rgba(243,241,234,.25);background:rgba(28,31,33,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgba(243,241,234,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><figcaption style="font-size:14px;line-height:1.5;color:#BDBAB3;max-width:340px"><b style="display:block;font:800 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ accentHover }};margin-bottom:6px">{{ t.photoTip }}</b>{{ svc.ph }}</figcaption></figure></sc-if>
+<sc-if value="{{ svc.hasPhoto }}"><figure style="margin:0;flex:1 1 340px;position:relative;min-height:clamp(220px,28vw,340px);border-radius:22px;overflow:hidden;background:{{ svc.photoBg }}"><img src="{{ svc.photoSrc }}" alt="{{ svc.photoAlt }}" loading="lazy" style="position:absolute;inset:{{ svc.photoPad }};width:calc(100% - 2*{{ svc.photoPad }});height:calc(100% - 2*{{ svc.photoPad }});object-fit:{{ svc.photoFit }};object-position:{{ svc.photoPos }}"></figure></sc-if><sc-if value="{{ svc.noPhoto }}"><figure style="margin:0;flex:1 1 340px;min-height:clamp(200px,24vw,300px);border-radius:22px;border:2px dashed rgba(243,241,234,.25);background:rgba(28,31,33,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgba(243,241,234,.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><figcaption style="font-size:14px;line-height:1.5;color:#BDBAB3;max-width:340px"><b style="display:block;font:800 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ accentHover }};margin-bottom:6px">{{ t.photoTip }}</b>{{ svc.ph }}</figcaption></figure></sc-if>
 </div>
 </section>
 <section style="padding:clamp(40px,6vw,80px) clamp(20px,5vw,48px)">
@@ -728,6 +728,9 @@ function photoVals(key, L) {
     photoSrc: p ? p.src : '',
     photoAlt: p ? p[L] : '',
     photoPos: p ? p.pos || '50% 50%' : '50% 50%',
+    photoFit: p && p.fit ? p.fit : 'cover',
+    photoBg: p && p.bg ? p.bg : '#1C1F21',
+    photoPad: p && p.pad ? p.pad : '0px',
   };
 }
 
